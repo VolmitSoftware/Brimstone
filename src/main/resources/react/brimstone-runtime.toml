@@ -1,0 +1,121 @@
+schema = "react.plugin-api/v1"
+id = "brimstone.runtime"
+version = "1.0.0"
+name = "Brimstone Runtime"
+authors = ["Volmit Software"]
+enabled = true
+trusted = false
+targetPlugin = "Brimstone"
+targetVersions = ["*"]
+
+[[metrics]]
+id = "active-tnt"
+displayName = "Active Brimstone TNT"
+kind = "gauge"
+unit = " TNT"
+icon = "TNT"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.active-tnt"
+foliaSafe = true
+
+[[metrics]]
+id = "active-secondary"
+displayName = "Brimstone Creepers and Fireworks"
+kind = "gauge"
+unit = " entities"
+icon = "CREEPER_HEAD"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.active-secondary"
+foliaSafe = true
+
+[[metrics]]
+id = "launch-rate"
+displayName = "Brimstone Launches"
+kind = "rate"
+unit = " launches/min"
+icon = "FIRE_CHARGE"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.launch-successes"
+foliaSafe = true
+
+[[metrics]]
+id = "rejection-rate"
+displayName = "Brimstone Launch Rejections"
+kind = "rate"
+unit = " rejections/min"
+icon = "BARRIER"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.launch-rejections"
+foliaSafe = true
+
+[[metrics]]
+id = "particles-suppressed"
+displayName = "Brimstone Particles Suppressed"
+kind = "rate"
+unit = " particles/min"
+icon = "GLASS_PANE"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.particles-suppressed"
+foliaSafe = true
+
+[[metrics]]
+id = "placed-launchers"
+displayName = "Placed Brimstone Launchers"
+kind = "gauge"
+unit = " blocks"
+icon = "DISPENSER"
+decimals = 0
+sampleEveryMs = 5000
+staleAfterMs = 30000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.placed-launchers"
+foliaSafe = true
+
+[[metrics]]
+id = "regeneration-pending"
+displayName = "Blocks Waiting to Regenerate"
+kind = "gauge"
+unit = " blocks"
+icon = "MOSSY_COBBLESTONE"
+decimals = 0
+sampleEveryMs = 1000
+staleAfterMs = 15000
+
+[metrics.source]
+type = "integration"
+pluginId = "brimstone"
+key = "brimstone.regeneration-pending"
+foliaSafe = true

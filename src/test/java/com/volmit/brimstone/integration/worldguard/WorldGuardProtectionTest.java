@@ -1,4 +1,4 @@
-package com.volmit.brimstone.protection;
+package com.volmit.brimstone.integration.worldguard;
 
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldguard.domains.Association;
@@ -10,6 +10,8 @@ import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.regions.ProtectedCuboidRegion;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import com.volmit.brimstone.protection.LaunchContext;
+import com.volmit.brimstone.protection.ProtectionKind;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

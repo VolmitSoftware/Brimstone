@@ -160,7 +160,8 @@ public final class BrimstoneIntegrationService implements IntegrationServiceCont
                 PROTOCOLS, CAPABILITIES, message, System.currentTimeMillis());
     }
 
-    public record RuntimeSnapshot(boolean ready, int activeTnt, int activeSecondary, int enabledTypes, int registeredRecipes) {
+    public record RuntimeSnapshot(boolean ready, int activeTnt, int activeSecondary, int enabledTypes, int registeredRecipes,
+                                  int placedLaunchers, int regenerationPending) {
     }
 
     private enum State {

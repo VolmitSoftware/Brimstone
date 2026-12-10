@@ -148,7 +148,7 @@ final class BrimstoneIntegrationServiceTest {
     }
 
     private static BrimstoneIntegrationService.RuntimeSnapshot snapshot(boolean ready) {
-        return new BrimstoneIntegrationService.RuntimeSnapshot(ready, 2, 3, 7, 7);
+        return new BrimstoneIntegrationService.RuntimeSnapshot(ready, 2, 3, 7, 7, 4, 9);
     }
 
     private static IntegrationHandshakeRequest request(Set<IntegrationProtocolVersion> protocols) {

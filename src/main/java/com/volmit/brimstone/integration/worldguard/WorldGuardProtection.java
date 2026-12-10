@@ -1,4 +1,4 @@
-package com.volmit.brimstone.protection;
+package com.volmit.brimstone.integration.worldguard;
 
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldedit.math.BlockVector3;
@@ -18,6 +18,9 @@ import com.sk89q.worldguard.protection.regions.ProtectedCuboidRegion;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
 import com.sk89q.worldguard.protection.regions.RegionType;
+import com.volmit.brimstone.integration.ProtectionHook;
+import com.volmit.brimstone.protection.LaunchContext;
+import com.volmit.brimstone.protection.ProtectionKind;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
@@ -25,7 +28,8 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
 
-public final class WorldGuardProtection {
+public final class WorldGuardProtection implements ProtectionHook {
+    @Override
     public LaunchContext capture(Player player, boolean worldBypass) {
         WorldGuardPlugin plugin = WorldGuardPlugin.inst();
         LocalPlayer localPlayer = plugin.wrapPlayer(player);
@@ -35,6 +39,7 @@ public final class WorldGuardProtection {
                 player.getWorld().getUID(), worldBypass, bypass);
     }
 
+    @Override
     public boolean allows(Location location, LaunchContext context, ProtectionKind kind) {
         if (context.regionBypass() && context.worldId().equals(location.getWorld().getUID())) {
             return true;
@@ -60,6 +65,7 @@ public final class WorldGuardProtection {
         };
     }
 
+    @Override
     public boolean uniform(World world, BoundingBox bounds, LaunchContext context) {
         if (context.regionBypass() && context.worldId().equals(world.getUID())) {
             return true;

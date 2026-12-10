@@ -3,6 +3,7 @@ package com.volmit.brimstone.protection;
 import com.volmit.brimstone.config.BrimstoneConfig;
 import com.volmit.brimstone.config.RuntimeConfig;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
@@ -14,6 +15,10 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
@@ -26,12 +31,15 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -53,6 +61,7 @@ class ProtectionServiceTest {
         MockBukkit.mock();
         plugin = MockBukkit.createMockPlugin();
         source = new BrimstoneConfig();
+        source.access.protectionPlugins = false;
         configuration = new AtomicReference<>(RuntimeConfig.from(source));
         service = new ProtectionService(plugin, configuration::get);
         world = world("arena");
@@ -160,7 +169,7 @@ class ProtectionServiceTest {
         Location deniedLocation = new Location(world, 2, 80, 0);
         when(allowed.getLocation()).thenReturn(allowedLocation);
         when(denied.getLocation()).thenReturn(deniedLocation);
-        doReturn(false).when(checked).allows(deniedLocation, context, ProtectionKind.TNT);
+        doReturn(false).when(checked).worldGuardAllows(eq(deniedLocation), eq(context), eq(ProtectionKind.TNT), any());
         doReturn(false).when(checked).uniform(any(), any(), any());
         List<Block> affected = new ArrayList<>(List.of(allowed, denied));
         EntityExplodeEvent explosion = mock(EntityExplodeEvent.class);
@@ -191,9 +200,9 @@ class ProtectionServiceTest {
         when(explosion.blockList()).thenReturn(affected);
         checked.onExplode(explosion);
         assertEquals(List.of(firstBlock, secondBlock), affected);
-        verify(checked, times(1)).allows(first, context, ProtectionKind.TNT);
+        verify(checked, times(1)).worldGuardAllows(eq(first), any(), any(), any());
         verify(checked, never()).allows(second, context, ProtectionKind.TNT);
-        doReturn(false).when(checked).allows(first, context, ProtectionKind.TNT);
+        doReturn(false).when(checked).worldGuardAllows(eq(first), any(), any(), any());
         checked.onExplode(explosion);
         assertTrue(affected.isEmpty());
         verify(explosion, never()).setCancelled(true);
@@ -224,6 +233,96 @@ class ProtectionServiceTest {
         when(firework.getEntity()).thenReturn(vanillaFirework);
         service.onFirework(firework);
         verify(firework, never()).setCancelled(true);
+    }
+
+    @Test
+    void protectionPluginsDecideFromTheOwnerBreakingEachBlock() {
+        source.access.protectionPlugins = true;
+        install();
+        PlayerMock owner = MockBukkit.getMock().addPlayer();
+        WorldMock arena = MockBukkit.getMock().addSimpleWorld("claims");
+        LaunchContext launched = new LaunchContext(owner.getUniqueId(), owner.getName(), List.of(), arena.getUID(), false, false);
+        int[] monitored = {0};
+        JavaPlugin claims = MockBukkit.createMockPlugin("Claims");
+        claims.getServer().getPluginManager().registerEvents(new Listener() {
+            @EventHandler(priority = EventPriority.NORMAL)
+            public void onBreak(BlockBreakEvent event) {
+                if (event.getPlayer() == owner && event.getBlock().getX() >= 10) {
+                    event.setCancelled(true);
+                }
+            }
+
+            @EventHandler(priority = EventPriority.MONITOR)
+            public void onLogged(BlockBreakEvent event) {
+                monitored[0]++;
+            }
+        }, claims);
+        assertTrue(service.allows(new Location(arena, 2, 80, 0), launched, ProtectionKind.TNT));
+        assertFalse(service.allows(new Location(arena, 12, 80, 0), launched, ProtectionKind.TNT));
+        assertEquals(0, monitored[0]);
+        Entity tnt = entity(new Location(arena, 2, 80, 0));
+        service.tag(tnt, launched, ProtectionKind.TNT);
+        Block open = arena.getBlockAt(3, 80, 0);
+        Block claimed = arena.getBlockAt(11, 80, 0);
+        List<Block> affected = new ArrayList<>(List.of(open, claimed));
+        EntityExplodeEvent explosion = mock(EntityExplodeEvent.class);
+        when(explosion.getEntity()).thenReturn(tnt);
+        when(explosion.getLocation()).thenReturn(new Location(arena, 2, 80, 0));
+        when(explosion.blockList()).thenReturn(affected);
+        service.onExplode(explosion);
+        assertEquals(List.of(open), affected);
+        verify(explosion, never()).setCancelled(true);
+        owner.disconnect();
+        assertFalse(service.allows(new Location(arena, 2, 80, 0), launched, ProtectionKind.TNT));
+        source.access.protectionPlugins = false;
+        install();
+        assertTrue(service.allows(new Location(arena, 12, 80, 0), launched, ProtectionKind.TNT));
+    }
+
+    @Test
+    void protectionPluginChecksForAThousandBlockExplosionMeetTheMedianBudget() {
+        source.access.protectionPlugins = true;
+        install();
+        PlayerMock owner = MockBukkit.getMock().addPlayer();
+        WorldMock arena = MockBukkit.getMock().addSimpleWorld("budget");
+        LaunchContext launched = new LaunchContext(owner.getUniqueId(), owner.getName(), List.of(), arena.getUID(), false, false);
+        JavaPlugin claims = MockBukkit.createMockPlugin("BudgetClaims");
+        claims.getServer().getPluginManager().registerEvents(new Listener() {
+            @EventHandler(priority = EventPriority.NORMAL)
+            public void onBreak(BlockBreakEvent event) {
+                if (event.getBlock().getX() >= 5) {
+                    event.setCancelled(true);
+                }
+            }
+        }, claims);
+        Entity tnt = entity(new Location(arena, 0, 80, 0));
+        service.tag(tnt, launched, ProtectionKind.TNT);
+        List<Block> blocks = new ArrayList<>(1000);
+        for (int x = 0; x < 10; x++) {
+            for (int y = 0; y < 10; y++) {
+                for (int z = 0; z < 10; z++) {
+                    blocks.add(arena.getBlockAt(x, 75 + y, z));
+                }
+            }
+        }
+        List<Block> affected = new ArrayList<>(blocks.size());
+        EntityExplodeEvent explosion = mock(EntityExplodeEvent.class);
+        when(explosion.getEntity()).thenReturn(tnt);
+        when(explosion.getLocation()).thenReturn(new Location(arena, 0, 80, 0));
+        when(explosion.blockList()).thenReturn(affected);
+        long[] samples = new long[60];
+        for (int run = -20; run < samples.length; run++) {
+            affected.clear();
+            affected.addAll(blocks);
+            long started = System.nanoTime();
+            service.onExplode(explosion);
+            if (run >= 0) {
+                samples[run] = System.nanoTime() - started;
+            }
+            assertEquals(500, affected.size());
+        }
+        Arrays.sort(samples);
+        assertTrue(samples[samples.length / 2] < 10_000_000L, "median nanos " + samples[samples.length / 2]);
     }
 
     private void install() {

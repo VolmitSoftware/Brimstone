@@ -40,6 +40,8 @@ final class BrimstoneIntegrationMetrics {
         add(metrics, "active-secondary", "gauge", "entities", values -> values.runtime().activeSecondary());
         add(metrics, "enabled-types", "gauge", "types", values -> values.runtime().enabledTypes());
         add(metrics, "registered-recipes", "gauge", "recipes", values -> values.runtime().registeredRecipes());
+        add(metrics, "placed-launchers", "gauge", "blocks", values -> values.runtime().placedLaunchers());
+        add(metrics, "regeneration-pending", "gauge", "blocks", values -> values.runtime().regenerationPending());
         add(metrics, "launch-attempts", "counter", "launches", values -> values.effects().launchAttempts());
         add(metrics, "launch-successes", "counter", "launches", values -> values.effects().launchSuccesses());
         add(metrics, "launch-rejections", "counter", "launches", values -> total(values.effects().launchRejections()));
