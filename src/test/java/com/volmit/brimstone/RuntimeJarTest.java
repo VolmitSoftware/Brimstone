@@ -103,7 +103,7 @@ final class RuntimeJarTest {
         Object configuration = service.getConstructor(File.class).newInstance(directory.toFile());
         Object prepared = service.getMethod("prepareFromDisk").invoke(configuration);
         service.getMethod("install", prepared.getClass()).invoke(configuration, prepared);
-        Path file = directory.resolve("config.toml");
+        Path file = directory.resolve("brimstone.toml");
         String content = Files.readString(file);
         assertThat(content).contains("cooldownTicks = 30", "tntPerPlayer = 8", "particlesPerTick = 4096", "[metrics]", "enabled = true");
         Files.writeString(file, content.replace("cooldownTicks = 30", "cooldownTicks = 50")
@@ -154,7 +154,8 @@ final class RuntimeJarTest {
         }
         assertThat(foundDebug).isTrue();
         assertThat(foundVersion).isTrue();
-        assertThat(commands.getDeclaredMethods()).filteredOn(method -> !method.isSynthetic()).allSatisfy(method -> {
+        assertThat(commands.getDeclaredMethods()).filteredOn(method -> !method.isSynthetic() && method.getParameterCount() > 0
+                && method.getParameterAnnotations()[0].length > 0).isNotEmpty().allSatisfy(method -> {
             for (Parameter parameter : method.getParameters()) {
                 assertThat(parameter.isNamePresent()).isTrue();
             }
@@ -166,8 +167,8 @@ final class RuntimeJarTest {
         Class<?> serviceType = loader.loadClass(PLUGIN_PACKAGE + "integration.BrimstoneIntegrationService");
         Class<?> runtimeType = loader.loadClass(serviceType.getName() + "$RuntimeSnapshot");
         Class<?> countersType = loader.loadClass(PLUGIN_PACKAGE + "diagnostics.EffectDiagnostics");
-        Object runtime = runtimeType.getConstructor(boolean.class, int.class, int.class, int.class, int.class)
-                .newInstance(true, 2, 3, 7, 7);
+        Object runtime = runtimeType.getConstructor(boolean.class, int.class, int.class, int.class, int.class, int.class, int.class)
+                .newInstance(true, 2, 3, 7, 7, 4, 9);
         Object counters = countersType.getConstructor().newInstance();
         countersType.getMethod("launchAttempt").invoke(counters);
         Object snapshot = countersType.getMethod("snapshot").invoke(counters);

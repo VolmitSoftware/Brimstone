@@ -1,3 +1,4 @@
+import art.arcane.volmit.packaging.PackagingMode
 import org.gradle.api.attributes.Usage
 import org.gradle.api.attributes.java.TargetJvmVersion
 import org.gradle.api.tasks.compile.JavaCompile
@@ -28,6 +29,11 @@ tasks.named('slimJar').get()
 group = 'com.volmit'
 version = '2.0.0'
 
+String minecraftRange = providers.gradleProperty('bukkitMinecraftRange').get()
+if (!(minecraftRange ==~ /\d+\.\d+-\d+\.\d+/)) {
+    throw new GradleException('bukkitMinecraftRange must look like 26.1-26.3')
+}
+
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
     withSourcesJar()
@@ -38,6 +44,8 @@ repositories {
     maven { url = uri('https://hub.spigotmc.org/nexus/content/repositories/snapshots/') }
     maven { url = uri('https://repo.papermc.io/repository/maven-public/') }
     maven { url = uri('https://maven.enginehub.org/repo/') }
+    maven { url = uri('https://repo.extendedclip.com/content/repositories/placeholderapi/') }
+    maven { url = uri('https://maven.playpro.com') }
     maven {
         url = uri('https://jitpack.io')
         content { includeGroupByRegex('com\\.github\\.VolmitSoftware.*') }
@@ -72,6 +80,8 @@ dependencies {
     compileOnly('org.spigotmc:spigot-api:26.1-R0.1-SNAPSHOT')
     compileOnly('com.sk89q.worldguard:worldguard-bukkit:7.0.16')
     compileOnly('com.sk89q.worldedit:worldedit-bukkit:7.4.1')
+    compileOnly('me.clip:placeholderapi:2.11.6') { transitive = false }
+    compileOnly('net.coreprotect:coreprotect:23.0') { transitive = false }
     implementation(providers.gradleProperty('volmLibCoordinate').orElse('com.github.VolmitSoftware:VolmLib:master-SNAPSHOT').get()) {
         changing = true
         transitive = false
@@ -180,10 +190,17 @@ def languageSourceManifestTask = tasks.register('generateLanguageSourceManifest'
     property('locales', languageSourceLocales.join(','))
 }
 
+def buildMetadataTask = tasks.register('generateBuildMetadata', WriteProperties) {
+    destinationFile.set(layout.buildDirectory.file('generated/build-metadata/brimstone-build.properties'))
+    property('version', project.version.toString())
+    property('minecraftRange', minecraftRange)
+}
+
 tasks.named('processResources').configure {
-    dependsOn(languageSourceManifestTask)
+    dependsOn(languageSourceManifestTask, buildMetadataTask)
     exclude('languages/*.toml')
     from(languageSourceManifestTask)
+    from(buildMetadataTask)
     Map<String, String> properties = [
         name      : rootProject.name,
         version   : project.version.toString(),
@@ -205,7 +222,7 @@ slimJar {
 }
 
 tasks.named('shadowJar').configure {
-    archiveClassifier.set('')
+    archiveFileName.set("brimstone-${project.version}-${minecraftRange}.jar")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     minimize {
         exclude(dependency('de.crazydev22.slimjar.helper:.*:.*'))
@@ -256,7 +273,7 @@ tasks.register('verifyJava25Artifact') {
     doLast {
         ZipFile archive = new ZipFile(tasks.named('shadowJar').get().archiveFile.get().asFile)
         try {
-            for (String required : ['slimjar.dat', 'slimjar-resolutions.dat', 'brimstone-language-source.properties',
+            for (String required : ['slimjar.dat', 'slimjar-resolutions.dat', 'brimstone-language-source.properties', 'brimstone-build.properties',
                                     'com/volmit/brimstone/libs/slimjar/app/builder/SpigotApplicationBuilder.class',
                                     'com/volmit/brimstone/metrics/Metrics.class', 'META-INF/LICENSE-bStats-Metrics.txt']) {
                 if (archive.getEntry(required) == null) {
@@ -309,6 +326,13 @@ tasks.register('verifyJava25Artifact') {
                     || languageManifest.getProperty('locales') != languageSourceLocales.join(',')) {
                 throw new GradleException('Runtime language source manifest does not match the build source set')
             }
+            Properties buildMetadata = new Properties()
+            archive.getInputStream(archive.getEntry('brimstone-build.properties')).withCloseable { InputStream input ->
+                buildMetadata.load(input)
+            }
+            if (buildMetadata.getProperty('minecraftRange') != minecraftRange || buildMetadata.getProperty('version') != project.version.toString()) {
+                throw new GradleException('Runtime build metadata does not match bukkitMinecraftRange and the project version')
+            }
             if (languageManifest.stringPropertyNames().any { String key ->
                 key == 'revision' || key == 'mode' || key.startsWith('sha256.')
             }) {
@@ -352,16 +376,17 @@ tasks.register('verifyJava25RuntimeLibraries') {
 }
 
 tasks.register('buildSwiftSwamp', Copy) {
-    group = 'development'
+    group = 'build'
     description = 'Builds, verifies, and stages Brimstone in the workspace BUILDS directory.'
     outputs.upToDateWhen { false }
-    dependsOn('check', 'shadowJar')
-    from(tasks.named('shadowJar').flatMap { it.archiveFile })
-    into(providers.gradleProperty('buildsDirectory').orElse('../BUILDS'))
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn(tasks.named('check'), 'packedJar')
+    from({ tasks.named('packedJar').get().outputJar })
+    into(providers.gradleProperty('buildsDirectory').map { String directory -> file(directory) }.getOrElse(file('../BUILDS')))
     rename { String ignored -> 'Brimstone.jar' }
 }
 
-tasks.named('build').configure { dependsOn('shadowJar') }
+tasks.named('build').configure { dependsOn(tasks.named('buildSwiftSwamp')) }
 
 publishing {
     publications {
@@ -381,15 +406,20 @@ pluginPackaging {
     artifacts {
         create('distribution') {
             taskName = 'shadowJar'
+            packed = true
+            stripDirectories = true
+            stripLocalVariables = true
+            releaseCompression = providers.gradleProperty('compactRelease').map { it.toBoolean() }
+                    .getOrElse(!PackagingMode.resolve(providers).development())
             maximumBytes = 7500000
             prunePrefixes = ['com/volmit/brimstone/libs/volmlib/']
             keepPrefixes = []
-            requiredEntries = ['plugin.yml', 'com/volmit/brimstone/Brimstone.class', 'brimstone-language-source.properties',
+            requiredEntries = ['plugin.yml', 'com/volmit/brimstone/Brimstone.class', 'brimstone-language-source.properties', 'brimstone-build.properties',
                                'slimjar.dat', 'slimjar-resolutions.dat',
                                'com/volmit/brimstone/libs/slimjar/app/builder/SpigotApplicationBuilder.class',
                                'com/volmit/brimstone/metrics/Metrics.class', 'META-INF/LICENSE-bStats-Metrics.txt']
             forbiddenPrefixes = ['org/bstats/', 'org/bukkit/', 'io/papermc/', 'net/minecraft/', 'org/gradle/',
-                                 'com/sk89q/worldguard/', 'com/sk89q/worldedit/',
+                                 'com/sk89q/worldguard/', 'com/sk89q/worldedit/', 'me/clip/placeholderapi/', 'net/coreprotect/',
                                  'art/arcane/volmit/packaging/', 'art/arcane/volmlib/', 'io/github/slimjar/',
                                  'com/google/gson/', 'com/moandjiezana/toml/', 'net/kyori/',
                                  'com/volmit/brimstone/libs/gson/', 'com/volmit/brimstone/libs/toml/',

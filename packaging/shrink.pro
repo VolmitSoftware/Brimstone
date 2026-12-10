@@ -11,6 +11,10 @@
 -keep class art.arcane.volmlib.integration.IntegrationHandshakeResponse { public *; }
 -keep class art.arcane.volmlib.integration.IntegrationProtocolVersion { public *; }
 -keep class art.arcane.volmlib.integration.IntegrationHeartbeat { public *; }
+-keep class art.arcane.volmlib.integration.ReloadAware { *; }
+-keep class art.arcane.volmlib.integration.ReloadAware$PreUnloadReason { *; }
+-keep class art.arcane.volmlib.integration.ReloadPreparation { *; }
 -keep class art.arcane.volmlib.integration.IntegrationMetricDescriptor { public *; }
 -keep class art.arcane.volmlib.integration.IntegrationMetricSample { public *; }
 -keep class art.arcane.volmlib.integration.IntegrationMetricType { public *; }
+-keep class com.volmit.brimstone.api.** { public *; }
