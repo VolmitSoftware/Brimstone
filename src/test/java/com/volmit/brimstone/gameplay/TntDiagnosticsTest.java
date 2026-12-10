@@ -9,11 +9,13 @@ import com.volmit.brimstone.diagnostics.EffectDiagnostics.QuotaRejection;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -53,8 +55,9 @@ class TntDiagnosticsTest {
         JavaPlugin plugin = MockBukkit.createMockPlugin();
         source = new BrimstoneConfig();
         source.definitions.get("notch").fuelCount = 0;
+        source.access.protectionPlugins = false;
         configuration = new AtomicReference<>(RuntimeConfig.from(source));
-        service = new TntService(plugin, configuration::get, (sender, key) -> { });
+        service = RecordingFeedback.service(plugin, configuration::get, new RecordingFeedback());
         scheduler = mockStatic(FoliaScheduler.class);
         scheduler.when(() -> FoliaScheduler.runEntity(eq(plugin), any(), any(Runnable.class), anyLong(), any(Runnable.class)))
                 .thenReturn(true);
@@ -72,6 +75,10 @@ class TntDiagnosticsTest {
         when(world.getName()).thenReturn("world");
         when(player.getWorld()).thenReturn(world);
         when(player.getLocation()).thenAnswer(invocation -> new Location(world, 0, 80, 0));
+        when(player.getEyeLocation()).thenAnswer(invocation -> new Location(world, 0, 81.62, 0));
+        Block air = mock(Block.class);
+        when(air.isPassable()).thenReturn(true);
+        when(world.getBlockAt(any(Location.class))).thenReturn(air);
         when(world.spawn(any(Location.class), eq(TNTPrimed.class), ArgumentMatchers.<Consumer<TNTPrimed>>any()))
                 .thenAnswer(invocation -> {
                     TNTPrimed entity = mock(TNTPrimed.class);
@@ -107,6 +114,35 @@ class TntDiagnosticsTest {
     }
 
     @Test
+    void cooldownSurvivesRejoiningAndExpiredCooldownsAreDroppedOnQuit() {
+        service.onInteract(interaction());
+        service.onQuit(quit());
+        service.onInteract(interaction());
+        assertEquals(1, service.diagnostics().launchRejections().get(LaunchRejection.COOLDOWN));
+        source.gameplay.cooldownTicks = 0;
+        configuration.set(RuntimeConfig.from(source));
+        service.onQuit(quit());
+        source.gameplay.cooldownTicks = 72000;
+        configuration.set(RuntimeConfig.from(source));
+        service.onInteract(interaction());
+        EffectDiagnostics.Snapshot snapshot = service.diagnostics();
+        assertEquals(2, snapshot.launchSuccesses());
+        assertEquals(1, snapshot.launchRejections().get(LaunchRejection.COOLDOWN));
+    }
+
+    @Test
+    void disabledLaunchesAreRejectedWithoutSpendingTheLauncher() {
+        source.general.enabled = false;
+        configuration.set(RuntimeConfig.from(source));
+        service.onInteract(interaction());
+        EffectDiagnostics.Snapshot snapshot = service.diagnostics();
+        assertEquals(1, snapshot.launchRejections().get(LaunchRejection.DISABLED));
+        assertEquals(0, snapshot.launchSuccesses());
+        assertEquals(4, inventory.getItemInMainHand().getAmount());
+        assertEquals(0, service.activeCount());
+    }
+
+    @Test
     void fuelAndPermissionFailuresAreSeparateAndReloadRetainsCounts() {
         source.definitions.get("notch").fuelCount = 1;
         configuration.set(RuntimeConfig.from(source));
@@ -117,7 +153,7 @@ class TntDiagnosticsTest {
         source.definitions.get("notch").fuelCount = 0;
         configuration.set(RuntimeConfig.from(source));
         service.updateRecipes();
-        service.clear();
+        service.clear(ManagedEffects.Scope.ALL);
         assertEquals(before, service.diagnostics());
         assertEquals(2, before.launchAttempts());
         assertEquals(0, before.launchSuccesses());
@@ -190,6 +226,12 @@ class TntDiagnosticsTest {
         assertEquals(2, rejected(snapshot));
         assertEquals(0, service.activeCount());
         assertEquals(4, inventory.getItemInMainHand().getAmount());
+    }
+
+    private PlayerQuitEvent quit() {
+        PlayerQuitEvent event = mock(PlayerQuitEvent.class);
+        when(event.getPlayer()).thenReturn(player);
+        return event;
     }
 
     private PlayerInteractEvent interaction() {

@@ -23,10 +23,12 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
@@ -42,6 +44,7 @@ public final class ManagedEffects implements Listener {
     private final Supplier<RuntimeConfig> configuration;
     private final EntityBudget budget = new EntityBudget(System::nanoTime);
     private final Map<UUID, Tracked> entities = new ConcurrentHashMap<>();
+    private final Set<Job> jobs = ConcurrentHashMap.newKeySet();
     private final NamespacedKey ownershipKey;
     private final NamespacedKey generationKey;
     private final NamespacedKey sessionKey;
@@ -103,14 +106,87 @@ public final class ManagedEffects implements Listener {
         return ticket != null && budget.current(ticket);
     }
 
+    public boolean live(long generation) {
+        return !stopped && generation == budget.generation();
+    }
+
     public int clear() {
         List<EntityBudget.Ticket> invalidated = budget.clear();
+        for (Job job : jobs) {
+            job.cancel();
+        }
+        jobs.clear();
+        removeInvalidated();
+        return invalidated.size();
+    }
+
+    public int clear(Scope scope) {
+        if (scope.everything()) {
+            return clear();
+        }
+        List<EntityBudget.Ticket> invalidated = budget.clear(ticket -> scope.matches(ticket.owner(), ticket.world()));
+        for (Job job : List.copyOf(jobs)) {
+            if (scope.matches(job.owner, job.world)) {
+                job.cancel();
+                jobs.remove(job);
+            }
+        }
+        removeInvalidated();
+        return invalidated.size();
+    }
+
+    public int count(Scope scope) {
+        int count = 0;
+        for (Tracked tracked : entities.values()) {
+            if (budget.current(tracked.ticket) && scope.matches(tracked.ticket.owner(), tracked.ticket.world())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public Job job(UUID owner, UUID world, long generation) {
+        Job job = new Job(this, owner, world, generation);
+        if (!live(generation)) {
+            job.cancel();
+            return job;
+        }
+        jobs.add(job);
+        return job;
+    }
+
+    public int jobCount() {
+        return jobs.size();
+    }
+
+    public List<Entity> owned(UUID owner, EntityBudget.Kind kind) {
+        List<Entity> result = new ArrayList<>();
+        for (Tracked tracked : entities.values()) {
+            if (tracked.ticket.kind() == kind && tracked.ticket.owner().equals(owner) && budget.current(tracked.ticket)) {
+                result.add(tracked.entity);
+            }
+        }
+        return result;
+    }
+
+    public boolean tracked(Entity entity) {
+        Tracked tracked = entities.get(entity.getUniqueId());
+        return tracked != null && budget.current(tracked.ticket);
+    }
+
+    public void discard(Entity entity) {
+        Tracked tracked = entities.get(entity.getUniqueId());
+        if (tracked != null) {
+            remove(tracked);
+        }
+    }
+
+    private void removeInvalidated() {
         for (Tracked tracked : entities.values()) {
             if (!budget.current(tracked.ticket)) {
                 requestRemoval(tracked, null);
             }
         }
-        return invalidated.size();
     }
 
     public void shutdown() {
@@ -119,6 +195,10 @@ public final class ManagedEffects implements Listener {
         }
         stopped = true;
         budget.stop();
+        for (Job job : jobs) {
+            job.cancel();
+        }
+        jobs.clear();
         List<Tracked> snapshot = List.copyOf(entities.values());
         if (FoliaScheduler.isFolia(plugin) && FoliaScheduler.isStopping(plugin.getServer())) {
             for (Tracked tracked : snapshot) {
@@ -218,7 +298,12 @@ public final class ManagedEffects implements Listener {
 
     private boolean schedule(Tracked tracked) {
         int interval = 10;
-        if (tracked.presentation != null) {
+        if (tracked.presentation != null && tracked.presentation.motion() != null) {
+            interval = 1;
+        } else if (tracked.presentation != null) {
+            if (tracked.presentation.label() != null) {
+                interval = 2;
+            }
             int age = tracked.entity.getTicksLived();
             interval = Math.min(interval, Math.max(1,
                     configuration.get().effects().trailIntervalTicks() - (age - tracked.lastPulse)));
@@ -250,6 +335,12 @@ public final class ManagedEffects implements Listener {
         }
         try {
             if (tracked.presentation != null) {
+                if (tracked.presentation.motion() != null) {
+                    tracked.presentation.motion().run();
+                }
+                if (tracked.presentation.label() != null) {
+                    tracked.presentation.label().run();
+                }
                 int age = entity.getTicksLived();
                 if (age - tracked.lastPulse >= configuration.get().effects().trailIntervalTicks()) {
                     tracked.presentation.particles().run();
@@ -365,7 +456,51 @@ public final class ManagedEffects implements Listener {
         }
     }
 
-    public record Presentation(Runnable particles, IntConsumer sound, int soundInterval) {
+    public record Scope(UUID owner, UUID world) {
+        public static final Scope ALL = new Scope(null, null);
+
+        public boolean everything() {
+            return owner == null && world == null;
+        }
+
+        public boolean matches(UUID candidateOwner, UUID candidateWorld) {
+            return (owner == null || owner.equals(candidateOwner)) && (world == null || world.equals(candidateWorld));
+        }
+    }
+
+    public static final class Job {
+        private final ManagedEffects managed;
+        private final UUID owner;
+        private final UUID world;
+        private final long generation;
+        private volatile boolean cancelled;
+
+        private Job(ManagedEffects managed, UUID owner, UUID world, long generation) {
+            this.managed = managed;
+            this.owner = owner;
+            this.world = world;
+            this.generation = generation;
+        }
+
+        public boolean live() {
+            return !cancelled && managed.live(generation);
+        }
+
+        public long generation() {
+            return generation;
+        }
+
+        public void finish() {
+            cancelled = true;
+            managed.jobs.remove(this);
+        }
+
+        private void cancel() {
+            cancelled = true;
+        }
+    }
+
+    public record Presentation(Runnable particles, IntConsumer sound, int soundInterval, Runnable motion, Runnable label) {
         public Presentation {
             Objects.requireNonNull(particles, "particles");
             Objects.requireNonNull(sound, "sound");

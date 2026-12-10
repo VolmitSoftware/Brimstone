@@ -98,7 +98,7 @@ class ManagedEffectsTest {
             EntityBudget.Ticket ticket = reserve(EntityBudget.Kind.TNT);
             managed.prepare(entity, ticket);
             assertTrue(managed.track(entity, ticket, new ManagedEffects.Presentation(
-                    () -> particles.add(entity.getTicksLived() - 1), sounds::add, 2)));
+                    () -> particles.add(entity.getTicksLived() - 1), sounds::add, 2, null, null)));
             int age = 1;
             while (age < 61) {
                 age += Math.toIntExact(delays.remove());
@@ -130,7 +130,7 @@ class ManagedEffectsTest {
         Runnable particles = mock(Runnable.class);
         EntityBudget.Ticket ticket = reserve(EntityBudget.Kind.TNT);
         managed.prepare(entity, ticket);
-        assertTrue(managed.track(entity, ticket, new ManagedEffects.Presentation(particles, sounds::add, 5)));
+        assertTrue(managed.track(entity, ticket, new ManagedEffects.Presentation(particles, sounds::add, 5, null, null)));
         when(entity.getTicksLived()).thenReturn(6);
         tasks.remove().run();
         assertEquals(List.of(5), sounds);
@@ -151,7 +151,7 @@ class ManagedEffectsTest {
         Runnable particles = mock(Runnable.class);
         EntityBudget.Ticket ticket = reserve(EntityBudget.Kind.TNT);
         managed.prepare(entity, ticket);
-        assertTrue(managed.track(entity, ticket, new ManagedEffects.Presentation(particles, sounds::add, 2)));
+        assertTrue(managed.track(entity, ticket, new ManagedEffects.Presentation(particles, sounds::add, 2, null, null)));
         when(entity.getTicksLived()).thenReturn(8);
         tasks.remove().run();
         assertEquals(List.of(7), sounds);

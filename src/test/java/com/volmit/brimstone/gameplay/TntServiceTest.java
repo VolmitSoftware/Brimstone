@@ -31,7 +31,7 @@ class TntServiceTest {
         MockBukkit.mock();
         plugin = MockBukkit.createMockPlugin();
         RuntimeConfig configuration = RuntimeConfig.from(new BrimstoneConfig());
-        service = new TntService(plugin, () -> configuration, (player, key) -> { });
+        service = RecordingFeedback.service(plugin, () -> configuration, new RecordingFeedback());
     }
 
     @AfterEach
@@ -49,7 +49,7 @@ class TntServiceTest {
 
     @Test
     void clearingEntitiesDoesNotForgetDefinitions() {
-        assertEquals(0, service.clear());
+        assertEquals(0, service.clear(ManagedEffects.Scope.ALL));
         assertNotNull(service.createItem("notch", 1));
     }
 
@@ -57,6 +57,7 @@ class TntServiceTest {
     void explosionUsesPersistedSnapshotRatherThanCurrentDefinition() {
         TNTPrimed entity = mock(TNTPrimed.class);
         PersistentDataContainer data = new ItemStack(Material.TNT).getItemMeta().getPersistentDataContainer();
+        data.set(new NamespacedKey(plugin, "tnt-id"), PersistentDataType.STRING, "notch");
         data.set(new NamespacedKey(plugin, "effect"), PersistentDataType.STRING, "notch");
         data.set(new NamespacedKey(plugin, "radius"), PersistentDataType.FLOAT, 2.5f);
         data.set(new NamespacedKey(plugin, "fire"), PersistentDataType.BYTE, (byte) 0);
@@ -82,14 +83,16 @@ class TntServiceTest {
         for (TntDefinition definition : configuration.definitions().values()) {
             TNTPrimed entity = mock(TNTPrimed.class);
             PersistentDataContainer data = new ItemStack(Material.TNT).getItemMeta().getPersistentDataContainer();
+            data.set(new NamespacedKey(plugin, "tnt-id"), PersistentDataType.STRING, definition.id());
             data.set(new NamespacedKey(plugin, "effect"), PersistentDataType.STRING, definition.effect());
             data.set(new NamespacedKey(plugin, "radius"), PersistentDataType.FLOAT, definition.radius());
             data.set(new NamespacedKey(plugin, "fire"), PersistentDataType.BYTE, (byte) (definition.fire() ? 1 : 0));
             when(entity.getPersistentDataContainer()).thenReturn(data);
             ExplosionPrimeEvent event = new ExplosionPrimeEvent(entity, 31, !definition.fire());
             service.onPrime(event);
-            assertEquals(definition.radius(), event.getRadius(), definition.id());
-            assertEquals(definition.fire(), event.getFire(), definition.id());
+            boolean harmless = ExplosiveTags.harmless(definition.effect());
+            assertEquals(harmless ? 0 : definition.radius(), event.getRadius(), definition.id());
+            assertEquals(definition.fire() && !harmless, event.getFire(), definition.id());
         }
     }
 }

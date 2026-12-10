@@ -4,6 +4,7 @@ import com.volmit.brimstone.config.BrimstoneConfig;
 import com.volmit.brimstone.config.RuntimeConfig;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,6 +34,7 @@ class TntAccessTest {
     private AtomicReference<RuntimeConfig> configuration;
     private TntService service;
     private List<String> feedback;
+    private PlacedLaunchers placed;
 
     @BeforeEach
     void setUp() {
@@ -40,8 +42,10 @@ class TntAccessTest {
         JavaPlugin plugin = MockBukkit.createMockPlugin();
         source = new BrimstoneConfig();
         configuration = new AtomicReference<>(RuntimeConfig.from(source));
-        feedback = new ArrayList<>();
-        service = new TntService(plugin, configuration::get, (player, key) -> feedback.add(key));
+        RecordingFeedback recording = new RecordingFeedback();
+        feedback = recording.denials;
+        service = RecordingFeedback.service(plugin, configuration::get, recording);
+        placed = new PlacedLaunchers(plugin, configuration::get, service);
     }
 
     @AfterEach
@@ -65,16 +69,43 @@ class TntAccessTest {
     }
 
     @Test
-    void taggedItemsCannotBePlacedOrDispensedAsVanillaTnt() {
+    void launcherPlacementNeedsThePlacePermission() {
         ItemStack launcher = service.createItem("notch", 1);
+        Player player = mock(Player.class);
+        when(player.hasPermission("brimstone.launch")).thenReturn(true);
+        when(player.hasPermission("brimstone.launch.notch")).thenReturn(true);
         BlockPlaceEvent place = mock(BlockPlaceEvent.class);
         when(place.getItemInHand()).thenReturn(launcher);
-        service.onPlace(place);
+        when(place.getPlayer()).thenReturn(player);
+        placed.onPlace(place);
         verify(place).setCancelled(true);
+    }
+
+    @Test
+    void disabledPlaceableLaunchersCannotBePlaced() {
+        source.gameplay.placeableLaunchers = false;
+        configuration.set(RuntimeConfig.from(source));
+        Player player = mock(Player.class);
+        when(player.hasPermission(org.mockito.ArgumentMatchers.anyString())).thenReturn(true);
+        BlockPlaceEvent place = mock(BlockPlaceEvent.class);
+        when(place.getItemInHand()).thenReturn(service.createItem("notch", 1));
+        when(place.getPlayer()).thenReturn(player);
+        placed.onPlace(place);
+        verify(place).setCancelled(true);
+    }
+
+    @Test
+    void disabledDispenserLaunchersKeepTheItemInTheDispenser() {
+        source.gameplay.dispenserLaunchers = false;
+        configuration.set(RuntimeConfig.from(source));
+        org.bukkit.block.Block block = mock(org.bukkit.block.Block.class);
+        when(block.getType()).thenReturn(Material.DISPENSER);
         BlockDispenseEvent dispense = mock(BlockDispenseEvent.class);
-        when(dispense.getItem()).thenReturn(launcher);
-        service.onDispense(dispense);
+        when(dispense.getItem()).thenReturn(service.createItem("notch", 1));
+        when(dispense.getBlock()).thenReturn(block);
+        placed.onDispense(dispense);
         verify(dispense).setCancelled(true);
+        verify(block, never()).getState();
     }
 
     @Test
@@ -82,11 +113,50 @@ class TntAccessTest {
         ItemStack vanilla = new ItemStack(Material.TNT);
         BlockPlaceEvent place = mock(BlockPlaceEvent.class);
         when(place.getItemInHand()).thenReturn(vanilla);
-        service.onPlace(place);
+        when(place.getBlockPlaced()).thenReturn(MockBukkit.getMock().addSimpleWorld("vanilla").getBlockAt(0, 64, 0));
+        placed.onPlace(place);
         verify(place, never()).setCancelled(true);
+        org.bukkit.block.Block block = mock(org.bukkit.block.Block.class);
+        when(block.getType()).thenReturn(Material.DISPENSER);
         BlockDispenseEvent dispense = mock(BlockDispenseEvent.class);
         when(dispense.getItem()).thenReturn(vanilla);
-        service.onDispense(dispense);
+        when(dispense.getBlock()).thenReturn(block);
+        placed.onDispense(dispense);
+        verify(dispense, never()).setCancelled(true);
+    }
+
+    @Test
+    void vanillaTntPlacedWhereALauncherWasRemovedStaysVanilla() {
+        org.bukkit.block.Block block = MockBukkit.getMock().addSimpleWorld("stale").getBlockAt(4, 64, 4);
+        block.setType(Material.TNT);
+        Player player = mock(Player.class);
+        when(player.hasPermission(org.mockito.ArgumentMatchers.anyString())).thenReturn(true);
+        when(player.getUniqueId()).thenReturn(UUID.randomUUID());
+        BlockPlaceEvent launcher = mock(BlockPlaceEvent.class);
+        when(launcher.getItemInHand()).thenReturn(service.createItem("notch", 1));
+        when(launcher.getPlayer()).thenReturn(player);
+        when(launcher.getBlockPlaced()).thenReturn(block);
+        placed.onPlace(launcher);
+        assertEquals(1, placed.count());
+
+        block.setType(Material.AIR);
+        block.setType(Material.TNT);
+        BlockPlaceEvent vanilla = mock(BlockPlaceEvent.class);
+        when(vanilla.getItemInHand()).thenReturn(new ItemStack(Material.TNT));
+        when(vanilla.getBlockPlaced()).thenReturn(block);
+        placed.onPlace(vanilla);
+        assertEquals(0, placed.count());
+        verify(vanilla, never()).setCancelled(true);
+    }
+
+    @Test
+    void droppersDropLaunchersAsItems() {
+        org.bukkit.block.Block block = mock(org.bukkit.block.Block.class);
+        when(block.getType()).thenReturn(Material.DROPPER);
+        BlockDispenseEvent dispense = mock(BlockDispenseEvent.class);
+        when(dispense.getItem()).thenReturn(service.createItem("notch", 1));
+        when(dispense.getBlock()).thenReturn(block);
+        placed.onDispense(dispense);
         verify(dispense, never()).setCancelled(true);
     }
 
@@ -101,7 +171,7 @@ class TntAccessTest {
         CraftItemEvent event = craft(cached, player);
         service.onCraft(event);
         verify(event).setCancelled(true);
-        assertEquals(List.of("craft.no-permission"), feedback);
+        assertEquals(List.of("craft.denied.no_permission"), feedback);
     }
 
     @Test
@@ -119,7 +189,7 @@ class TntAccessTest {
             verify(event).setCancelled(true);
             verifyNoInteractions(ingredients);
         }
-        assertEquals(List.of("craft.no-permission", "craft.no-permission"), feedback);
+        assertEquals(List.of("craft.denied.no_permission", "craft.denied.no_permission"), feedback);
     }
 
     @Test

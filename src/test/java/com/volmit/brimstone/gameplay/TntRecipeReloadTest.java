@@ -31,6 +31,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class TntRecipeReloadTest {
+    private static final int RECIPES = Math.toIntExact(RuntimeConfig.from(new BrimstoneConfig()).definitions().values().stream()
+            .filter(definition -> definition.craftingCount() > 0).count()) + 1;
     private BrimstoneConfig source;
     private AtomicReference<RuntimeConfig> configuration;
     private Server server;
@@ -47,14 +49,14 @@ class TntRecipeReloadTest {
         when(server.addRecipe(any(Recipe.class))).thenReturn(true);
         source = new BrimstoneConfig();
         configuration = new AtomicReference<>(RuntimeConfig.from(source));
-        service = new TntService(plugin, configuration::get, (player, key) -> {});
+        service = RecordingFeedback.service(plugin, configuration::get, new RecordingFeedback());
         scheduler = mockStatic(FoliaScheduler.class);
         scheduler.when(() -> FoliaScheduler.runGlobal(eq(plugin), any(Runnable.class))).thenAnswer(invocation -> {
             invocation.getArgument(1, Runnable.class).run();
             return true;
         });
         service.register();
-        verify(server, times(7)).addRecipe(any(Recipe.class));
+        verify(server, times(RECIPES)).addRecipe(any(Recipe.class));
         clearInvocations(server);
     }
 
@@ -87,13 +89,13 @@ class TntRecipeReloadTest {
     void ingredientsAndResultMetadataStillRefreshRecipes() {
         source.definitions.get("notch").craftingCount = 2;
         reload();
-        verify(server, times(7)).removeRecipe(any(NamespacedKey.class));
-        verify(server, times(7)).addRecipe(any(Recipe.class));
+        verify(server, times(RECIPES)).removeRecipe(any(NamespacedKey.class));
+        verify(server, times(RECIPES)).addRecipe(any(Recipe.class));
         clearInvocations(server);
         source.definitions.get("notch").lore.add("Changed recipe result");
         reload();
-        verify(server, times(7)).removeRecipe(any(NamespacedKey.class));
-        verify(server, times(7)).addRecipe(any(Recipe.class));
+        verify(server, times(RECIPES)).removeRecipe(any(NamespacedKey.class));
+        verify(server, times(RECIPES)).addRecipe(any(Recipe.class));
     }
 
     @Test
@@ -101,17 +103,17 @@ class TntRecipeReloadTest {
         source.gameplay.craftingEnabled = false;
         reload();
         reload();
-        verify(server, times(7)).removeRecipe(any(NamespacedKey.class));
+        verify(server, times(RECIPES)).removeRecipe(any(NamespacedKey.class));
         verify(server, never()).addRecipe(any(Recipe.class));
         source.gameplay.craftingEnabled = true;
         reload();
-        verify(server, times(7)).addRecipe(any(Recipe.class));
+        verify(server, times(RECIPES)).addRecipe(any(Recipe.class));
     }
 
     @Test
     void readinessWaitsForQueuedRecipeWorkAndPublishesRegisteredCounts() {
         assertTrue(service.ready());
-        assertEquals(7, service.registeredRecipeCount());
+        assertEquals(RECIPES, service.registeredRecipeCount());
         AtomicReference<Runnable> queued = new AtomicReference<>();
         scheduler.when(() -> FoliaScheduler.runGlobal(any(JavaPlugin.class), any(Runnable.class))).thenAnswer(invocation -> {
             queued.set(invocation.getArgument(1));
@@ -120,7 +122,7 @@ class TntRecipeReloadTest {
         source.gameplay.craftingEnabled = false;
         reload();
         assertFalse(service.ready());
-        assertEquals(7, service.registeredRecipeCount());
+        assertEquals(RECIPES, service.registeredRecipeCount());
         queued.get().run();
         assertTrue(service.ready());
         assertEquals(0, service.registeredRecipeCount());
@@ -144,7 +146,7 @@ class TntRecipeReloadTest {
         when(server.addRecipe(any(Recipe.class))).thenReturn(true);
         reload();
         assertTrue(service.ready());
-        assertEquals(7, service.registeredRecipeCount());
+        assertEquals(RECIPES, service.registeredRecipeCount());
     }
 
     private void reload() {

@@ -12,6 +12,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 
 public final class EntityBudget {
     private static final long PARTICLE_WINDOW_NANOS = 50_000_000L;
@@ -39,7 +40,12 @@ public final class EntityBudget {
         return diagnostics;
     }
 
-    public synchronized Admission reserve(UUID owner, UUID world, Kind kind, EntityLimits limits, long expectedGeneration) {
+    public Admission reserve(UUID owner, UUID world, Kind kind, EntityLimits limits, long expectedGeneration) {
+        return reserve(owner, world, kind, limits, expectedGeneration, false);
+    }
+
+    public synchronized Admission reserve(UUID owner, UUID world, Kind kind, EntityLimits limits, long expectedGeneration,
+                                          boolean bypassLocalLimits) {
         Objects.requireNonNull(owner);
         Objects.requireNonNull(world);
         Objects.requireNonNull(kind);
@@ -52,11 +58,11 @@ public final class EntityBudget {
         int playerLimit = kind == Kind.TNT ? limits.tntPerPlayer() : limits.secondaryPerPlayer();
         int worldLimit = kind == Kind.TNT ? limits.tntPerWorld() : limits.secondaryPerWorld();
         int serverLimit = kind == Kind.TNT ? limits.tntPerServer() : limits.secondaryPerServer();
-        if (counters.players.getOrDefault(owner, 0) >= playerLimit) {
+        if (!bypassLocalLimits && counters.players.getOrDefault(owner, 0) >= playerLimit) {
             diagnostics.quotaRejected(kind == Kind.TNT ? QuotaRejection.TNT_PLAYER : QuotaRejection.SECONDARY_PLAYER);
             return new Admission(null, Denial.PLAYER);
         }
-        if (counters.worlds.getOrDefault(world, 0) >= worldLimit) {
+        if (!bypassLocalLimits && counters.worlds.getOrDefault(world, 0) >= worldLimit) {
             diagnostics.quotaRejected(kind == Kind.TNT ? QuotaRejection.TNT_WORLD : QuotaRejection.SECONDARY_WORLD);
             return new Admission(null, Denial.WORLD);
         }
@@ -112,6 +118,22 @@ public final class EntityBudget {
         return List.copyOf(invalidated);
     }
 
+    public synchronized List<Ticket> clear(Predicate<Ticket> scope) {
+        Objects.requireNonNull(scope);
+        List<Ticket> invalidated = new ArrayList<>();
+        for (Ticket ticket : List.copyOf(tickets)) {
+            if (ticket.cancelled || !scope.test(ticket)) {
+                continue;
+            }
+            ticket.cancelled = true;
+            invalidated.add(ticket);
+            if (!ticket.activated) {
+                release(ticket);
+            }
+        }
+        return List.copyOf(invalidated);
+    }
+
     public synchronized List<Ticket> stop() {
         stopped = true;
         return clear();
@@ -138,8 +160,33 @@ public final class EntityBudget {
         return true;
     }
 
+    public synchronized Denial preview(UUID owner, UUID world, Kind kind, EntityLimits limits, boolean bypassLocalLimits) {
+        if (stopped) {
+            return Denial.STOPPED;
+        }
+        Counters counters = counters(kind);
+        int playerLimit = kind == Kind.TNT ? limits.tntPerPlayer() : limits.secondaryPerPlayer();
+        int worldLimit = kind == Kind.TNT ? limits.tntPerWorld() : limits.secondaryPerWorld();
+        int serverLimit = kind == Kind.TNT ? limits.tntPerServer() : limits.secondaryPerServer();
+        if (!bypassLocalLimits && counters.players.getOrDefault(owner, 0) >= playerLimit) {
+            return Denial.PLAYER;
+        }
+        if (!bypassLocalLimits && counters.worlds.getOrDefault(world, 0) >= worldLimit) {
+            return Denial.WORLD;
+        }
+        return counters.total >= serverLimit ? Denial.SERVER : null;
+    }
+
     public synchronized int count(Kind kind) {
         return counters(Objects.requireNonNull(kind)).total;
+    }
+
+    public synchronized int count(Kind kind, UUID owner) {
+        return counters(Objects.requireNonNull(kind)).players.getOrDefault(owner, 0);
+    }
+
+    public synchronized int countInWorld(Kind kind, UUID world) {
+        return counters(Objects.requireNonNull(kind)).worlds.getOrDefault(world, 0);
     }
 
     public synchronized int particles(int requested, int maximumPerTick) {
