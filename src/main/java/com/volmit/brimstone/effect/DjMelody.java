@@ -35,11 +35,25 @@ final class DjMelody {
         0.67f, 0.63f, 0.67f, 0.5f, 0.56f, 0.67f, 0.9f, 0.84f, 0.9f, 1.0f, 0.67f, 0, 0.67f
     };
 
+    private static final float[] TUNED = tune(NOTES);
+
     private DjMelody() {
     }
 
     static float pitch(int elapsedTicks) {
         int index = elapsedTicks / STEP_TICKS;
-        return elapsedTicks >= 0 && index < NOTES.length ? NOTES[index] : 0;
+        return elapsedTicks >= 0 && index < TUNED.length ? TUNED[index] : 0;
+    }
+
+    static float semitone(int offset) {
+        return (float) Math.pow(2, offset / 12.0);
+    }
+
+    private static float[] tune(float[] notes) {
+        float[] tuned = new float[notes.length];
+        for (int index = 0; index < notes.length; index++) {
+            tuned[index] = notes[index] <= 0 ? 0 : semitone((int) Math.round(12 * Math.log(notes[index]) / Math.log(2)));
+        }
+        return tuned;
     }
 }
