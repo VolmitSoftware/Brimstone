@@ -2,8 +2,11 @@ package com.volmit.brimstone.config;
 
 import art.arcane.volmlib.util.config.ConfigEditorDocument;
 import art.arcane.volmlib.util.config.TomlDocumentEditor;
+import com.google.gson.JsonElement;
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
@@ -46,9 +49,17 @@ public final class ConfigService {
     public synchronized ConfigRepository.PreparedConfig prepareEditorEdit(ConfigEditorDocument.Edit edit) throws IOException {
         ConfigEditorDocument document = loadEditorDocument();
         if (!document.value(edit.path()).equals(edit.expected())) {
-            throw new IOException("This setting changed while the editor was open; reopen it and try again");
+            throw new IOException("brimstone.toml changed on disk; reopen the editor before saving");
         }
         String content = TomlDocumentEditor.set(document.source(), edit.path(), edit.value());
+        return repository.parse(content);
+    }
+
+    public synchronized ConfigRepository.PreparedConfig prepareChanges(Map<List<String>, JsonElement> changes) throws IOException {
+        String content = loadEditorDocument().source();
+        for (Map.Entry<List<String>, JsonElement> change : changes.entrySet()) {
+            content = TomlDocumentEditor.set(content, change.getKey(), change.getValue());
+        }
         return repository.parse(content);
     }
 

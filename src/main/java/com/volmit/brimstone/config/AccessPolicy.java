@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-public record AccessPolicy(WorldMode worldMode, Set<String> worlds, WorldGuardMode worldGuard) {
+public record AccessPolicy(WorldMode worldMode, Set<String> worlds, WorldGuardMode worldGuard, boolean protectionPlugins) {
     public AccessPolicy {
         Objects.requireNonNull(worldMode, "access.worldMode");
         Objects.requireNonNull(worldGuard, "access.worldGuard");
@@ -24,7 +24,7 @@ public record AccessPolicy(WorldMode worldMode, Set<String> worlds, WorldGuardMo
             }
         }
         return new AccessPolicy(mode(source.worldMode, WorldMode.class, "access.worldMode"), worlds,
-                mode(source.worldGuard, WorldGuardMode.class, "access.worldGuard"));
+                mode(source.worldGuard, WorldGuardMode.class, "access.worldGuard"), source.protectionPlugins);
     }
 
     public boolean allowedWorld(String world) {

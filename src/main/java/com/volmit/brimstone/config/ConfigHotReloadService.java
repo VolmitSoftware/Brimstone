@@ -13,12 +13,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.logging.Level;
@@ -35,6 +35,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
     private final ConfigHotloadEngine engine;
     private final ScheduledExecutorService executor;
     private final AtomicBoolean closed = new AtomicBoolean();
+    private final Set<Path> unreadable = ConcurrentHashMap.newKeySet();
     private final AtomicBoolean reconfigureRequested = new AtomicBoolean();
     private List<File> configuredFiles = List.of();
 
@@ -128,28 +129,17 @@ public final class ConfigHotReloadService implements AutoCloseable {
     }
 
     private void apply(Set<ConfigHotloadEngine.StableContentSnapshot> snapshots) {
-        boolean enabled = configuration.runtime().hotReloadEnabled();
-        AtomicBoolean attempted = new AtomicBoolean();
-        AtomicReference<Boolean> result = new AtomicReference<>();
+        AtomicBoolean changed = new AtomicBoolean();
         for (ConfigHotloadEngine.StableContentSnapshot snapshot : snapshots) {
             engine.processSnapshotChange(snapshot, ignored -> {
-                attempted.set(true);
-                if (!enabled) {
-                    return true;
-                }
-                Boolean existing = result.get();
-                if (existing != null) {
-                    return existing;
-                }
-                boolean applied = reload.getAsBoolean();
-                result.set(applied);
-                return applied;
+                changed.set(true);
+                return true;
             }, null);
         }
-        if (!attempted.get() || !enabled) {
+        if (!changed.get() || !configuration.runtime().hotReloadEnabled()) {
             return;
         }
-        boolean applied = Boolean.TRUE.equals(result.get());
+        boolean applied = reload.getAsBoolean();
         if (applied) {
             logger.info("Applied Brimstone configuration and language file changes.");
         }
@@ -190,8 +180,13 @@ public final class ConfigHotReloadService implements AutoCloseable {
             return null;
         }
         try {
-            return Files.readString(path, StandardCharsets.UTF_8);
+            String text = Files.readString(path, StandardCharsets.UTF_8);
+            unreadable.remove(path);
+            return text;
         } catch (IOException exception) {
+            if (unreadable.add(path)) {
+                logger.log(Level.WARNING, "Could not read " + path + " for hot reload", exception);
+            }
             return null;
         }
     }

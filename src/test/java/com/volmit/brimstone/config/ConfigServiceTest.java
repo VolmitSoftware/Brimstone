@@ -78,7 +78,10 @@ class ConfigServiceTest {
         assertEquals(1000L, service.runtime().hotReloadPollMillis());
         assertEquals(1500L, service.runtime().hotReloadCooldownMillis());
         assertTrue(service.runtime().hotReloadNotifyOperators());
-        assertFalse(service.runtime().debugUploadEnabled());
+        assertTrue(service.runtime().debugUploadEnabled());
+        assertTrue(service.runtime().enabled());
+        assertTrue(service.runtime().alternateSplashes());
+        assertTrue(service.runtime().commandSounds());
         assertThrows(IOException.class, () -> service.update(config -> config.hotReload.pollIntervalMillis = 249L));
         assertThrows(IOException.class, () -> service.update(config -> config.hotReload.cooldownMillis = 60001L));
         assertEquals(1000L, service.runtime().hotReloadPollMillis());
@@ -88,12 +91,17 @@ class ConfigServiceTest {
     void defaultsKeepDistinctOriginalPresetsAndImmutableSnapshots() throws IOException {
         ConfigService service = new ConfigService(directory.toFile());
         service.install(service.prepareFromDisk());
-        assertEquals(7, service.runtime().definitions().size());
+        assertEquals(20, service.runtime().definitions().size());
         assertEquals(15, service.runtime().definitions().get("rainbow").radius());
         assertEquals(Material.REDSTONE, service.runtime().definitions().get("love").fuelMaterial());
         assertEquals(80, service.runtime().definitions().get("water").fuseTicks());
+        assertEquals(1.0, service.runtime().definitions().get("creeper").lift());
+        assertEquals(1.5, service.runtime().definitions().get("firework").lift());
+        assertEquals(0.0, service.runtime().definitions().get("notch").lift());
+        assertThrows(IOException.class, () -> service.update(config -> config.definitions.get("notch").lift = 2.5));
+        assertThrows(IOException.class, () -> service.update(config -> config.definitions.get("notch").lift = -0.1));
         service.editableCopy().definitions.clear();
-        assertEquals(7, service.editableCopy().definitions.size());
+        assertEquals(20, service.editableCopy().definitions.size());
         assertThrows(UnsupportedOperationException.class, () -> service.runtime().definitions().clear());
     }
 
@@ -191,7 +199,7 @@ class ConfigServiceTest {
         service.install(service.prepareFromDisk());
         RuntimeConfig before = service.runtime();
         assertEquals(new EntityLimits(8, 64, 256, 16, 128, 512), before.limits());
-        assertEquals(new EffectSettings(2, 4, 60, 4096, 600), before.effects());
+        assertEquals(new EffectSettings(2, 4, 60, 4096, 600, true, true), before.effects());
         service.editableCopy().limits.tntPerPlayer = 0;
         assertEquals(8, before.limits().tntPerPlayer());
         ConfigEditorDocument document = service.loadEditorDocument();
@@ -206,8 +214,8 @@ class ConfigServiceTest {
         restarted.install(restarted.prepareFromDisk());
         assertEquals(0, restarted.runtime().limits().tntPerPlayer());
         assertEquals(0, restarted.runtime().limits().secondaryPerWorld());
-        assertEquals(new EffectSettings(2, 0, 60, 0, 20), restarted.runtime().effects());
-        assertEquals(new EffectSettings(2, 4, 60, 4096, 600), before.effects());
+        assertEquals(new EffectSettings(2, 0, 60, 0, 20, true, true), restarted.runtime().effects());
+        assertEquals(new EffectSettings(2, 4, 60, 4096, 600, true, true), before.effects());
     }
 
     @Test
@@ -256,9 +264,10 @@ class ConfigServiceTest {
         source.effects.burstParticles = 4096;
         source.effects.particlesPerTick = 65536;
         source.effects.secondaryLifetimeTicks = 72000;
+        source.effects.creeperAI = false;
         RuntimeConfig runtime = RuntimeConfig.from(source);
         assertEquals(new EntityLimits(10000, 0, 10000, 50000, 0, 50000), runtime.limits());
-        assertEquals(new EffectSettings(200, 256, 4096, 65536, 72000), runtime.effects());
+        assertEquals(new EffectSettings(200, 256, 4096, 65536, 72000, false, true), runtime.effects());
     }
 
     @Test
@@ -289,5 +298,25 @@ class ConfigServiceTest {
             assertSame(installed, service.runtime());
             assertEquals(original, Files.readString(service.configFile().toPath()));
         }
+    }
+
+    @Test
+    void presetsValidateAndOnlyChangeTheirOwnSettings() throws IOException {
+        ConfigService service = new ConfigService(directory.toFile());
+        service.install(service.prepareFromDisk());
+        for (ConfigPreset preset : ConfigPreset.values()) {
+            service.commitPrepared(service.prepareChanges(preset.changes()));
+            assertSame(preset, ConfigPreset.parse(preset.id().toUpperCase(java.util.Locale.ROOT)));
+        }
+        RuntimeConfig runtime = service.runtime();
+        assertEquals(10, runtime.cooldownTicks());
+        assertEquals(2, runtime.fuelCount());
+        assertEquals(4, runtime.limits().tntPerPlayer());
+        assertEquals(4, runtime.effects().trailIntervalTicks());
+        assertEquals(8192, runtime.effects().particlesPerTick());
+        assertEquals(1.5, runtime.sounds().volume());
+        assertEquals(20, runtime.definitions().size());
+        assertTrue(Files.readString(service.configFile().toPath()).contains("cooldownTicks = 10"));
+        assertEquals(null, ConfigPreset.parse("unknown"));
     }
 }

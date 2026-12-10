@@ -9,14 +9,23 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.TreeMap;
 
-public record RuntimeConfig(String language, boolean craftingEnabled, int cooldownTicks, Material fuelMaterial,
-                            int fuelCount, boolean debugUploadEnabled, boolean splashScreen, boolean metricsEnabled,
+public record RuntimeConfig(boolean enabled, String language, boolean craftingEnabled, int cooldownTicks, Material fuelMaterial,
+                            int fuelCount, boolean debugUploadEnabled, boolean splashScreen, boolean alternateSplashes,
+                            boolean commandSounds, DenialChannel denialChannel, boolean metricsEnabled,
                             boolean updateNotifications, boolean hotReloadEnabled, long hotReloadPollMillis,
                             long hotReloadCooldownMillis, boolean hotReloadNotifyOperators,
-                            AccessPolicy access, EntityLimits limits, EffectSettings effects,
-                            Map<String, TntDefinition> definitions) {
+                            GameplayRules rules, AccessPolicy access, EntityLimits limits, EffectSettings effects,
+                            SoundSettings sounds, RegenerationSettings regeneration, NukeSettings nuke,
+                            DetonatorSettings detonator, Map<String, TntDefinition> definitions) {
     public RuntimeConfig {
+        Objects.requireNonNull(denialChannel, "denialChannel");
+        Objects.requireNonNull(rules, "rules");
+        Objects.requireNonNull(sounds, "sounds");
+        Objects.requireNonNull(regeneration, "regeneration");
+        Objects.requireNonNull(nuke, "nuke");
+        Objects.requireNonNull(detonator, "detonator");
         Objects.requireNonNull(access, "access");
         Objects.requireNonNull(limits, "limits");
         Objects.requireNonNull(effects, "effects");
@@ -41,16 +50,19 @@ public record RuntimeConfig(String language, boolean craftingEnabled, int cooldo
             throw new IllegalArgumentException("definitions must contain 1 to 64 launchers");
         }
         Map<String, TntDefinition> definitions = new LinkedHashMap<>();
-        source.definitions.forEach((id, definition) -> {
-            if (!id.matches("[a-z][a-z0-9_-]{0,31}") || definition == null) {
+        new TreeMap<>(source.definitions).forEach((id, definition) -> {
+            if (!id.matches("[a-z][a-z0-9_-]{0,31}") || id.equals(TntDefinition.DETONATOR) || definition == null) {
                 throw new IllegalArgumentException("Invalid launcher definition: " + id);
             }
             String effect = Objects.requireNonNull(definition.effect, id + ".effect").toLowerCase(Locale.ROOT);
-            if (!List.of("notch", "creeper", "firework", "love", "dj", "rainbow", "water").contains(effect)) {
+            if (!TntDefinition.EFFECTS.contains(effect)) {
                 throw new IllegalArgumentException("Unknown effect: " + effect);
             }
             if (!Double.isFinite(definition.velocity) || definition.velocity < 0 || definition.velocity > 4) {
                 throw new IllegalArgumentException(id + ".velocity must be between 0 and 4");
+            }
+            if (!Double.isFinite(definition.lift) || definition.lift < 0 || definition.lift > 2) {
+                throw new IllegalArgumentException(id + ".lift must be between 0 and 2");
             }
             if (!Float.isFinite(definition.radius) || definition.radius < 0 || definition.radius > 16) {
                 throw new IllegalArgumentException(id + ".radius must be between 0 and 16");
@@ -66,9 +78,10 @@ public record RuntimeConfig(String language, boolean craftingEnabled, int cooldo
             Material selectedFuel = definition.fuelMaterial == null || definition.fuelMaterial.isBlank()
                     ? fuel : material(definition.fuelMaterial, id + ".fuelMaterial");
             definitions.put(id, new TntDefinition(id, effect, definition.name, definition.lore, definition.velocity,
-                    definition.radius, definition.fire, definition.fuseTicks,
+                    definition.lift, definition.radius, definition.fire, definition.fuseTicks,
                     material(definition.craftingMaterial, id + ".craftingMaterial"), definition.craftingCount,
-                    selectedFuel, definition.fuelCount == -1 ? source.gameplay.fuelCount : definition.fuelCount));
+                    selectedFuel, definition.fuelCount == -1 ? source.gameplay.fuelCount : definition.fuelCount,
+                    definition.breakBlocks, definition.damageEntities, definition.regenerate));
         });
         Map<String, String> recipes = new HashMap<>();
         for (TntDefinition definition : definitions.values()) {
@@ -82,12 +95,16 @@ public record RuntimeConfig(String language, boolean craftingEnabled, int cooldo
                         + "; change craftingMaterial or craftingCount");
             }
         }
-        return new RuntimeConfig(language, source.gameplay.craftingEnabled, source.gameplay.cooldownTicks, fuel,
-                source.gameplay.fuelCount, source.debug.uploadEnabled, source.presentation.splashScreen,
-                source.metrics.enabled, source.general.updateNotifications, source.hotReload.enabled,
+        return new RuntimeConfig(source.general.enabled, language, source.gameplay.craftingEnabled,
+                source.gameplay.cooldownTicks, fuel, source.gameplay.fuelCount, source.debug.uploadEnabled,
+                source.presentation.splashScreen, source.presentation.alternateSplashes,
+                source.presentation.commandSounds, DenialChannel.parse(source.presentation.denialChannel), source.metrics.enabled, source.general.updateNotifications, source.hotReload.enabled,
                 source.hotReload.pollIntervalMillis, source.hotReload.cooldownMillis, source.hotReload.notifyOperators,
-                AccessPolicy.from(source.access),
-                EntityLimits.from(source.limits), EffectSettings.from(source.effects), definitions);
+                new GameplayRules(source.gameplay.spectatorLaunching, source.gameplay.placeableLaunchers,
+                        source.gameplay.dispenserLaunchers),
+                AccessPolicy.from(source.access), EntityLimits.from(source.limits), EffectSettings.from(source.effects),
+                SoundSettings.from(source.sounds), RegenerationSettings.from(source.regeneration), NukeSettings.from(source.nuke),
+                DetonatorSettings.from(source.detonator), definitions);
     }
 
     private static Material material(String name, String path) {

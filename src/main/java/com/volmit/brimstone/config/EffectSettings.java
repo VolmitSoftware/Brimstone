@@ -3,7 +3,7 @@ package com.volmit.brimstone.config;
 import java.util.Objects;
 
 public record EffectSettings(int trailIntervalTicks, int trailParticles, int burstParticles, int particlesPerTick,
-                             int secondaryLifetimeTicks) {
+                             int secondaryLifetimeTicks, boolean creeperAI, boolean countdown) {
     public EffectSettings {
         validate(trailIntervalTicks, 1, 200, "trailIntervalTicks");
         validate(trailParticles, 0, 256, "trailParticles");
@@ -15,7 +15,7 @@ public record EffectSettings(int trailIntervalTicks, int trailParticles, int bur
     public static EffectSettings from(BrimstoneConfig.Effects source) {
         Objects.requireNonNull(source, "effects");
         return new EffectSettings(source.trailIntervalTicks, source.trailParticles, source.burstParticles, source.particlesPerTick,
-                source.secondaryLifetimeTicks);
+                source.secondaryLifetimeTicks, source.creeperAI, source.countdown);
     }
 
     private static void validate(int value, int minimum, int maximum, String field) {

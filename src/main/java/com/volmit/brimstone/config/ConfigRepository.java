@@ -10,7 +10,7 @@ public final class ConfigRepository {
     private final File configFile;
 
     public ConfigRepository(File dataFolder) {
-        configFile = new File(dataFolder, "config.toml");
+        configFile = new File(dataFolder, "brimstone.toml");
     }
 
     public PreparedConfig load() throws IOException {
