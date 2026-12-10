@@ -1,189 +1,815 @@
-# Brimstone - lt_LT
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — lt_LT
+#
+# === Failo redagavimas ===
+# plugins/Brimstone/languages/lt_LT.toml
+# Šį failą galima redaguoti tiesiogiai. Vietiniai pakeitimai išsaugomi; trūkstamiems ar netinkamiems įrašams naudojama integruota anglų kalba.
+# /brimstone language server edit lt_LT
+#
+# === Priešdėlis ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === Formatavimas ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === Kintamieji ===
+# Nekeiskite kintamųjų pavadinimų ir naudokite tik konkrečiame pranešime esančius kintamuosius.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&aPritaikyti&7 konfigūracijos ir kalbos failų pakeitimai.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cFailų pakeitimai atmesti; lieka aktyvūs paskutiniai tinkami nustatymai.&r"
-"no-permission" = "{prefix}&r &7› &7&cNeturite leidimo.&r"
-"command.failed" = "{prefix}&r &7› &7&cKomanda nepavyko. Patikrinkite serverio žurnalą.&r"
-"give.done" = "{prefix}&r &7› &7Žaidėjui {player} duota {amount} {id} TNT."
-"give.invalid" = "{prefix}&r &7› &7&cPasirinkite nustatytą TNT ID ir kiekį nuo 1 iki 2304.&r"
-"player.missing" = "{prefix}&r &7› &7&cŠis žaidėjas neprisijungęs.&r"
-"list" = "{prefix}&r &7› &7TNT tipai: {types}"
-"status" = "{prefix}&r &7› &7v{version}: tipų: {types}, aktyvių TNT: {active}, antrinių efektų: {secondary}."
-"clear.done" = "{prefix}&r &7› &7Suplanuotas papildinio sukurtų efektų pašalinimas: {count}."
-"launch.no-fuel" = "{prefix}&r &7› &7&cNeturite pakankamai kuro šiam paleidikliui.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cPalaukite prieš kitą paleidimą.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cNeturite leidimo naudoti šio paleidiklio.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cŠiame pasaulyje negalite paleisti TNT.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cŠioje saugomoje teritorijoje negalite paleisti TNT.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cNeturite leidimo gaminti šio TNT.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cŠiame pasaulyje negalite gaminti TNT.&r"
-"command.description.give" = "Duoti žaidėjui TNT paleidiklį."
-"command.description.list" = "Rodyti nustatytus TNT tipus."
-"command.description.clear" = "Pašalinti papildinio TNT ir antrinius efektus."
-"command.description.config" = "Redaguoti konfigūraciją."
-"command.description.language" = "Pasirinkti arba redaguoti kalbą."
-"command.description.status" = "Rodyti versiją ir vykdymo skaitiklius."
-"command.description.debug" = "Diagnostikos įrankiai"
-"command.parameter.id" = "Nustatytas TNT identifikatorius"
-"command.parameter.player" = "Prisijungusio žaidėjo vardas"
-"command.parameter.amount" = "Paleidiklių skaičius"
-"command.parameter.upload" = "Įkelti diagnostikos ataskaitą"
-"director.help.navigation.parent.hover" = "Grįžti į pirminę komandų grupę"
-"director.help.navigation.back" = "Atgal"
-"director.help.no_subcommands" = "Šiame puslapyje nėra antrinių komandų."
-"director.help.no_description" = "Aprašymas nepateiktas"
-"director.help.command_group" = "Komandų grupė. Spustelėkite, kad atidarytumėte."
-"director.help.category" = "Komandų kategorija"
-"director.help.no_parameters" = "Parametrų nėra. Spustelėkite, kad iš anksto užpildytumėte komandą."
-"director.help.parameters_hover" = "Užveskite pelės žymeklį ant parametrų, kad sužinotumėte daugiau."
-"director.help.parameter.required" = "Šis parametras yra privalomas."
-"director.help.parameter.optional" = "Šis parametras yra neprivalomas."
-"director.help.parameter.default" = "Jei nenurodyta, numatytoji reikšmė yra \"{value}\"."
-"director.help.parameter.type" = "Šio parametro tipas yra {type}."
-"director.help.navigation.previous.hover" = "Ankstesnis puslapis"
-"director.help.navigation.next.hover" = "Kitas puslapis"
-"director.help.navigation.page" = "Puslapis"
-"director.runtime.error.invalid_origin" = "Šios komandos negalima vykdyti iš šio šaltinio."
-"director.runtime.error.unknown_parameter" = "Nežinomas parametro raktas: {key}"
-"director.runtime.error.unexpected_argument" = "Netikėtas argumentas \"{argument}\". Pasirenkami parametrai turi būti nurodyti su raktu, pvz., seed=123"
-"director.runtime.error.unclosed_group" = "Trūksta uždarančio \"]\" parametrui {key}"
-"director.runtime.error.conversion_failed" = "Reikšmės \"{value}\" nepavyko konvertuoti į {type} parametrui {parameter}"
-"director.runtime.error.default_parse_failed" = "Nepavyko nuskaityti parametro {parameter} numatytosios reikšmės"
-"director.runtime.error.missing_argument" = "Trūksta argumento \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "Nepavyko įvykdyti komandos {command}: {reason}"
-"language.menu.your_language" = "Jūsų kalba"
-"language.menu.reset_your_language" = "Atkurti savo kalbą"
-"language.menu.server_default" = "Numatytoji serverio kalba"
-"language.menu.edit_messages" = "Redaguoti kalbos pranešimus"
-"language.menu.use_server_default" = "Naudoti numatytąją serverio kalbą"
-"language.menu.current" = "Dabartinė: {locale}"
-"language.menu.current_with_personal" = "Dabartinė: {locale} (Jūsų: {personal})"
-"language.menu.your_description" = "Keiskite tik jums rodomus pranešimus."
-"language.menu.reset_description" = "Naudokite numatytąją serverio kalbą."
-"language.menu.server_description" = "Keiskite numatytąją serverio kalbą."
-"language.menu.edit_description" = "Atverkite kiekvienos kalbos pranešimų redaktorių."
-"language.menu.select_description" = "Spustelėkite, kad pasirinktumėte šią kalbą."
-"language.menu.remove_personal_description" = "Pašalinkite asmeninį kalbos pasirinkimą."
-"language.menu.no_controls" = "Jums nepasiekiami kalbos nustatymai."
-"language.menu.command" = "Komanda: {command}"
-"language.menu.selected" = "pasirinkta"
-"language.menu.all-volmit-plugins" = "visi Volmit papildiniai"
-"language.error.stopping" = "&cStabdant papildinį kalbos pasirinkimas nepasiekiamas."
-"language.error.editor-player-only" = "&cAtidarykite kalbos redaktorių žaidime."
-"language.usage.editor" = "&7Naudojimas: /{command} language server edit [locale]"
-"language.usage.selection" = "&7Naudojimas: /{command} language self [locale|reset] arba server [locale]"
-"language.usage.volmit-selection" = "&7Naudojimas: /volmit plugins languages [locale]"
-"language.usage.update" = "&7Naudojimas: /{command} language update"
-"language.error.no-providers" = "&cNėra prieinamų Volmit kalbų teikėjų."
-"language.error.numeric-page" = "&cĮveskite puslapio numerį."
-"language.error.personal-player-only" = "&cŽaidėjo kalbos nuostatas galima pasirinkti tik žaidime."
-"language.error.personal-permission" = "&cNeturite leidimo pasirinkti savo kalbos."
-"language.error.plugin-personal-permission" = "&cNeturite leidimo pasirinkti savo kalbos papildiniui {plugin}."
-"language.error.plugin-server-permission" = "&cNeturite leidimo keisti papildinio {plugin} serverio kalbos."
-"language.error.server-locale-required" = "&cPasirinkite numatytosios serverio kalbos kodą, pavyzdžiui, en_US."
-"language.error.unavailable-for-all" = "&cKalba {locale} prieinama ne visiems pasirinktiems papildiniams."
-"language.selection.preparing" = "&7Ruošiama kalba {locale} ({target})..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cNepavyko išsaugoti kalbos pasirinkimo; patikrinkite serverio konsolę."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} neprieinama; naudojama anglų kalba (en_US)."
-"language.selection.personal-selected" = "{plugin}&r &7› &7Dabar jūsų kalba yra {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7Dabar serverio kalba yra {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7Dabar jūsų kalba atitinka numatytąją serverio kalbą."
-"language.update.checking" = "{plugin}&r &7› &7Tikrinami kalbų saugyklos pakeitimai..."
-"language.update.unchanged" = "{plugin}&r &7› &7Įdiegtos kalbos jau atitinka saugyklą."
-"language.update.applied" = "{plugin}&r &7› &7Kalba {locale} atnaujinta (pridėta: {added}, pakeista: {updated}, išsaugota vietinių pakeitimų: {kept})."
-"language.update.cooldown" = "{plugin}&r &7› &7Kalbų saugykla neseniai tikrinta; bandykite dar kartą po {remaining}."
-"language.update.locale-failed" = "{plugin}&r &7› &7&cKalba {locale} neatnaujinta: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cKalbų atnaujinti nepavyko: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "Kalbos"
-"language.editor.section.search" = "Ieškoti"
-"language.editor.section.search-title" = "{locale} / Ieškoti"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7Įkeliami kalbos {locale} pranešimai..."
-"language.editor.prompt.search" = "&7Ieškokite pranešimo rakto arba teksto. Norėdami grįžti, įveskite cancel."
-"language.editor.prompt.value" = "&7Pokalbyje įveskite naują rakto {key} reikšmę."
-"language.editor.prompt.current" = "&7Dabartinė reikšmė: {value}"
-"language.editor.prompt.variables" = "&7Kintamieji: {variables}"
-"language.editor.prompt.guidance" = "&7Naudokite \\n naujai eilutei, \\\\ atvirkštiniam pasvirajam brūkšniui arba įveskite cancel, kad grįžtumėte."
-"language.editor.input.expired" = "&eBaigėsi kalbos redaktoriaus įvesties laikas."
-"language.editor.input.too-long" = "&cĮvestyje gali būti ne daugiau kaip {maximum} simbolių."
-"language.editor.input.unable-to-save" = "&cNepavyko išsaugoti: {reason}"
-"language.editor.navigation.back" = "&eAtgal&r"
-"language.editor.navigation.close" = "&cUždaryti&r"
-"language.editor.navigation.previous-page" = "&eAnkstesnis puslapis&r"
-"language.editor.navigation.next-page" = "&eKitas puslapis&r"
-"language.editor.search.messages" = "Ieškoti pranešimų"
-"language.editor.search.messages-lore" = "Spustelėkite, kad ieškotumėte visuose pranešimuose."
-"language.editor.search.clear" = "Išvalyti paiešką"
-"language.editor.message.current-value" = "&7Dabartinė reikšmė:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7Spustelėkite, kad redaguotumėte daugiskaitos formą.&r"
-"language.editor.message.edit-lines" = "&7Spustelėkite, kad redaguotumėte atskiras eilutes.&r"
-"language.editor.message.edit-chat" = "&7Spustelėkite, kad redaguotumėte pokalbyje.&r"
-"language.editor.locale.open" = "&8Spustelėkite, kad atidarytumėte šią kalbą.&r"
-"language.editor.category.message-count" = "&7Pranešimų: {count}&r"
-"language.editor.category.open" = "&8Spustelėkite, kad atidarytumėte šią kategoriją.&r"
-"language.editor.error.no-permission" = "&cNeturite leidimo redaguoti papildinio {plugin} kalbų."
-"language.editor.error.unable-to-edit" = "&cNepavyko redaguoti: {reason}"
-"language.editor.saved.summary" = "&7{locale} išsaugota. Kalbų pasirinkimai nepakeisti."
-"language.editor.saved.change" = "&7{key}: „{before}“ pakeista į „{after}“."
-"language.editor.part.line" = "Eilutė {line}"
-"language.editor.value.none" = "Nėra"
-"language.editor.value.empty" = "(tuščia)"
-"debug.error.missing-permission" = "&cTrūksta leidimo: {permission}"
-"debug.error.already-preparing" = "&cPapildinio {plugin} diagnostikos ataskaita jau rengiama."
-"debug.error.already-preparing-short" = "&cDiagnostikos ataskaita jau rengiama."
-"debug.preparing" = "&7Rengiama papildinio {plugin} diagnostikos ataskaita..."
-"debug.error.schedule-failed" = "&cNepavyko suplanuoti diagnostikos ataskaitos rengimo."
-"debug.error.provider-closed" = "&cDiagnostikos duomenų teikėjas uždarytas."
-"debug.error.closed-before-capture" = "&cDiagnostikos duomenų teikėjas buvo uždarytas prieš surenkant ataskaitos duomenis."
-"debug.error.writer-schedule-failed" = "&cNepavyko suplanuoti diagnostikos ataskaitos rašymo."
-"debug.error.capture-failed" = "&cNepavyko surinkti diagnostikos ataskaitos duomenų; patikrinkite serverio konsolę."
-"debug.error.closed-before-write" = "&cDiagnostikos duomenų teikėjas buvo uždarytas prieš įrašant ataskaitą."
-"debug.error.write-failed" = "&cNepavyko įrašyti diagnostikos ataskaitos; patikrinkite serverio konsolę."
-"debug.upload.interrupted" = "&7Diagnostikos ataskaitos įkėlimas nutrauktas; vietinė ataskaita išsaugota."
-"debug.upload.failed" = "&cNepavyko įkelti diagnostikos ataskaitos; vietinė ataskaita išsaugota."
-"debug.upload.completed" = "&7Įkelta pavadinimu VolmitSoftware - {plugin} - v{version}."
-"debug.action.open" = "Atidaryti: {url}"
-"debug.action.open-description" = "Atidaryti įkeltą diagnostikos ataskaitą."
-"debug.saved" = "&7Papildinio {plugin} diagnostikos ataskaita išsaugota: {path}."
-"debug.action.copy-path" = "Kopijuoti vietinį kelią"
-"debug.action.copy-path-description" = "Kopijuoti vietinės ataskaitos kelią."
-"config.editor.title" = "{plugin} / Konfigūracija"
-"config.editor.section" = "Skyrius: {path}"
-"config.editor.page" = "Puslapis {page} iš {pages}"
-"config.editor.entry" = "Įrašas {number}"
-"config.editor.current" = "Dabar: {value}"
-"config.editor.open" = "Spustelėkite, kad atidarytumėte šį skyrių."
-"config.editor.toggle" = "Spustelėkite, kad perjungtumėte reikšmę: tiesa arba netiesa."
-"config.editor.edit" = "Spustelėkite, kad pokalbyje įvestumėte naują reikšmę."
-"config.editor.adjust" = "Kairysis spustelėjimas +{step}, dešinysis -{step}, Shift x10, Q – įvesti tikslią reikšmę."
-"config.editor.type.text" = "Tekstas; kabučių nereikia."
-"config.editor.type.integer" = "Įveskite sveikąjį skaičių."
-"config.editor.type.decimal" = "Įveskite skaičių, pavyzdžiui, 0.25."
-"config.editor.type.list" = "Naudokite TOML sąrašą, pvz., [\"stone\", \"deepslate\"]."
-"config.editor.prompt" = "Įveskite naują {path} reikšmę. Norėdami grįžti, įveskite cancel."
-"config.editor.expired" = "Baigėsi konfigūracijos įvesties laikas."
-"config.editor.too-long" = "Įveskite iki {maximum} simbolių."
-"config.editor.saving" = "Išsaugoma konfigūracija..."
-"config.editor.saved" = "{path} išsaugota. Pakeitimai taikomi automatiškai."
-"config.editor.failed" = "Nepavyko redaguoti konfigūracijos: {reason}"
-"config.editor.loading" = "Įkeliama konfigūracija..."
-"config.editor.empty" = "Šiame skyriuje nėra nustatymų."
-"config.editor.player-only" = "Atidarykite konfigūracijos redaktorių žaidime."
-"config.editor.no-permission" = "Neturite leidimo redaguoti šios konfigūracijos."
-"config.editor.back" = "Atgal"
-"config.editor.previous" = "Ankstesnis puslapis"
-"config.editor.next" = "Kitas puslapis"
-"config.editor.refresh" = "Atnaujinti"
-"config.editor.close" = "Uždaryti"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cPasiekėte savo aktyvių TNT ribą.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cŠis pasaulis pasiekė aktyvių TNT ribą.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cServeris pasiekė aktyvių TNT ribą.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&aPritaikyti&7 konfigūracijos ir kalbos failų pakeitimai.&r"
+failed = "{prefix}&r &7› &7&cFailų pakeitimai atmesti; lieka aktyvūs paskutiniai tinkami nustatymai.&r"
 
-"version" = "{prefix}&r &7› &7Versija {version}"
-"command.description.debug_dump" = "Išsaugoti diagnostikos ataskaitą"
-"command.description.version" = "Rodyti įdiegtą Brimstone versiją"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cNeturite leidimo.&r"
+failed = "{prefix}&r &7› &7&cKomanda nepavyko. Patikrinkite serverio žurnalą.&r"
+give_done = "{prefix}&r &7› &7Žaidėjui {player} duota {amount} {id} TNT."
+give_invalid = "{prefix}&r &7› &7&cPasirinkite nustatytą TNT ID ir kiekį nuo 1 iki 2304.&r"
+player_missing = "{prefix}&r &7› &7&cŠis žaidėjas neprisijungęs.&r"
+clear_done = "{prefix}&r &7› &7Suplanuotas papildinio sukurtų efektų pašalinimas: {count}."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &apakeista&7 iš &f{old}&r &7į &f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eTai pašalins {count} priklausančių efektų visiems. Norėdami patvirtinti, paleiskite komandą dar kartą per 10 sekundžių.&r"
+clear_invalid = "{prefix}&r &7› &7&cNaudokite clear, clear player <vardas> arba clear world <pavadinimas>.&r"
+world_missing = "{prefix}&r &7› &7&cPasaulis {world} neįkeltas.&r"
+players_only = "{prefix}&r &7› &7&cTai gali naudoti tik žaidėjai.&r"
+toggle_invalid = "{prefix}&r &7› &7&cNaudokite launching, notices arba sounds, tada on arba off.&r"
+toggle_done = "{prefix}&r &7› &7{toggle} dabar {state}&7."
+preset_invalid = "{prefix}&r &7› &7&cNaudokite survival, low-particles arba celebration.&r"
+preset_confirm = "{prefix}&r &7› &7&eRinkinio {preset}&e taikymas pakeis kelis nustatymus. Norėdami patvirtinti, per 10 sekundžių dar kartą paleiskite /brimstone preset {id}.&r"
+preset_done = "{prefix}&r &7› &7{preset}&7 rinkinys &apritaikytas&7."
+give_detonator = "{prefix}&r &7› &7Žaidėjui {player} duota {amount} × Nuotolinis detonatorius."
+
+[command.description]
+give = "Duoti TNT paleidiklį arba detonatorių žaidėjui."
+list = "Rodyti nustatytus TNT tipus."
+clear = "Pašalinti priklausančius TNT ir antrinius efektus visiems, žaidėjui arba pasauliui."
+config = "Redaguoti konfigūraciją."
+language = "Pasirinkti arba redaguoti kalbą."
+status = "Rodyti nustatymus, TNT skaitiklius ir integracijas."
+debug = "Diagnostikos įrankiai"
+debug_dump = "Išsaugoti diagnostikos ataskaitą"
+version = "Rodyti įdiegtą Brimstone versiją"
+info = "Rodyti vieno TNT tipo informaciją."
+check = "Patikrinti, ar paleidimas pavyktų dabar."
+menu = "Atidaryti paleidiklių naršyklę."
+toggle = "Įjungti arba išjungti savo paleidimą, pranešimus ar garsus."
+preset = "Taikyti iš anksto paruoštą nustatymų rinkinį."
+
+[command.parameter]
+id = "Nustatytas TNT identifikatorius"
+player = "Prisijungusio žaidėjo vardas"
+amount = "Paleidiklių skaičius"
+page = "Sąrašo puslapio numeris"
+upload = "Įkelti diagnostikos ataskaitą"
+scope = "player arba world; tuščia pašalina viską"
+target = "Žaidėjo arba pasaulio pavadinimas"
+toggle = "launching, notices arba sounds"
+state = "on, off arba tuščia, kad perjungtumėte"
+preset = "survival, low-particles arba celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cŠiam paleidikliui reikia {count} {item}.&r"
+cooldown = "{prefix}&r &7› &7&cPalaukite {seconds} s prieš kitą paleidimą.&r"
+disabled = "{prefix}&r &7› &7&cTNT paleidimai išjungti.&r"
+no_permission = "{prefix}&r &7› &7&cNeturite leidimo naudoti šio paleidiklio.&r"
+spectator = "{prefix}&r &7› &7&cStebėtojai negali paleisti TNT.&r"
+toggled = "{prefix}&r &7› &7&cJūsų paleidimas išjungtas. Naudokite /brimstone toggle launching on.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cPasiekėte savo aktyvių TNT ribą.&r"
+world = "{prefix}&r &7› &7&cŠis pasaulis pasiekė aktyvių TNT ribą.&r"
+server = "{prefix}&r &7› &7&cServeris pasiekė aktyvių TNT ribą.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cŠiame pasaulyje negalite paleisti TNT.&r"
+protection = "{prefix}&r &7› &7&cŠioje saugomoje teritorijoje negalite paleisti TNT.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cNeturite leidimo gaminti šio TNT.&r"
+world = "{prefix}&r &7› &7&cŠiame pasaulyje negalite gaminti TNT.&r"
+
+[status]
+header = "Brimstone būsena"
+configuration = "&7Paleidimai {enabled} &8|&r &7kalba &f{language}&r &8|&r &7karštas įkėlimas {hot_reload}"
+effects = "&7TNT tipai &f{types}&r &8|&r &7aktyvūs TNT &f{active}&r &8|&r &7antriniai efektai &f{secondary}&r"
+services = "&7Gaminimas {crafting} &8|&r &7statistika {metrics} &8|&r &7pranešimai apie atnaujinimus {updates}"
+compatibility = "&7Suderinamumas &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7Integracijos &8|&r &7WorldGuard {worldguard} &8|&r &7apsaugos papildiniai {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7Padėti paleidikliai &f{placed}&r &8|&r &7blokai, laukiantys atkūrimo &f{regenerating}&r"
+personal = "&7Jūs &8|&r &7atvėsimas &f{cooldown}&r &8|&r &7aktyvūs TNT &f{active}&7/&f{limit}&r &8|&r &7paleidimai šioje sesijoje &f{launches}&r"
+
+[status.state]
+enabled = "&aįjungta&r"
+disabled = "&cišjungta&r"
+ready = "&aparuošta&r"
+absent = "&7nėra&r"
+degraded = "&csutrikęs&r"
+
+[gui]
+title = "Brimstone › Konfigūracija"
+
+[gui.languages]
+name = "Kalbos"
+description = "Redaguoti kiekvienos įdiegtos kalbos pranešimus."
+
+[gui.setting.general]
+name = "Bendrieji"
+description = "Paleidimų jungiklis, serverio kalba ir pranešimai apie atnaujinimus."
+
+[gui.setting.general.enabled]
+name = "Paleidimai"
+description = "Leisti naujus TNT paleidimus."
+
+[gui.setting.general.language]
+name = "Serverio kalba"
+description = "Numatytoji kalba konsolei ir žaidėjams, kurie nepasirinko savosios."
+
+[gui.setting.general.updateNotifications]
+name = "Pranešimai apie atnaujinimus"
+description = "Pranešti žaidėjams su brimstone.update apie naujesnes versijas."
+
+[gui.setting.metrics]
+name = "Statistika"
+description = "Anonimiška bStats naudojimo statistika."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "Siųsti anonimišką naudojimo statistiką į bStats."
+
+[gui.setting.presentation]
+name = "Pateikimas"
+description = "Paleidimo reklamjuostė, komandų garsai ir vieta, kurioje rodomi atmetimo pranešimai."
+
+[gui.setting.presentation.splashScreen]
+name = "Paleidimo reklamjuostė"
+description = "Paleidžiant serverį rodyti Brimstone reklamjuostę."
+
+[gui.setting.presentation.alternateSplashes]
+name = "Alternatyvios reklamjuostės"
+description = "Leisti kartais naudoti alternatyvią reklamjuostę."
+
+[gui.setting.presentation.commandSounds]
+name = "Komandų garsai"
+description = "Groti garsą, kai komanda, meniu veiksmas ar išsaugotas pakeitimas pavyksta arba nepavyksta."
+
+[gui.setting.hotReload]
+name = "Karštas įkėlimas"
+description = "Taikyti redaguotus failus be paleidimo iš naujo."
+
+[gui.setting.hotReload.enabled]
+name = "Automatinis įkėlimas"
+description = "Automatiškai taikyti konfigūracijos ir kalbos failų pakeitimus."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "Tikrinimo intervalas"
+description = "Milisekundės tarp failų patikrinimų, 250 iki 60000."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "Laukimo laikas"
+description = "Kiek milisekundžių failas turi nesikeisti, kol pakeitimas pritaikomas, 250 iki 60000."
+
+[gui.setting.hotReload.notifyOperators]
+name = "Pranešti operatoriams"
+description = "Rodyti pritaikytus ar atmestus failų pakeitimus veiksmų juostoje."
+
+[gui.setting.debug]
+name = "Diagnostika"
+description = "Diagnostikos ataskaitų įkėlimas."
+
+[gui.setting.debug.uploadEnabled]
+name = "Ataskaitų įkėlimas"
+description = "Leisti paprašius įkelti derinimo ataskaitas į mclo.gs."
+
+[gui.setting.gameplay]
+name = "Žaidimo eiga"
+description = "Gaminimas, atvėsimas, kuras, stebėtojai ir padėti ar dozatoriaus paleidikliai."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "Gaminimas"
+description = "Registruoti paleidiklių gaminimo receptus."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "Atvėsimas"
+description = "Tikai tarp vieno žaidėjo paleidimų, 0 iki 72000."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "Kuro daiktas"
+description = "Numatytasis daiktas, sunaudojamas per kiekvieną paleidimą."
+
+[gui.setting.gameplay.fuelCount]
+name = "Kuro kiekis"
+description = "Numatytasis kuro daiktų kiekis vienam paleidimui, 0 iki 64."
+
+[gui.setting.access]
+name = "Prieiga"
+description = "Pasauliai ir apsaugos patikros, lemiančios, kur TNT gali veikti."
+
+[gui.setting.access.worldMode]
+name = "Pasaulių režimas"
+description = "ALL, ALLOWLIST arba DENYLIST."
+
+[gui.setting.access.worlds]
+name = "Pasauliai"
+description = "Pasaulių pavadinimai, kuriuos naudoja pasaulių režimas."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED arba DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "Apsaugos papildiniai"
+description = "Drausti TNT efektus ten, kur paleidęs žaidėjas negalėtų laužti blokų."
+
+[gui.setting.limits]
+name = "Ribos"
+description = "Aktyvių TNT ir jų sukuriamų creeperių bei fejerverkų ribos."
+
+[gui.setting.limits.tntPerPlayer]
+name = "TNT žaidėjui"
+description = "Aktyvūs paleisti TNT vienam žaidėjui, 0 iki 10000."
+
+[gui.setting.limits.tntPerWorld]
+name = "TNT pasauliui"
+description = "Aktyvūs paleisti TNT viename pasaulyje, 0 iki 10000."
+
+[gui.setting.limits.tntPerServer]
+name = "TNT serveriui"
+description = "Aktyvūs paleisti TNT serveryje, 0 iki 10000."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "Antriniai žaidėjui"
+description = "Aktyvūs creeperiai ir fejerverkai iš vieno žaidėjo TNT, 0 iki 50000."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "Antriniai pasauliui"
+description = "Aktyvūs creeperiai ir fejerverkai viename pasaulyje, 0 iki 50000."
+
+[gui.setting.limits.secondaryPerServer]
+name = "Antriniai serveriui"
+description = "Aktyvūs creeperiai ir fejerverkai serveryje, 0 iki 50000."
+
+[gui.setting.effects]
+name = "Efektai"
+description = "Dalelių ribos, antrinių efektų trukmė, creeper elgsena ir degiklio atgalinis skaičiavimas."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "Pėdsako intervalas"
+description = "Tikai tarp dalelių pėdsako impulsų, 1 iki 200."
+
+[gui.setting.effects.trailParticles]
+name = "Pėdsako dalelės"
+description = "Dalelės kiekviename pėdsako impulse, 0 iki 256."
+
+[gui.setting.effects.burstParticles]
+name = "Sprogimo dalelės"
+description = "Dalelės kiekviename sprogimo pliūpsnyje, 0 iki 4096."
+
+[gui.setting.effects.particlesPerTick]
+name = "Dalelių biudžetas"
+description = "Dalelės, kurias Brimstone gali išskirti per tiką, 0 iki 65536."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "Antrinių gyvavimas"
+description = "Tikai, po kurių antrinis creeperis ar fejerverkas pašalinamas, 1 iki 72000."
+
+[gui.setting.effects.creeperAI]
+name = "Creeperių DI"
+description = "Leisti creeper efekto creeperiams vytis žaidėjus ir sprogti šalia jų."
+
+[gui.setting.definitions]
+name = "Paleidikliai"
+description = "Paleidiklių apibrėžtys pagal ID."
+
+[gui.setting.definitions.entry.effect]
+name = "Efektas"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender arba nuke."
+
+[gui.setting.definitions.entry.name]
+name = "Daikto pavadinimas"
+description = "Rodomas pavadinimas su & spalvų kodais."
+
+[gui.setting.definitions.entry.lore]
+name = "Daikto aprašas"
+description = "Aprašo eilutės su & spalvų kodais."
+
+[gui.setting.definitions.entry.velocity]
+name = "Greitis"
+description = "Paleidimo greitis blokais per tiką, 0 iki 4."
+
+[gui.setting.definitions.entry.lift]
+name = "Pakilimas"
+description = "Papildomas paleidimo greitis aukštyn blokais per tiką, 0 iki 2."
+
+[gui.setting.definitions.entry.radius]
+name = "Spindulys"
+description = "Sprogimo spindulys, 0 iki 16."
+
+[gui.setting.definitions.entry.fire]
+name = "Ugnis"
+description = "Uždegti ugnį aplink sprogimą."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "Dagtis"
+description = "Dagties ilgis tikais, 1 iki 1200."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "Recepto ingredientas"
+description = "Daiktas, recepte derinamas su vienu TNT."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "Recepto kiekis"
+description = "Ingrediento kiekis, 0 iki 8; nulis praleidžia receptą."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "Kuro daiktas"
+description = "Šio paleidiklio kuras; tuščia reikšmė naudoja žaidimo eigos numatytąjį."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "Kuro kiekis"
+description = "Kuras vienam paleidimui, -1 iki 64; -1 naudoja žaidimo eigos numatytąjį."
+
+[director.help]
+no_subcommands = "Šiame puslapyje nėra antrinių komandų."
+no_description = "Aprašymas nepateiktas"
+command_group = "Komandų grupė. Spustelėkite, kad atidarytumėte."
+category = "Komandų kategorija"
+no_parameters = "Parametrų nėra. Spustelėkite, kad iš anksto užpildytumėte komandą."
+parameters_hover = "Užveskite pelės žymeklį ant parametrų, kad sužinotumėte daugiau."
+
+[director.help.navigation]
+back = "Atgal"
+page = "Puslapis"
+
+[director.help.navigation.parent]
+hover = "Grįžti į pirminę komandų grupę"
+
+[director.help.navigation.previous]
+hover = "Ankstesnis puslapis"
+
+[director.help.navigation.next]
+hover = "Kitas puslapis"
+
+[director.help.parameter]
+required = "Šis parametras yra privalomas."
+optional = "Šis parametras yra neprivalomas."
+default = "Jei nenurodyta, numatytoji reikšmė yra \"{value}\"."
+type = "Šio parametro tipas yra {type}."
+
+[director.runtime.error]
+invalid_origin = "Šios komandos negalima vykdyti iš šio šaltinio."
+unknown_parameter = "Nežinomas parametro raktas: {key}"
+unexpected_argument = "Netikėtas argumentas \"{argument}\". Pasirenkami parametrai turi būti nurodyti su raktu, pvz., seed=123"
+unclosed_group = "Trūksta uždarančio \"]\" parametrui {key}"
+conversion_failed = "Reikšmės \"{value}\" nepavyko konvertuoti į {type} parametrui {parameter}"
+default_parse_failed = "Nepavyko nuskaityti parametro {parameter} numatytosios reikšmės"
+missing_argument = "Trūksta argumento \"{parameter}\" ({type})"
+execution_failed = "Nepavyko įvykdyti komandos {command}: {reason}"
+
+[language.menu]
+your_language = "Jūsų kalba"
+reset_your_language = "Atkurti savo kalbą"
+server_default = "Numatytoji serverio kalba"
+edit_messages = "Redaguoti kalbos pranešimus"
+use_server_default = "Naudoti numatytąją serverio kalbą"
+current = "Dabartinė: {locale}"
+current_with_personal = "Dabartinė: {locale} (Jūsų: {personal})"
+your_description = "Keiskite tik jums rodomus pranešimus."
+reset_description = "Naudokite numatytąją serverio kalbą."
+server_description = "Keiskite numatytąją serverio kalbą."
+edit_description = "Atverkite kiekvienos kalbos pranešimų redaktorių."
+select_description = "Spustelėkite, kad pasirinktumėte šią kalbą."
+remove_personal_description = "Pašalinkite asmeninį kalbos pasirinkimą."
+no_controls = "Jums nepasiekiami kalbos nustatymai."
+command = "Komanda: {command}"
+selected = "pasirinkta"
+all-volmit-plugins = "visi Volmit papildiniai"
+
+[language.error]
+stopping = "&cStabdant papildinį kalbos pasirinkimas nepasiekiamas."
+editor-player-only = "&cAtidarykite kalbos redaktorių žaidime."
+no-providers = "&cNėra prieinamų Volmit kalbų teikėjų."
+numeric-page = "&cĮveskite puslapio numerį."
+personal-player-only = "&cŽaidėjo kalbos nuostatas galima pasirinkti tik žaidime."
+personal-permission = "&cNeturite leidimo pasirinkti savo kalbos."
+plugin-personal-permission = "&cNeturite leidimo pasirinkti savo kalbos papildiniui {plugin}."
+plugin-server-permission = "&cNeturite leidimo keisti papildinio {plugin} serverio kalbos."
+server-locale-required = "&cPasirinkite numatytosios serverio kalbos kodą, pavyzdžiui, en_US."
+unavailable-for-all = "&cKalba {locale} prieinama ne visiems pasirinktiems papildiniams."
+
+[language.usage]
+editor = "&7Naudojimas: /{command} language server edit [locale]"
+selection = "&7Naudojimas: /{command} language self [locale|reset] arba server [locale]"
+volmit-selection = "&7Naudojimas: /volmit plugins languages [locale]"
+update = "&7Naudojimas: /{command} language update"
+
+[language.selection]
+preparing = "&7Ruošiama kalba {locale} ({target})..."
+save-failed = "{plugin}&r &7› &7&cNepavyko išsaugoti kalbos pasirinkimo; patikrinkite serverio konsolę."
+english-fallback = "{plugin}&r &7› &7&e{locale} neprieinama; naudojama anglų kalba (en_US)."
+personal-selected = "{plugin}&r &7› &7Dabar jūsų kalba yra {locale}."
+server-selected = "{plugin}&r &7› &7Dabar serverio kalba yra {locale}."
+server-default-selected = "{plugin}&r &7› &7Dabar jūsų kalba atitinka numatytąją serverio kalbą."
+
+[language.update]
+checking = "{plugin}&r &7› &7Tikrinami kalbų saugyklos pakeitimai..."
+unchanged = "{plugin}&r &7› &7Įdiegtos kalbos jau atitinka saugyklą."
+applied = "{plugin}&r &7› &7Kalba {locale} atnaujinta (pridėta: {added}, pakeista: {updated}, išsaugota vietinių pakeitimų: {kept})."
+cooldown = "{plugin}&r &7› &7Kalbų saugykla neseniai tikrinta; bandykite dar kartą po {remaining}."
+locale-failed = "{plugin}&r &7› &7&cKalba {locale} neatnaujinta: {reason}"
+failed = "{plugin}&r &7› &7&cKalbų atnaujinti nepavyko: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7Įkeliami kalbos {locale} pranešimai..."
+
+[language.editor.section]
+languages = "Kalbos"
+search = "Ieškoti"
+search-title = "{locale} / Ieškoti"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7Ieškokite pranešimo rakto arba teksto. Norėdami grįžti, įveskite cancel."
+value = "&7Pokalbyje įveskite naują rakto {key} reikšmę."
+current = "&7Dabartinė reikšmė: {value}"
+variables = "&7Kintamieji: {variables}"
+guidance = "&7Naudokite \\n naujai eilutei, \\\\ atvirkštiniam pasvirajam brūkšniui arba įveskite cancel, kad grįžtumėte."
+
+[language.editor.input]
+expired = "&eBaigėsi kalbos redaktoriaus įvesties laikas."
+too-long = "&cĮvestyje gali būti ne daugiau kaip {maximum} simbolių."
+unable-to-save = "&cNepavyko išsaugoti: {reason}"
+
+[language.editor.navigation]
+back = "&eAtgal&r"
+close = "&cUždaryti&r"
+previous-page = "&eAnkstesnis puslapis&r"
+next-page = "&eKitas puslapis&r"
+
+[language.editor.search]
+messages = "Ieškoti pranešimų"
+messages-lore = "Spustelėkite, kad ieškotumėte visuose pranešimuose."
+clear = "Išvalyti paiešką"
+
+[language.editor.message]
+current-value = "&7Dabartinė reikšmė:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7Spustelėkite, kad redaguotumėte daugiskaitos formą.&r"
+edit-lines = "&7Spustelėkite, kad redaguotumėte atskiras eilutes.&r"
+edit-chat = "&7Spustelėkite, kad redaguotumėte pokalbyje.&r"
+
+[language.editor.locale]
+open = "&8Spustelėkite, kad atidarytumėte šią kalbą.&r"
+
+[language.editor.category]
+message-count = "&7Pranešimų: {count}&r"
+open = "&8Spustelėkite, kad atidarytumėte šią kategoriją.&r"
+
+[language.editor.error]
+no-permission = "&cNeturite leidimo redaguoti papildinio {plugin} kalbų."
+unable-to-edit = "&cNepavyko redaguoti: {reason}"
+
+[language.editor.saved]
+summary = "&7{locale} išsaugota. Kalbų pasirinkimai nepakeisti."
+change = "&7{key}: „{before}“ pakeista į „{after}“."
+
+[language.editor.part]
+line = "Eilutė {line}"
+
+[language.editor.value]
+none = "Nėra"
+empty = "(tuščia)"
+
+[debug]
+preparing = "&7Rengiama papildinio {plugin} diagnostikos ataskaita..."
+saved = "&7Papildinio {plugin} diagnostikos ataskaita išsaugota: {path}."
+
+[debug.error]
+missing-permission = "&cTrūksta leidimo: {permission}"
+already-preparing = "&cPapildinio {plugin} diagnostikos ataskaita jau rengiama."
+already-preparing-short = "&cDiagnostikos ataskaita jau rengiama."
+schedule-failed = "&cNepavyko suplanuoti diagnostikos ataskaitos rengimo."
+provider-closed = "&cDiagnostikos duomenų teikėjas uždarytas."
+closed-before-capture = "&cDiagnostikos duomenų teikėjas buvo uždarytas prieš surenkant ataskaitos duomenis."
+writer-schedule-failed = "&cNepavyko suplanuoti diagnostikos ataskaitos rašymo."
+capture-failed = "&cNepavyko surinkti diagnostikos ataskaitos duomenų; patikrinkite serverio konsolę."
+closed-before-write = "&cDiagnostikos duomenų teikėjas buvo uždarytas prieš įrašant ataskaitą."
+write-failed = "&cNepavyko įrašyti diagnostikos ataskaitos; patikrinkite serverio konsolę."
+
+[debug.upload]
+interrupted = "&7Diagnostikos ataskaitos įkėlimas nutrauktas; vietinė ataskaita išsaugota."
+failed = "&cNepavyko įkelti diagnostikos ataskaitos; vietinė ataskaita išsaugota."
+completed = "&7Įkelta pavadinimu VolmitSoftware - {plugin} - v{version}."
+
+[debug.action]
+open = "Atidaryti: {url}"
+open-description = "Atidaryti įkeltą diagnostikos ataskaitą."
+copy-path = "Kopijuoti vietinį kelią"
+copy-path-description = "Kopijuoti vietinės ataskaitos kelią."
+
+[config.editor]
+title = "{plugin} / Konfigūracija"
+section = "Skyrius: {path}"
+page = "Puslapis {page} iš {pages}"
+entry = "Įrašas {number}"
+current = "Dabar: {value}"
+open = "Spustelėkite, kad atidarytumėte šį skyrių."
+toggle = "Spustelėkite, kad perjungtumėte reikšmę: tiesa arba netiesa."
+edit = "Spustelėkite, kad pokalbyje įvestumėte naują reikšmę."
+prompt = "Įveskite naują {path} reikšmę. Norėdami grįžti, įveskite cancel."
+expired = "Baigėsi konfigūracijos įvesties laikas."
+too-long = "Įveskite iki {maximum} simbolių."
+saving = "Išsaugoma konfigūracija..."
+saved = "{path} išsaugota. Pakeitimai taikomi automatiškai."
+failed = "Nepavyko redaguoti konfigūracijos: {reason}"
+loading = "Įkeliama konfigūracija..."
+empty = "Šiame skyriuje nėra nustatymų."
+player-only = "Atidarykite konfigūracijos redaktorių žaidime."
+no-permission = "Neturite leidimo redaguoti šios konfigūracijos."
+back = "Atgal"
+previous = "Ankstesnis puslapis"
+next = "Kitas puslapis"
+refresh = "Atnaujinti"
+close = "Uždaryti"
+adjust = "Kairysis spustelėjimas +{step}, dešinysis -{step}, Shift x10, Q – įvesti tikslią reikšmę."
+
+[config.editor.type]
+text = "Tekstas; kabučių nereikia."
+integer = "Įveskite sveikąjį skaičių."
+decimal = "Įveskite skaičių, pavyzdžiui, 0.25."
+list = "Naudokite TOML sąrašą, pvz., [\"stone\", \"deepslate\"]."
+
+[gui.presets]
+name = "Rinkiniai"
+description = "Taikyti nustatymų rinkinį išgyvenimui, mažiau dalelių arba šventei."
+
+[list]
+header = "TNT tipai"
+hint = "Užveskite žymeklį ant tipo, kad pamatytumėte informaciją, arba spustelėkite, kad atidarytumėte pilną kortelę."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7Efektas &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7Spindulys &f{radius}&r &8|&r &7degiklis &f{fuse} s&r &8|&r &7ugnis {fire}"
+motion = "&7Greitis &f{velocity}&r &8|&r &7kėlimas &f{lift}&r"
+fuel = "&7Kuras &f{count} {item}&r"
+recipe = "&7Receptas &fvienas TNT ir {count} {item}&r"
+recipe_none = "&7Receptas &fnėra&r"
+flags = "&7Griauna blokus {blocks} &8|&r &7žaloja esybes {entities} &8|&r &7atkuria {regenerate}"
+
+[item.detonator]
+name = "&cNuotolinis detonatorius"
+lore = "&7Spustelėkite dešiniuoju mygtuku, kad susprogdintumėte paleistus ir padėtus savo TNT."
+
+[menu.launchers]
+title = "Brimstone › Paleidikliai"
+
+[menu.launcher]
+take = "&eSpustelėkite vienam, Shift+spustelėjimas gauna 16."
+details = "&eSpustelėkite, kad pokalbyje pamatytumėte pilną kortelę."
+
+[menu.presets]
+title = "Brimstone › Rinkiniai"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aPasirinkta"
+choose = "&eSpustelėkite, kad pasirinktumėte."
+held = "&fNaudoti laikomą daiktą: {item}"
+current = "&fDabartinis: {item}"
+type = "&fĮveskite reikšmę pokalbyje"
+included = "&aĮtraukta&7, spustelėkite, kad pašalintumėte."
+excluded = "&7Neįtraukta, spustelėkite, kad pridėtumėte."
+
+[menu.toggle]
+state = "&7Dabar {state}&7, spustelėkite, kad perjungtumėte."
+
+[menu]
+back = "&fAtgal"
+previous = "&fAnkstesnis puslapis"
+next = "&fKitas puslapis"
+close = "&fUždaryti"
+
+[toggle]
+launching = "Paleidimas"
+notices = "Atmetimo pranešimai"
+sounds = "Komandų garsai"
+
+[preset.survival]
+description = "&7Ilgesnis atvėsimas, du kuro vienetai per paleidimą, mažesnės ribos, be stebėtojų."
+name = "Išgyvenimas"
+
+[preset.low-particles]
+description = "&7Retesni pėdsakai, nedideli sprogimai ir griežta dalelių riba."
+name = "Mažai dalelių"
+
+[preset.celebration]
+description = "&7Trumpas atvėsimas, daug dalelių ir garsesni garsai."
+name = "Šventė"
+
+[check]
+unknown = "{prefix}&r &7› &7&cNėra TNT tipo {id}.&r"
+no_launcher = "{prefix}&r &7› &7&cLaikykite paleidiklį arba nurodykite TNT tipą.&r"
+target = "{prefix}&r &7› &7Tikrinamas {player}:"
+ready = "{prefix}&r &7› &7&a{id} galima paleisti dabar.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7Jūsų TNT nėra veikimo spinduliu.&r"
+fired = "{prefix}&r &7› &7Susprogdinta TNT: {count}."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cDetonatorius išjungtas.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aBranduolinė bomba nukenksminta.&r"
+
+[gui.setting.sounds]
+name = "Garsai"
+description = "TNT paleidimo, skrydžio ir sprogimo garsų garsumas ir etapai."
+
+[gui.setting.regeneration]
+name = "Atkūrimas"
+description = "Laikas atkuriamų paleidiklių sugriautiems blokams grąžinti."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Nuke efekto kraterio dydis, sluoksnių greitis, sirena ir nukenksminimas."
+
+[gui.setting.detonator]
+name = "Detonatorius"
+description = "Nuotolinio detonatoriaus veikimo spindulys, receptas ir atvėsimas."
+
+[gui.setting.presentation.denialChannel]
+name = "Atmetimo pranešimai"
+description = "ACTION_BAR, CHAT arba OFF paleidimo ir gaminimo atmetimams."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "Stebėtojų paleidimai"
+description = "Leisti stebėtojo režimo žaidėjams paleisti TNT."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "Padedami paleidikliai"
+description = "Leisti žaidėjams padėti paleidiklius kaip blokus, kurie paleidžia užkūrus."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "Dozatoriaus paleidikliai"
+description = "Leisti dozatoriams šaudyti jų laikomais paleidikliais."
+
+[gui.setting.effects.countdown]
+name = "Degiklio atgalinis skaičiavimas"
+description = "Rodyti likusį degiklio laiką virš paleisto TNT."
+
+[gui.setting.sounds.enabled]
+name = "TNT garsai"
+description = "Groti paleidimo, skrydžio ir sprogimo garsus."
+
+[gui.setting.sounds.volume]
+name = "Garsumas"
+description = "TNT garsų garsumo daugiklis, 0 iki 2."
+
+[gui.setting.sounds.launch]
+name = "Paleidimo garsai"
+description = "Groti garsą, kai paleidžiamas TNT."
+
+[gui.setting.sounds.flight]
+name = "Skrydžio garsai"
+description = "Groti garsus, kol TNT yra ore."
+
+[gui.setting.sounds.detonation]
+name = "Sprogimo garsai"
+description = "Groti efekto garsus, kai TNT sprogsta."
+
+[gui.setting.regeneration.delayTicks]
+name = "Atkūrimo vėlavimas"
+description = "Tikai iki sugriautų blokų grįžimo pradžios, 20 iki 72000."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "Blokai per tiką"
+description = "Blokų, atkuriamų kiekvienu tiku kiekviename regione, skaičius, 1 iki 512."
+
+[gui.setting.nuke.craterRadius]
+name = "Kraterio spindulys"
+description = "Nuke kraterio spindulys blokais, 0 iki 32."
+
+[gui.setting.nuke.layerTicks]
+name = "Sluoksnių intervalas"
+description = "Tikai tarp kraterio sluoksnių, 1 iki 20."
+
+[gui.setting.nuke.siren]
+name = "Sirena"
+description = "Groti sireną, kol dega Nuke degiklis."
+
+[gui.setting.nuke.defusable]
+name = "Nukenksminimas"
+description = "Leisti žaidėjams nukenksminti aktyvų Nuke naudojant nukenksminimo daiktą."
+
+[gui.setting.nuke.defuseItem]
+name = "Nukenksminimo daiktas"
+description = "Daiktas, nukenksminantis aktyvų Nuke."
+
+[gui.setting.detonator.enabled]
+name = "Detonatorius"
+description = "Leisti žaidėjams su brimstone.detonate nuotoliniu būdu susprogdinti savo TNT."
+
+[gui.setting.detonator.range]
+name = "Spindulys"
+description = "Blokų atstumas nuo žaidėjo, kurį pasiekia detonatorius, 8 iki 256."
+
+[gui.setting.detonator.crafting]
+name = "Detonatoriaus receptas"
+description = "Registruoti detonatoriaus gaminimo receptą."
+
+[gui.setting.detonator.cooldownTicks]
+name = "Detonatoriaus atvėsimas"
+description = "Tikai tarp detonatoriaus naudojimų, 0 iki 1200."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "Griauti blokus"
+description = "Leisti sprogimui griauti blokus."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "Žaloti esybes"
+description = "Leisti sprogimui ir jo efektams žaloti žaidėjus ir būtybes."
+
+[gui.setting.definitions.entry.regenerate]
+name = "Atkurti"
+description = "Atkurti sugriautus blokus po atkūrimo vėlavimo ir nemesti daiktų."

@@ -251,8 +251,10 @@ public final class LanguageService implements AutoCloseable {
             }
             MessageArgs.Builder withPrefix = MessageArgs.builder();
             arguments.arguments().values().forEach(withPrefix::add);
-            arguments = withPrefix.trusted("prefix", snapshot.resolve((TextKey) CATALOG.require(BrimstoneMessages.PREFIX),
-                    MessageArgs.empty()).template()).build();
+            String prefix = snapshot.resolve((TextKey) CATALOG.require(BrimstoneMessages.PREFIX), MessageArgs.empty()).template();
+            arguments = definition.id().equals(BrimstoneMessages.VERSION)
+                    ? withPrefix.untrusted("prefix", ComponentText.markup(prefix).plain()).build()
+                    : withPrefix.trusted("prefix", prefix).build();
         }
         String template = snapshot.resolve(definition, arguments).template();
         TagResolver.Builder tags = TagResolver.builder();
@@ -542,7 +544,7 @@ public final class LanguageService implements AutoCloseable {
         return report;
     }
 
-    private static List<String> header(String locale) {
+    static List<String> header(String locale) {
         return LanguageFileHeader.render(new LanguageFileHeader.Options("Brimstone", locale,
                 List.of("runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.",
                         "Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator."),
@@ -555,38 +557,74 @@ public final class LanguageService implements AutoCloseable {
                         Map.entry("amount", "Number of launchers given"),
                         Map.entry("argument", "Unexpected command argument"),
                         Map.entry("before", "Value before the change"),
+                        Map.entry("blocks", "Block breaking state"),
                         Map.entry("command", "Command path"),
+                        Map.entry("cooldown", "Time left on the launch cooldown"),
+                        Map.entry("coreprotect", "CoreProtect integration state"),
                         Map.entry("count", "Number of entries"),
+                        Map.entry("crafting", "Crafting recipe state"),
+                        Map.entry("effect", "TNT effect name"),
+                        Map.entry("enabled", "Launch switch state"),
+                        Map.entry("entities", "Entity damage state"),
+                        Map.entry("fire", "Fire state"),
+                        Map.entry("fuse", "Fuse length in seconds"),
                         Map.entry("group", "Message category name"),
+                        Map.entry("hot_reload", "File watching state"),
                         Map.entry("id", "TNT type identifier"),
+                        Map.entry("item", "Item name"),
                         Map.entry("kept", "Local edits kept by a language update"),
                         Map.entry("key", "Parameter or message key"),
+                        Map.entry("language", "Server default locale"),
+                        Map.entry("launches", "Launches this session"),
+                        Map.entry("lift", "Extra upward launch speed"),
+                        Map.entry("limit", "Active TNT limit per player"),
                         Map.entry("line", "Message line number"),
                         Map.entry("locale", "Locale identifier"),
                         Map.entry("maximum", "Maximum accepted value"),
+                        Map.entry("metrics", "bStats state"),
+                        Map.entry("name", "TNT display name"),
+                        Map.entry("new", "Value after the change"),
                         Map.entry("number", "Entry number"),
+                        Map.entry("old", "Value before the change"),
                         Map.entry("page", "Current page"),
                         Map.entry("pages", "Total pages"),
                         Map.entry("parameter", "Parameter name"),
                         Map.entry("path", "Local report path"),
                         Map.entry("permission", "Required permission"),
                         Map.entry("personal", "Personal locale when it differs from the server default"),
+                        Map.entry("placed", "Placed launcher count"),
+                        Map.entry("placeholders", "PlaceholderAPI integration state"),
                         Map.entry("player", "Player name"),
                         Map.entry("plugin", "Plugin name"),
                         Map.entry("prefix", "Styled plugin name from runtime.prefix; the separator is part of the message"),
+                        Map.entry("preset", "Preset name"),
+                        Map.entry("protection", "Protection plugin check state"),
+                        Map.entry("radius", "Explosion radius"),
+                        Map.entry("range", "Supported Minecraft versions"),
                         Map.entry("reason", "Failure reason"),
+                        Map.entry("regenerate", "Block regeneration state"),
+                        Map.entry("regenerating", "Blocks waiting to regenerate"),
                         Map.entry("remaining", "Time until the next language check is allowed"),
+                        Map.entry("scheduler", "Scheduler in use"),
                         Map.entry("secondary", "Secondary effect count"),
+                        Map.entry("seconds", "Seconds left"),
                         Map.entry("section", "Language editor section"),
+                        Map.entry("setting", "Setting path"),
+                        Map.entry("state", "Enabled or disabled state"),
                         Map.entry("step", "Editor step"),
                         Map.entry("target", "Language selection target"),
+                        Map.entry("toggle", "Personal toggle name"),
                         Map.entry("type", "Parameter type"),
                         Map.entry("types", "Configured TNT types"),
                         Map.entry("updated", "Messages changed by a language update"),
+                        Map.entry("updates", "Update notice state"),
                         Map.entry("url", "Public report URL"),
                         Map.entry("value", "Current, default, or raw value"),
                         Map.entry("variables", "Placeholders valid for the selected message"),
-                        Map.entry("version", "Plugin version")
+                        Map.entry("velocity", "Launch speed"),
+                        Map.entry("version", "Plugin version"),
+                        Map.entry("world", "World name"),
+                        Map.entry("worldguard", "WorldGuard integration state")
                 )));
     }
 

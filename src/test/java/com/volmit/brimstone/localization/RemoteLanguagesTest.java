@@ -42,7 +42,7 @@ class RemoteLanguagesTest {
              LanguageService language = repository.service(directory.toFile())) {
             repository.published.set(false);
             language.install(language.prepare("de_DE"));
-            assertEquals("Brimstone › You do not have permission.", language.render(null, "no-permission").plain());
+            assertEquals("Brimstone › You do not have permission.", language.render(null, "command.feedback.no_permission").plain());
             assertFalse(Files.exists(language.languageFile("de_DE").toPath()));
             assertTrue(Files.exists(language.languageFile("en_US").toPath()));
             LanguageUpstreamSync.SyncReport report = language.updateAction().update().get(10, TimeUnit.SECONDS);
@@ -64,37 +64,37 @@ class RemoteLanguagesTest {
             List<String> selfWrites = new CopyOnWriteArrayList<>();
             language.setSelfWriteListener((file, content) -> selfWrites.add(file.getName()));
             repository.files.put(REVISION_ONE + "/de_DE",
-                    "\"no-permission\" = \"Keine Berechtigung.\"\n\"player.missing\" = \"Spieler fehlt.\"\n");
+                    "\"command.feedback.no_permission\" = \"Keine Berechtigung.\"\n\"command.feedback.player_missing\" = \"Spieler fehlt.\"\n");
             language.install(language.prepare("en_US"));
             assertTrue(language.requestInstall("de_DE").get(10, TimeUnit.SECONDS).contains("Keine Berechtigung."));
             assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/de_DE.toml")));
             assertTrue(Files.isRegularFile(directory.resolve("languages/.upstream/upstream.properties")));
             assertTrue(selfWrites.contains("de_DE.toml"));
             language.install(language.prepare("de_DE"));
-            assertEquals("Keine Berechtigung.", language.render(null, "no-permission").plain());
+            assertEquals("Keine Berechtigung.", language.render(null, "command.feedback.no_permission").plain());
 
             Path german = language.languageFile("de_DE").toPath();
             Files.writeString(german, Files.readString(german).replace("Keine Berechtigung.", "Mein Text."));
             language.install(language.prepare("de_DE"));
             Path pirate = language.languageFile("pirate").toPath();
-            String custom = "\"no-permission\" = \"Arr, no permission.\"\n\n[meta]\nname = \"Pirate Speak\"\nbase = \"de_DE\"\n";
+            String custom = "\"command.feedback.no_permission\" = \"Arr, no permission.\"\n\n[meta]\nname = \"Pirate Speak\"\nbase = \"de_DE\"\n";
             Files.writeString(pirate, custom);
             repository.revision.set(REVISION_TWO);
-            repository.files.put(REVISION_TWO + "/de_DE", "\"no-permission\" = \"Kein Zugriff.\"\n"
-                    + "\"player.missing\" = \"Spieler ist offline.\"\n\"list\" = \"TNT-Typen: {types}\"\n");
+            repository.files.put(REVISION_TWO + "/de_DE", "\"command.feedback.no_permission\" = \"Kein Zugriff.\"\n"
+                    + "\"command.feedback.player_missing\" = \"Spieler ist offline.\"\n\"command.feedback.world_missing\" = \"Keine Welt {world}.\"\n");
 
             LanguageUpstreamSync.SyncReport report = language.updateAction().update().get(10, TimeUnit.SECONDS);
 
             assertTrue(report.failure().isEmpty());
             assertEquals(List.of("de_DE"), report.changedLocales());
-            assertEquals(List.of("no-permission"), List.copyOf(report.merged().get("de_DE").kept()));
-            assertEquals(List.of("list"), List.copyOf(report.merged().get("de_DE").added()));
+            assertEquals(List.of("command.feedback.no_permission"), List.copyOf(report.merged().get("de_DE").kept()));
+            assertEquals(List.of("command.feedback.world_missing"), List.copyOf(report.merged().get("de_DE").added()));
             String merged = Files.readString(german);
-            assertTrue(merged.contains("Mein Text.") && merged.contains("Spieler ist offline.") && merged.contains("TNT-Typen"));
+            assertTrue(merged.contains("Mein Text.") && merged.contains("Spieler ist offline.") && merged.contains("Keine Welt"));
             assertFalse(merged.contains("Kein Zugriff."));
             assertTrue(Files.readString(directory.resolve("languages/.upstream/de_DE.toml")).contains("Kein Zugriff."));
             assertEquals(custom, Files.readString(pirate));
-            assertEquals("Spieler ist offline.", language.render(null, "player.missing").plain());
+            assertEquals("Spieler ist offline.", language.render(null, "command.feedback.player_missing").plain());
             assertEquals(REVISION_TWO, language.upstreamStatus().orElseThrow().revision().orElseThrow());
 
             LanguageUpstreamSync.SyncReport unchanged = language.updateAction().update().get(10, TimeUnit.SECONDS);
@@ -119,7 +119,7 @@ class RemoteLanguagesTest {
 
     @Test
     void selectionInstallsMissingTranslationOnTheSharedWorker() throws Exception {
-        String catalog = "\"no-permission\" = \"Keine Berechtigung.\"\n";
+        String catalog = "\"command.feedback.no_permission\" = \"Keine Berechtigung.\"\n";
         try (LoopbackRepository repository = new LoopbackRepository();
              LanguageService language = repository.service(directory.toFile())) {
             repository.files.put(REVISION_ONE + "/de_DE", catalog);
@@ -137,13 +137,13 @@ class RemoteLanguagesTest {
         try (LoopbackRepository repository = new LoopbackRepository();
              LanguageService language = repository.service(directory.toFile())) {
             repository.files.put(REVISION_ONE + "/de_DE",
-                    "\"list\" = \"Missing the required argument\"\n\"player.missing\" = \"Spieler fehlt.\"\n");
+                    "\"command.feedback.world_missing\" = \"Missing the required argument\"\n\"command.feedback.player_missing\" = \"Spieler fehlt.\"\n");
             language.install(language.prepare("en_US"));
             language.requestInstall("de_DE").get(10, TimeUnit.SECONDS);
             language.install(language.prepare("de_DE"));
-            assertEquals("Spieler fehlt.", language.render(null, "player.missing").plain());
-            assertEquals("Brimstone › TNT types: love", language.render(null, "list",
-                    MessageArgs.builder().untrusted("types", "love").build()).plain());
+            assertEquals("Spieler fehlt.", language.render(null, "command.feedback.player_missing").plain());
+            assertEquals("Brimstone › No world named love is loaded.", language.render(null, "command.feedback.world_missing",
+                    MessageArgs.builder().untrusted("world", "love").build()).plain());
         }
     }
 

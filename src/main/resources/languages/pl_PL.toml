@@ -1,189 +1,815 @@
-# Brimstone - pl_PL
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — pl_PL
+#
+# === Edycja pliku ===
+# plugins/Brimstone/languages/pl_PL.toml
+# Ten plik można edytować bezpośrednio. Lokalne zmiany są zachowywane; brakujące lub nieprawidłowe wpisy korzystają z wbudowanego angielskiego tekstu.
+# /brimstone language server edit pl_PL
+#
+# === Prefiks ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === Formatowanie ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === Zmienne ===
+# Zachowaj nazwy zmiennych i używaj tylko tych, które występują w danej wiadomości.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&aZastosowano&7 zmiany konfiguracji i plików językowych.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cZmiany plików zostały odrzucone; ostatnie prawidłowe ustawienia pozostają aktywne.&r"
-"no-permission" = "{prefix}&r &7› &7&cNie masz uprawnień.&r"
-"command.failed" = "{prefix}&r &7› &7&cPolecenie nie powiodło się. Sprawdź dziennik serwera.&r"
-"give.done" = "{prefix}&r &7› &7Przekazano {amount} TNT {id} graczowi {player}."
-"give.invalid" = "{prefix}&r &7› &7&cWybierz skonfigurowany identyfikator TNT i liczbę od 1 do 2304.&r"
-"player.missing" = "{prefix}&r &7› &7&cTen gracz nie jest online.&r"
-"list" = "{prefix}&r &7› &7Typy TNT: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types} typów, {active} aktywnych TNT, {secondary} efektów dodatkowych."
-"clear.done" = "{prefix}&r &7› &7Zaplanowano usunięcie {count} efektów wtyczki."
-"launch.no-fuel" = "{prefix}&r &7› &7&cNie masz wystarczającej ilości paliwa dla tej wyrzutni.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cPoczekaj przed kolejnym wystrzałem.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cNie masz uprawnień do użycia tej wyrzutni.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cNie możesz wystrzeliwać TNT w tym świecie.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cNie możesz wystrzeliwać TNT na tym chronionym terenie.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cNie masz uprawnień do wytwarzania tego TNT.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cNie możesz wytwarzać TNT w tym świecie.&r"
-"command.description.give" = "Daj graczowi wyrzutnię TNT."
-"command.description.list" = "Wyświetl skonfigurowane typy TNT."
-"command.description.clear" = "Usuń TNT i efekty dodatkowe wtyczki."
-"command.description.config" = "Edytuj konfigurację."
-"command.description.language" = "Wybierz lub edytuj język."
-"command.description.status" = "Wyświetl wersję i liczniki działania."
-"command.description.debug" = "Narzędzia diagnostyczne"
-"command.parameter.id" = "Skonfigurowany identyfikator TNT"
-"command.parameter.player" = "Nazwa gracza online"
-"command.parameter.amount" = "Liczba wyrzutni"
-"command.parameter.upload" = "Prześlij raport diagnostyczny"
-"director.help.navigation.parent.hover" = "Wróć do nadrzędnej grupy poleceń"
-"director.help.navigation.back" = "Wstecz"
-"director.help.no_subcommands" = "Na tej stronie nie ma podpoleceń."
-"director.help.no_description" = "Nie podano opisu"
-"director.help.command_group" = "Grupa poleceń. Kliknij, aby otworzyć."
-"director.help.category" = "Kategoria poleceń"
-"director.help.no_parameters" = "Brak parametrów. Kliknij, aby wstępnie uzupełnić polecenie."
-"director.help.parameters_hover" = "Najedź kursorem na parametry, aby dowiedzieć się więcej."
-"director.help.parameter.required" = "Ten parametr jest wymagany."
-"director.help.parameter.optional" = "Ten parametr jest opcjonalny."
-"director.help.parameter.default" = "Domyślnie \"{value}\", jeśli nie określono."
-"director.help.parameter.type" = "Ten parametr jest typu {type}."
-"director.help.navigation.previous.hover" = "Poprzednia strona"
-"director.help.navigation.next.hover" = "Następna strona"
-"director.help.navigation.page" = "Strona"
-"director.runtime.error.invalid_origin" = "Tego polecenia nie można wykonać z tego źródła."
-"director.runtime.error.unknown_parameter" = "Nieznany klucz parametru: {key}"
-"director.runtime.error.unexpected_argument" = "Nieoczekiwany argument \"{argument}\". Parametry opcjonalne muszą mieć klucz, np. seed=123"
-"director.runtime.error.unclosed_group" = "Brak zamykającego \"]\" dla parametru {key}"
-"director.runtime.error.conversion_failed" = "Nie można przekonwertować \"{value}\" na {type} dla {parameter}"
-"director.runtime.error.default_parse_failed" = "Nie można odczytać wartości domyślnej parametru {parameter}"
-"director.runtime.error.missing_argument" = "Brak argumentu \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "Nie udało się wykonać polecenia {command}: {reason}"
-"language.menu.your_language" = "Twój język"
-"language.menu.reset_your_language" = "Zresetuj swój język"
-"language.menu.server_default" = "Domyślny język serwera"
-"language.menu.edit_messages" = "Edytuj komunikaty językowe"
-"language.menu.use_server_default" = "Użyj domyślnego języka serwera"
-"language.menu.current" = "Bieżący: {locale}"
-"language.menu.current_with_personal" = "Bieżący: {locale} (Twój: {personal})"
-"language.menu.your_description" = "Zmień tylko komunikaty, które widzisz."
-"language.menu.reset_description" = "Użyj domyślnego języka serwera."
-"language.menu.server_description" = "Zmień domyślny język serwera."
-"language.menu.edit_description" = "Otwórz edytor komunikatów dla każdego języka."
-"language.menu.select_description" = "Kliknij, aby wybrać ten język."
-"language.menu.remove_personal_description" = "Usuń swój osobisty wybór języka."
-"language.menu.no_controls" = "Nie masz dostępu do ustawień języka."
-"language.menu.command" = "Polecenie: {command}"
-"language.menu.selected" = "wybrany"
-"language.menu.all-volmit-plugins" = "wszystkich wtyczek Volmit"
-"language.error.stopping" = "&cWybór języka jest niedostępny podczas zatrzymywania wtyczki."
-"language.error.editor-player-only" = "&cOtwórz edytor języka w grze."
-"language.usage.editor" = "&7Użycie: /{command} language server edit [locale]"
-"language.usage.selection" = "&7Użycie: /{command} language self [locale|reset] lub server [locale]"
-"language.usage.volmit-selection" = "&7Użycie: /volmit plugins languages [locale]"
-"language.usage.update" = "&7Użycie: /{command} language update"
-"language.error.no-providers" = "&cBrak dostępnych dostawców języków Volmit."
-"language.error.numeric-page" = "&cPodaj numer strony."
-"language.error.personal-player-only" = "&cPreferencje językowe gracza można wybrać tylko w grze."
-"language.error.personal-permission" = "&cNie masz uprawnień do wyboru swojego języka."
-"language.error.plugin-personal-permission" = "&cNie masz uprawnień do wyboru swojego języka we wtyczce {plugin}."
-"language.error.plugin-server-permission" = "&cNie masz uprawnień do zmiany języka serwera we wtyczce {plugin}."
-"language.error.server-locale-required" = "&cWybierz kod języka, np. en_US, jako domyślny język serwera."
-"language.error.unavailable-for-all" = "&cJęzyk {locale} nie jest dostępny we wszystkich wybranych wtyczkach."
-"language.selection.preparing" = "&7Przygotowywanie języka {locale} dla {target}..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cNie udało się zapisać wyboru języka; sprawdź konsolę serwera."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} jest niedostępny; używany będzie angielski (en_US)."
-"language.selection.personal-selected" = "{plugin}&r &7› &7Twój język to teraz {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7Język serwera to teraz {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7Twój język to teraz domyślny język serwera."
-"language.update.checking" = "{plugin}&r &7› &7Sprawdzanie zmian w repozytorium języków..."
-"language.update.unchanged" = "{plugin}&r &7› &7Zainstalowane języki są już zgodne z repozytorium."
-"language.update.applied" = "{plugin}&r &7› &7Zaktualizowano {locale} (dodano: {added}, zmieniono: {updated}, zachowano lokalnych edycji: {kept})."
-"language.update.cooldown" = "{plugin}&r &7› &7Repozytorium języków było niedawno sprawdzane; spróbuj ponownie za {remaining}."
-"language.update.locale-failed" = "{plugin}&r &7› &7&cNie zaktualizowano {locale}: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cAktualizacja języków nie powiodła się: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "Języki"
-"language.editor.section.search" = "Szukaj"
-"language.editor.section.search-title" = "{locale} / Szukaj"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7Wczytywanie komunikatów w języku {locale}..."
-"language.editor.prompt.search" = "&7Wyszukaj klucz lub tekst komunikatu. Wpisz cancel, aby wrócić."
-"language.editor.prompt.value" = "&7Wpisz na czacie nową wartość dla {key}."
-"language.editor.prompt.current" = "&7Bieżąca wartość: {value}"
-"language.editor.prompt.variables" = "&7Zmienne: {variables}"
-"language.editor.prompt.guidance" = "&7Użyj \\n dla nowej linii, \\\\ dla odwrotnego ukośnika lub wpisz cancel, aby wrócić."
-"language.editor.input.expired" = "&eCzas na wpisanie tekstu w edytorze języka minął."
-"language.editor.input.too-long" = "&cWpisany tekst może mieć najwyżej {maximum} znaków."
-"language.editor.input.unable-to-save" = "&cNie udało się zapisać: {reason}"
-"language.editor.navigation.back" = "&eWstecz&r"
-"language.editor.navigation.close" = "&cZamknij&r"
-"language.editor.navigation.previous-page" = "&ePoprzednia strona&r"
-"language.editor.navigation.next-page" = "&eNastępna strona&r"
-"language.editor.search.messages" = "Wyszukaj komunikaty"
-"language.editor.search.messages-lore" = "Kliknij, aby przeszukać wszystkie komunikaty."
-"language.editor.search.clear" = "Wyczyść wyszukiwanie"
-"language.editor.message.current-value" = "&7Bieżąca wartość:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7Kliknij, aby edytować formę liczby mnogiej.&r"
-"language.editor.message.edit-lines" = "&7Kliknij, aby edytować poszczególne linie.&r"
-"language.editor.message.edit-chat" = "&7Kliknij, aby edytować na czacie.&r"
-"language.editor.locale.open" = "&8Kliknij, aby otworzyć ten język.&r"
-"language.editor.category.message-count" = "&7Komunikaty: {count}&r"
-"language.editor.category.open" = "&8Kliknij, aby otworzyć tę kategorię.&r"
-"language.editor.error.no-permission" = "&cNie masz uprawnień do edycji języków wtyczki {plugin}."
-"language.editor.error.unable-to-edit" = "&cNie udało się edytować: {reason}"
-"language.editor.saved.summary" = "&7Zapisano {locale}. Wybrane języki pozostały bez zmian."
-"language.editor.saved.change" = "&7{key}: „{before}” zmieniono na „{after}”."
-"language.editor.part.line" = "Linia {line}"
-"language.editor.value.none" = "Brak"
-"language.editor.value.empty" = "(pusty)"
-"debug.error.missing-permission" = "&cBrak uprawnienia: {permission}"
-"debug.error.already-preparing" = "&cRaport diagnostyczny dla {plugin} jest już przygotowywany."
-"debug.error.already-preparing-short" = "&cRaport diagnostyczny jest już przygotowywany."
-"debug.preparing" = "&7Przygotowywanie raportu diagnostycznego dla {plugin}..."
-"debug.error.schedule-failed" = "&cNie można zaplanować utworzenia raportu diagnostycznego."
-"debug.error.provider-closed" = "&cDostawca danych diagnostycznych został zamknięty."
-"debug.error.closed-before-capture" = "&cDostawca danych diagnostycznych został zamknięty przed zebraniem danych do raportu."
-"debug.error.writer-schedule-failed" = "&cNie można zaplanować zapisania raportu diagnostycznego."
-"debug.error.capture-failed" = "&cNie można zebrać danych do raportu diagnostycznego. Sprawdź konsolę serwera."
-"debug.error.closed-before-write" = "&cDostawca danych diagnostycznych został zamknięty przed zapisaniem raportu."
-"debug.error.write-failed" = "&cNie można zapisać raportu diagnostycznego. Sprawdź konsolę serwera."
-"debug.upload.interrupted" = "&7Przesyłanie raportu diagnostycznego zostało przerwane. Raport lokalny został zapisany."
-"debug.upload.failed" = "&cPrzesyłanie raportu diagnostycznego nie powiodło się. Raport lokalny został zapisany."
-"debug.upload.completed" = "&7Przesłano jako VolmitSoftware - {plugin} - v{version}."
-"debug.action.open" = "Otwórz: {url}"
-"debug.action.open-description" = "Otwórz przesłany raport diagnostyczny."
-"debug.saved" = "&7Zapisano raport diagnostyczny dla {plugin} w {path}."
-"debug.action.copy-path" = "Kopiuj lokalną ścieżkę"
-"debug.action.copy-path-description" = "Skopiuj ścieżkę raportu lokalnego."
-"config.editor.title" = "{plugin} / Konfiguracja"
-"config.editor.section" = "Sekcja: {path}"
-"config.editor.page" = "Strona {page} z {pages}"
-"config.editor.entry" = "Wpis {number}"
-"config.editor.current" = "Obecnie: {value}"
-"config.editor.open" = "Kliknij, aby otworzyć tę sekcję."
-"config.editor.toggle" = "Kliknij, aby przełączyć między prawdą a fałszem."
-"config.editor.edit" = "Kliknij, aby wpisać nową wartość na czacie."
-"config.editor.adjust" = "Lewy przycisk +{step}, prawy -{step}, Shift x10, Q – wpisz dokładną wartość."
-"config.editor.type.text" = "Tekst; cudzysłowy nie są potrzebne."
-"config.editor.type.integer" = "Wpisz liczbę całkowitą."
-"config.editor.type.decimal" = "Wpisz liczbę, na przykład 0.25."
-"config.editor.type.list" = "Użyj listy TOML, np. [\"stone\", \"deepslate\"]."
-"config.editor.prompt" = "Wpisz nową wartość dla {path}. Wpisz cancel, aby wrócić."
-"config.editor.expired" = "Czas na wprowadzenie wartości konfiguracji minął."
-"config.editor.too-long" = "Wpisz najwyżej {maximum} znaków."
-"config.editor.saving" = "Zapisywanie konfiguracji..."
-"config.editor.saved" = "Zapisano {path}. Zmiany są stosowane automatycznie."
-"config.editor.failed" = "Nie można edytować konfiguracji: {reason}"
-"config.editor.loading" = "Wczytywanie konfiguracji..."
-"config.editor.empty" = "Ta sekcja nie zawiera ustawień."
-"config.editor.player-only" = "Otwórz edytor konfiguracji w grze."
-"config.editor.no-permission" = "Nie masz uprawnień do edycji tej konfiguracji."
-"config.editor.back" = "Wstecz"
-"config.editor.previous" = "Poprzednia strona"
-"config.editor.next" = "Następna strona"
-"config.editor.refresh" = "Odśwież"
-"config.editor.close" = "Zamknij"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cOsiągnięto twój limit aktywnych TNT.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cOsiągnięto limit aktywnych TNT w tym świecie.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cOsiągnięto limit aktywnych TNT na serwerze.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&aZastosowano&7 zmiany konfiguracji i plików językowych.&r"
+failed = "{prefix}&r &7› &7&cZmiany plików zostały odrzucone; ostatnie prawidłowe ustawienia pozostają aktywne.&r"
 
-"version" = "{prefix}&r &7› &7Wersja {version}"
-"command.description.debug_dump" = "Zapisz raport diagnostyczny"
-"command.description.version" = "Wyświetl zainstalowaną wersję Brimstone"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cNie masz uprawnień.&r"
+failed = "{prefix}&r &7› &7&cPolecenie nie powiodło się. Sprawdź dziennik serwera.&r"
+give_done = "{prefix}&r &7› &7Przekazano {amount} TNT {id} graczowi {player}."
+give_invalid = "{prefix}&r &7› &7&cWybierz skonfigurowany identyfikator TNT i liczbę od 1 do 2304.&r"
+player_missing = "{prefix}&r &7› &7&cTen gracz nie jest online.&r"
+clear_done = "{prefix}&r &7› &7Zaplanowano usunięcie {count} efektów wtyczki."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &azmieniono&7 z &f{old}&r &7na &f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eTo usunie {count} efektów należących do graczy dla wszystkich. Uruchom polecenie ponownie w ciągu 10 sekund, aby potwierdzić.&r"
+clear_invalid = "{prefix}&r &7› &7&cUżyj clear, clear player <nazwa> lub clear world <nazwa>.&r"
+world_missing = "{prefix}&r &7› &7&cŚwiat o nazwie {world} nie jest załadowany.&r"
+players_only = "{prefix}&r &7› &7&cMogą tego używać tylko gracze.&r"
+toggle_invalid = "{prefix}&r &7› &7&cUżyj launching, notices lub sounds, a potem on lub off.&r"
+toggle_done = "{prefix}&r &7› &7{toggle}: teraz {state}&7."
+preset_invalid = "{prefix}&r &7› &7&cUżyj survival, low-particles lub celebration.&r"
+preset_confirm = "{prefix}&r &7› &7&eZastosowanie zestawu {preset}&e zmienia kilka ustawień. Uruchom /brimstone preset {id} ponownie w ciągu 10 sekund, aby potwierdzić.&r"
+preset_done = "{prefix}&r &7› &7&aZastosowano&7 zestaw {preset}&7."
+give_detonator = "{prefix}&r &7› &7Przekazano {amount} × Zdalny detonator graczowi {player}."
+
+[command.description]
+give = "Daj graczowi wyrzutnię TNT lub detonator."
+list = "Wyświetl skonfigurowane typy TNT."
+clear = "Usuń należące do graczy TNT i efekty wtórne dla wszystkich, jednego gracza lub świata."
+config = "Edytuj konfigurację."
+language = "Wybierz lub edytuj język."
+status = "Wyświetl ustawienia, liczniki TNT i integracje."
+debug = "Narzędzia diagnostyczne"
+debug_dump = "Zapisz raport diagnostyczny"
+version = "Wyświetl zainstalowaną wersję Brimstone"
+info = "Pokaż szczegóły jednego typu TNT."
+check = "Sprawdź, czy wystrzał udałby się teraz."
+menu = "Otwórz przeglądarkę wyrzutni."
+toggle = "Włącz lub wyłącz swoje wystrzały, powiadomienia lub dźwięki."
+preset = "Zastosuj gotowy zestaw ustawień."
+
+[command.parameter]
+id = "Skonfigurowany identyfikator TNT"
+player = "Nazwa gracza online"
+amount = "Liczba wyrzutni"
+page = "Numer strony listy"
+upload = "Prześlij raport diagnostyczny"
+scope = "player lub world; puste czyści wszystko"
+target = "Nazwa gracza lub świata"
+toggle = "launching, notices lub sounds"
+state = "on, off lub puste, aby przełączyć"
+preset = "survival, low-particles lub celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cTa wyrzutnia wymaga: {count} {item}.&r"
+cooldown = "{prefix}&r &7› &7&cPoczekaj {seconds}s przed kolejnym wystrzałem.&r"
+disabled = "{prefix}&r &7› &7&cWystrzeliwanie TNT jest wyłączone.&r"
+no_permission = "{prefix}&r &7› &7&cNie masz uprawnień do użycia tej wyrzutni.&r"
+spectator = "{prefix}&r &7› &7&cObserwatorzy nie mogą wystrzeliwać TNT.&r"
+toggled = "{prefix}&r &7› &7&cTwoje wystrzeliwanie jest wyłączone. Użyj /brimstone toggle launching on.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cOsiągnięto twój limit aktywnych TNT.&r"
+world = "{prefix}&r &7› &7&cOsiągnięto limit aktywnych TNT w tym świecie.&r"
+server = "{prefix}&r &7› &7&cOsiągnięto limit aktywnych TNT na serwerze.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cNie możesz wystrzeliwać TNT w tym świecie.&r"
+protection = "{prefix}&r &7› &7&cNie możesz wystrzeliwać TNT na tym chronionym terenie.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cNie masz uprawnień do wytwarzania tego TNT.&r"
+world = "{prefix}&r &7› &7&cNie możesz wytwarzać TNT w tym świecie.&r"
+
+[status]
+header = "Stan Brimstone"
+configuration = "&7Wystrzeliwanie {enabled} &8|&r &7język &f{language}&r &8|&r &7przeładowanie na żywo {hot_reload}"
+effects = "&7Typy TNT &f{types}&r &8|&r &7aktywne TNT &f{active}&r &8|&r &7efekty dodatkowe &f{secondary}&r"
+services = "&7Wytwarzanie {crafting} &8|&r &7statystyki {metrics} &8|&r &7powiadomienia o aktualizacjach {updates}"
+compatibility = "&7Zgodność &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7Integracje &8|&r &7WorldGuard {worldguard} &8|&r &7wtyczki ochrony {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7Postawione wyrzutnie &f{placed}&r &8|&r &7bloki czekające na odnowienie &f{regenerating}&r"
+personal = "&7Ty &8|&r &7czas odnowienia &f{cooldown}&r &8|&r &7aktywne TNT &f{active}&7/&f{limit}&r &8|&r &7wystrzały w tej sesji &f{launches}&r"
+
+[status.state]
+enabled = "&awłączone&r"
+disabled = "&cwyłączone&r"
+ready = "&agotowe&r"
+absent = "&7brak&r"
+degraded = "&cograniczony&r"
+
+[gui]
+title = "Brimstone › Konfiguracja"
+
+[gui.languages]
+name = "Języki"
+description = "Edytuj wiadomości każdego zainstalowanego języka."
+
+[gui.setting.general]
+name = "Ogólne"
+description = "Przełącznik wystrzeliwania, język serwera i powiadomienia o aktualizacjach."
+
+[gui.setting.general.enabled]
+name = "Wystrzeliwanie"
+description = "Zezwól na nowe wystrzały TNT."
+
+[gui.setting.general.language]
+name = "Język serwera"
+description = "Domyślny język konsoli i graczy bez własnego wyboru."
+
+[gui.setting.general.updateNotifications]
+name = "Powiadomienia o aktualizacjach"
+description = "Informuj graczy z brimstone.update o nowszych wydaniach."
+
+[gui.setting.metrics]
+name = "Statystyki"
+description = "Anonimowe statystyki użycia bStats."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "Wysyłaj anonimowe statystyki użycia do bStats."
+
+[gui.setting.presentation]
+name = "Prezentacja"
+description = "Baner startowy, dźwięki poleceń i miejsce wyświetlania komunikatów o odmowie."
+
+[gui.setting.presentation.splashScreen]
+name = "Baner startowy"
+description = "Wyświetlaj baner Brimstone przy uruchamianiu serwera."
+
+[gui.setting.presentation.alternateSplashes]
+name = "Alternatywne banery"
+description = "Pozwól od czasu do czasu na alternatywny baner."
+
+[gui.setting.presentation.commandSounds]
+name = "Dźwięki komend"
+description = "Odtwórz dźwięk, gdy polecenie, akcja menu lub zapisana zmiana się powiedzie albo nie."
+
+[gui.setting.hotReload]
+name = "Przeładowanie na żywo"
+description = "Stosuj edytowane pliki bez restartu."
+
+[gui.setting.hotReload.enabled]
+name = "Automatyczne przeładowanie"
+description = "Automatycznie stosuj zmiany w plikach konfiguracji i języka."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "Interwał sprawdzania"
+description = "Milisekundy między sprawdzeniami plików, 250 do 60000."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "Czas oczekiwania"
+description = "Milisekundy, przez które plik musi pozostać bez zmian, zanim zostanie zastosowany, 250 do 60000."
+
+[gui.setting.hotReload.notifyOperators]
+name = "Powiadamiaj operatorów"
+description = "Pokazuj zastosowane lub odrzucone zmiany plików na pasku akcji."
+
+[gui.setting.debug]
+name = "Diagnostyka"
+description = "Wysyłanie raportów diagnostycznych."
+
+[gui.setting.debug.uploadEnabled]
+name = "Wysyłanie raportów"
+description = "Zezwól na wysyłanie raportów debugowania do mclo.gs na żądanie."
+
+[gui.setting.gameplay]
+name = "Rozgrywka"
+description = "Wytwarzanie, czas odnowienia, paliwo, obserwatorzy oraz wyrzutnie postawione lub wyrzucane przez dozowniki."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "Wytwarzanie"
+description = "Rejestruj receptury wytwarzania wyrzutni."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "Czas odnowienia"
+description = "Ticki między wystrzałami jednego gracza, 0 do 72000."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "Przedmiot paliwa"
+description = "Domyślny przedmiot zużywany przy każdym wystrzale."
+
+[gui.setting.gameplay.fuelCount]
+name = "Ilość paliwa"
+description = "Domyślna liczba przedmiotów paliwa na wystrzał, 0 do 64."
+
+[gui.setting.access]
+name = "Dostęp"
+description = "Światy i kontrole ochrony, które decydują, gdzie TNT może działać."
+
+[gui.setting.access.worldMode]
+name = "Tryb światów"
+description = "ALL, ALLOWLIST lub DENYLIST."
+
+[gui.setting.access.worlds]
+name = "Światy"
+description = "Nazwy światów używane przez tryb światów."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED lub DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "Wtyczki ochrony"
+description = "Blokuj efekty TNT tam, gdzie wystrzeliwujący gracz nie mógłby niszczyć bloków."
+
+[gui.setting.limits]
+name = "Limity"
+description = "Limity aktywnych TNT oraz tworzonych przez nie creeperów i fajerwerków."
+
+[gui.setting.limits.tntPerPlayer]
+name = "TNT na gracza"
+description = "Aktywne wystrzelone TNT na gracza, 0 do 10000."
+
+[gui.setting.limits.tntPerWorld]
+name = "TNT na świat"
+description = "Aktywne wystrzelone TNT na świat, 0 do 10000."
+
+[gui.setting.limits.tntPerServer]
+name = "TNT na serwer"
+description = "Aktywne wystrzelone TNT na serwerze, 0 do 10000."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "Dodatkowe na gracza"
+description = "Aktywne creepery i fajerwerki z TNT jednego gracza, 0 do 50000."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "Dodatkowe na świat"
+description = "Aktywne creepery i fajerwerki w jednym świecie, 0 do 50000."
+
+[gui.setting.limits.secondaryPerServer]
+name = "Dodatkowe na serwer"
+description = "Aktywne creepery i fajerwerki na serwerze, 0 do 50000."
+
+[gui.setting.effects]
+name = "Efekty"
+description = "Budżety cząsteczek, czas życia efektów wtórnych, zachowanie creeperów i odliczanie lontu."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "Interwał smugi"
+description = "Ticki między impulsami smugi cząsteczek, 1 do 200."
+
+[gui.setting.effects.trailParticles]
+name = "Cząsteczki smugi"
+description = "Cząsteczki w każdym impulsie smugi, 0 do 256."
+
+[gui.setting.effects.burstParticles]
+name = "Cząsteczki wybuchu"
+description = "Cząsteczki w każdym rozbłysku wybuchu, 0 do 4096."
+
+[gui.setting.effects.particlesPerTick]
+name = "Budżet cząsteczek"
+description = "Cząsteczki, które Brimstone może emitować na tick, 0 do 65536."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "Czas życia dodatkowych"
+description = "Ticki, po których dodatkowy creeper lub fajerwerk zostaje usunięty, 1 do 72000."
+
+[gui.setting.effects.creeperAI]
+name = "SI creeperów"
+description = "Pozwól creeperom z efektu creeper ścigać graczy i wybuchać w ich pobliżu."
+
+[gui.setting.definitions]
+name = "Wyrzutnie"
+description = "Definicje wyrzutni według identyfikatora."
+
+[gui.setting.definitions.entry.effect]
+name = "Efekt"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender lub nuke."
+
+[gui.setting.definitions.entry.name]
+name = "Nazwa przedmiotu"
+description = "Wyświetlana nazwa z kodami kolorów &."
+
+[gui.setting.definitions.entry.lore]
+name = "Opis przedmiotu"
+description = "Wiersze opisu z kodami kolorów &."
+
+[gui.setting.definitions.entry.velocity]
+name = "Prędkość"
+description = "Prędkość wystrzału w blokach na tick, 0 do 4."
+
+[gui.setting.definitions.entry.lift]
+name = "Wznoszenie"
+description = "Dodatkowa prędkość wystrzału w górę w blokach na tick, 0 do 2."
+
+[gui.setting.definitions.entry.radius]
+name = "Promień"
+description = "Promień wybuchu, 0 do 16."
+
+[gui.setting.definitions.entry.fire]
+name = "Ogień"
+description = "Podpal obszar wokół wybuchu."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "Lont"
+description = "Długość lontu w tickach, 1 do 1200."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "Składnik receptury"
+description = "Przedmiot łączony z jednym TNT w recepturze."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "Liczba składników"
+description = "Liczba składników, 0 do 8; zero pomija recepturę."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "Przedmiot paliwa"
+description = "Paliwo tej wyrzutni; pusta wartość używa domyślnej wartości z rozgrywki."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "Ilość paliwa"
+description = "Paliwo na wystrzał, -1 do 64; -1 używa domyślnej wartości z rozgrywki."
+
+[director.help]
+no_subcommands = "Na tej stronie nie ma podpoleceń."
+no_description = "Nie podano opisu"
+command_group = "Grupa poleceń. Kliknij, aby otworzyć."
+category = "Kategoria poleceń"
+no_parameters = "Brak parametrów. Kliknij, aby wstępnie uzupełnić polecenie."
+parameters_hover = "Najedź kursorem na parametry, aby dowiedzieć się więcej."
+
+[director.help.navigation]
+back = "Wstecz"
+page = "Strona"
+
+[director.help.navigation.parent]
+hover = "Wróć do nadrzędnej grupy poleceń"
+
+[director.help.navigation.previous]
+hover = "Poprzednia strona"
+
+[director.help.navigation.next]
+hover = "Następna strona"
+
+[director.help.parameter]
+required = "Ten parametr jest wymagany."
+optional = "Ten parametr jest opcjonalny."
+default = "Domyślnie \"{value}\", jeśli nie określono."
+type = "Ten parametr jest typu {type}."
+
+[director.runtime.error]
+invalid_origin = "Tego polecenia nie można wykonać z tego źródła."
+unknown_parameter = "Nieznany klucz parametru: {key}"
+unexpected_argument = "Nieoczekiwany argument \"{argument}\". Parametry opcjonalne muszą mieć klucz, np. seed=123"
+unclosed_group = "Brak zamykającego \"]\" dla parametru {key}"
+conversion_failed = "Nie można przekonwertować \"{value}\" na {type} dla {parameter}"
+default_parse_failed = "Nie można odczytać wartości domyślnej parametru {parameter}"
+missing_argument = "Brak argumentu \"{parameter}\" ({type})"
+execution_failed = "Nie udało się wykonać polecenia {command}: {reason}"
+
+[language.menu]
+your_language = "Twój język"
+reset_your_language = "Zresetuj swój język"
+server_default = "Domyślny język serwera"
+edit_messages = "Edytuj komunikaty językowe"
+use_server_default = "Użyj domyślnego języka serwera"
+current = "Bieżący: {locale}"
+current_with_personal = "Bieżący: {locale} (Twój: {personal})"
+your_description = "Zmień tylko komunikaty, które widzisz."
+reset_description = "Użyj domyślnego języka serwera."
+server_description = "Zmień domyślny język serwera."
+edit_description = "Otwórz edytor komunikatów dla każdego języka."
+select_description = "Kliknij, aby wybrać ten język."
+remove_personal_description = "Usuń swój osobisty wybór języka."
+no_controls = "Nie masz dostępu do ustawień języka."
+command = "Polecenie: {command}"
+selected = "wybrany"
+all-volmit-plugins = "wszystkich wtyczek Volmit"
+
+[language.error]
+stopping = "&cWybór języka jest niedostępny podczas zatrzymywania wtyczki."
+editor-player-only = "&cOtwórz edytor języka w grze."
+no-providers = "&cBrak dostępnych dostawców języków Volmit."
+numeric-page = "&cPodaj numer strony."
+personal-player-only = "&cPreferencje językowe gracza można wybrać tylko w grze."
+personal-permission = "&cNie masz uprawnień do wyboru swojego języka."
+plugin-personal-permission = "&cNie masz uprawnień do wyboru swojego języka we wtyczce {plugin}."
+plugin-server-permission = "&cNie masz uprawnień do zmiany języka serwera we wtyczce {plugin}."
+server-locale-required = "&cWybierz kod języka, np. en_US, jako domyślny język serwera."
+unavailable-for-all = "&cJęzyk {locale} nie jest dostępny we wszystkich wybranych wtyczkach."
+
+[language.usage]
+editor = "&7Użycie: /{command} language server edit [locale]"
+selection = "&7Użycie: /{command} language self [locale|reset] lub server [locale]"
+volmit-selection = "&7Użycie: /volmit plugins languages [locale]"
+update = "&7Użycie: /{command} language update"
+
+[language.selection]
+preparing = "&7Przygotowywanie języka {locale} dla {target}..."
+save-failed = "{plugin}&r &7› &7&cNie udało się zapisać wyboru języka; sprawdź konsolę serwera."
+english-fallback = "{plugin}&r &7› &7&e{locale} jest niedostępny; używany będzie angielski (en_US)."
+personal-selected = "{plugin}&r &7› &7Twój język to teraz {locale}."
+server-selected = "{plugin}&r &7› &7Język serwera to teraz {locale}."
+server-default-selected = "{plugin}&r &7› &7Twój język to teraz domyślny język serwera."
+
+[language.update]
+checking = "{plugin}&r &7› &7Sprawdzanie zmian w repozytorium języków..."
+unchanged = "{plugin}&r &7› &7Zainstalowane języki są już zgodne z repozytorium."
+applied = "{plugin}&r &7› &7Zaktualizowano {locale} (dodano: {added}, zmieniono: {updated}, zachowano lokalnych edycji: {kept})."
+cooldown = "{plugin}&r &7› &7Repozytorium języków było niedawno sprawdzane; spróbuj ponownie za {remaining}."
+locale-failed = "{plugin}&r &7› &7&cNie zaktualizowano {locale}: {reason}"
+failed = "{plugin}&r &7› &7&cAktualizacja języków nie powiodła się: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7Wczytywanie komunikatów w języku {locale}..."
+
+[language.editor.section]
+languages = "Języki"
+search = "Szukaj"
+search-title = "{locale} / Szukaj"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7Wyszukaj klucz lub tekst komunikatu. Wpisz cancel, aby wrócić."
+value = "&7Wpisz na czacie nową wartość dla {key}."
+current = "&7Bieżąca wartość: {value}"
+variables = "&7Zmienne: {variables}"
+guidance = "&7Użyj \\n dla nowej linii, \\\\ dla odwrotnego ukośnika lub wpisz cancel, aby wrócić."
+
+[language.editor.input]
+expired = "&eCzas na wpisanie tekstu w edytorze języka minął."
+too-long = "&cWpisany tekst może mieć najwyżej {maximum} znaków."
+unable-to-save = "&cNie udało się zapisać: {reason}"
+
+[language.editor.navigation]
+back = "&eWstecz&r"
+close = "&cZamknij&r"
+previous-page = "&ePoprzednia strona&r"
+next-page = "&eNastępna strona&r"
+
+[language.editor.search]
+messages = "Wyszukaj komunikaty"
+messages-lore = "Kliknij, aby przeszukać wszystkie komunikaty."
+clear = "Wyczyść wyszukiwanie"
+
+[language.editor.message]
+current-value = "&7Bieżąca wartość:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7Kliknij, aby edytować formę liczby mnogiej.&r"
+edit-lines = "&7Kliknij, aby edytować poszczególne linie.&r"
+edit-chat = "&7Kliknij, aby edytować na czacie.&r"
+
+[language.editor.locale]
+open = "&8Kliknij, aby otworzyć ten język.&r"
+
+[language.editor.category]
+message-count = "&7Komunikaty: {count}&r"
+open = "&8Kliknij, aby otworzyć tę kategorię.&r"
+
+[language.editor.error]
+no-permission = "&cNie masz uprawnień do edycji języków wtyczki {plugin}."
+unable-to-edit = "&cNie udało się edytować: {reason}"
+
+[language.editor.saved]
+summary = "&7Zapisano {locale}. Wybrane języki pozostały bez zmian."
+change = "&7{key}: „{before}” zmieniono na „{after}”."
+
+[language.editor.part]
+line = "Linia {line}"
+
+[language.editor.value]
+none = "Brak"
+empty = "(pusty)"
+
+[debug]
+preparing = "&7Przygotowywanie raportu diagnostycznego dla {plugin}..."
+saved = "&7Zapisano raport diagnostyczny dla {plugin} w {path}."
+
+[debug.error]
+missing-permission = "&cBrak uprawnienia: {permission}"
+already-preparing = "&cRaport diagnostyczny dla {plugin} jest już przygotowywany."
+already-preparing-short = "&cRaport diagnostyczny jest już przygotowywany."
+schedule-failed = "&cNie można zaplanować utworzenia raportu diagnostycznego."
+provider-closed = "&cDostawca danych diagnostycznych został zamknięty."
+closed-before-capture = "&cDostawca danych diagnostycznych został zamknięty przed zebraniem danych do raportu."
+writer-schedule-failed = "&cNie można zaplanować zapisania raportu diagnostycznego."
+capture-failed = "&cNie można zebrać danych do raportu diagnostycznego. Sprawdź konsolę serwera."
+closed-before-write = "&cDostawca danych diagnostycznych został zamknięty przed zapisaniem raportu."
+write-failed = "&cNie można zapisać raportu diagnostycznego. Sprawdź konsolę serwera."
+
+[debug.upload]
+interrupted = "&7Przesyłanie raportu diagnostycznego zostało przerwane. Raport lokalny został zapisany."
+failed = "&cPrzesyłanie raportu diagnostycznego nie powiodło się. Raport lokalny został zapisany."
+completed = "&7Przesłano jako VolmitSoftware - {plugin} - v{version}."
+
+[debug.action]
+open = "Otwórz: {url}"
+open-description = "Otwórz przesłany raport diagnostyczny."
+copy-path = "Kopiuj lokalną ścieżkę"
+copy-path-description = "Skopiuj ścieżkę raportu lokalnego."
+
+[config.editor]
+title = "{plugin} / Konfiguracja"
+section = "Sekcja: {path}"
+page = "Strona {page} z {pages}"
+entry = "Wpis {number}"
+current = "Obecnie: {value}"
+open = "Kliknij, aby otworzyć tę sekcję."
+toggle = "Kliknij, aby przełączyć między prawdą a fałszem."
+edit = "Kliknij, aby wpisać nową wartość na czacie."
+prompt = "Wpisz nową wartość dla {path}. Wpisz cancel, aby wrócić."
+expired = "Czas na wprowadzenie wartości konfiguracji minął."
+too-long = "Wpisz najwyżej {maximum} znaków."
+saving = "Zapisywanie konfiguracji..."
+saved = "Zapisano {path}. Zmiany są stosowane automatycznie."
+failed = "Nie można edytować konfiguracji: {reason}"
+loading = "Wczytywanie konfiguracji..."
+empty = "Ta sekcja nie zawiera ustawień."
+player-only = "Otwórz edytor konfiguracji w grze."
+no-permission = "Nie masz uprawnień do edycji tej konfiguracji."
+back = "Wstecz"
+previous = "Poprzednia strona"
+next = "Następna strona"
+refresh = "Odśwież"
+close = "Zamknij"
+adjust = "Lewy przycisk +{step}, prawy -{step}, Shift x10, Q – wpisz dokładną wartość."
+
+[config.editor.type]
+text = "Tekst; cudzysłowy nie są potrzebne."
+integer = "Wpisz liczbę całkowitą."
+decimal = "Wpisz liczbę, na przykład 0.25."
+list = "Użyj listy TOML, np. [\"stone\", \"deepslate\"]."
+
+[gui.presets]
+name = "Zestawy"
+description = "Zastosuj grupę ustawień dla przetrwania, niskiej liczby cząsteczek lub świętowania."
+
+[list]
+header = "Typy TNT"
+hint = "Najedź na typ, aby zobaczyć szczegóły, lub kliknij, aby otworzyć pełną kartę."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7Efekt &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7Promień &f{radius}&r &8|&r &7lont &f{fuse}s&r &8|&r &7ogień {fire}"
+motion = "&7Prędkość &f{velocity}&r &8|&r &7wznoszenie &f{lift}&r"
+fuel = "&7Paliwo &f{count} {item}&r"
+recipe = "&7Receptura &fjedno TNT i {count} {item}&r"
+recipe_none = "&7Receptura &fbrak&r"
+flags = "&7Niszczy bloki {blocks} &8|&r &7rani byty {entities} &8|&r &7odnawia się {regenerate}"
+
+[item.detonator]
+name = "&cZdalny detonator"
+lore = "&7Kliknij prawym przyciskiem, aby zdetonować wystrzelone i postawione TNT."
+
+[menu.launchers]
+title = "Brimstone › Wyrzutnie"
+
+[menu.launcher]
+take = "&eKliknij po jedną, kliknij z Shift po 16."
+details = "&eKliknij, aby zobaczyć pełną kartę na czacie."
+
+[menu.presets]
+title = "Brimstone › Zestawy"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aWybrano"
+choose = "&eKliknij, aby wybrać."
+held = "&fUżyj trzymanego przedmiotu: {item}"
+current = "&fObecnie: {item}"
+type = "&fWpisz wartość na czacie"
+included = "&aDołączono&7, kliknij, aby usunąć."
+excluded = "&7Nie dołączono, kliknij, aby dodać."
+
+[menu.toggle]
+state = "&7Obecnie {state}&7, kliknij, aby przełączyć."
+
+[menu]
+back = "&fWstecz"
+previous = "&fPoprzednia strona"
+next = "&fNastępna strona"
+close = "&fZamknij"
+
+[toggle]
+launching = "Wystrzeliwanie"
+notices = "Powiadomienia o odmowie"
+sounds = "Dźwięki poleceń"
+
+[preset.survival]
+description = "&7Dłuższy czas odnowienia, dwie jednostki paliwa na wystrzał, niższe limity, bez obserwatorów."
+name = "Przetrwanie"
+
+[preset.low-particles]
+description = "&7Rzadkie smugi, małe wybuchy i ciasny budżet cząsteczek."
+name = "Mało cząsteczek"
+
+[preset.celebration]
+description = "&7Krótki czas odnowienia, gęste cząsteczki i głośniejsze dźwięki."
+name = "Świętowanie"
+
+[check]
+unknown = "{prefix}&r &7› &7&cBrak typu TNT o nazwie {id}.&r"
+no_launcher = "{prefix}&r &7› &7&cTrzymaj wyrzutnię lub podaj typ TNT.&r"
+target = "{prefix}&r &7› &7Sprawdzanie gracza {player}:"
+ready = "{prefix}&r &7› &7&a{id} może zostać teraz wystrzelone.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7Żadne twoje TNT nie jest w zasięgu.&r"
+fired = "{prefix}&r &7› &7Zdetonowano TNT: {count}."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cDetonator jest wyłączony.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aRozbrojono nuke.&r"
+
+[gui.setting.sounds]
+name = "Dźwięki"
+description = "Głośność i etapy dźwięków wystrzału, lotu i detonacji TNT."
+
+[gui.setting.regeneration]
+name = "Odnawianie"
+description = "Czas przywracania bloków zniszczonych przez odnawiające się wyrzutnie."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Rozmiar krateru, szybkość warstw, syrena i rozbrajanie dla efektu nuke."
+
+[gui.setting.detonator]
+name = "Detonator"
+description = "Zasięg, receptura i czas odnowienia zdalnego detonatora."
+
+[gui.setting.presentation.denialChannel]
+name = "Komunikaty o odmowie"
+description = "ACTION_BAR, CHAT lub OFF dla odmów wystrzału i wytwarzania."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "Wystrzały obserwatorów"
+description = "Pozwól graczom w trybie obserwatora wystrzeliwać TNT."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "Wyrzutnie do stawiania"
+description = "Pozwól graczom stawiać wyrzutnie jako bloki, które wystrzeliwują po aktywacji."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "Wyrzutnie w dozownikach"
+description = "Pozwól dozownikom wystrzeliwać wyrzutnie, które zawierają."
+
+[gui.setting.effects.countdown]
+name = "Odliczanie lontu"
+description = "Pokaż pozostały czas lontu nad wystrzelonym TNT."
+
+[gui.setting.sounds.enabled]
+name = "Dźwięki TNT"
+description = "Odtwarzaj dźwięki wystrzału, lotu i detonacji."
+
+[gui.setting.sounds.volume]
+name = "Głośność"
+description = "Mnożnik głośności dźwięków TNT, 0 do 2."
+
+[gui.setting.sounds.launch]
+name = "Dźwięki wystrzału"
+description = "Odtwórz dźwięk przy wystrzeleniu TNT."
+
+[gui.setting.sounds.flight]
+name = "Dźwięki lotu"
+description = "Odtwarzaj dźwięki, gdy TNT jest w powietrzu."
+
+[gui.setting.sounds.detonation]
+name = "Dźwięki detonacji"
+description = "Odtwarzaj dźwięki efektów, gdy TNT wybucha."
+
+[gui.setting.regeneration.delayTicks]
+name = "Opóźnienie odnawiania"
+description = "Ticki, zanim zniszczone bloki zaczną wracać, 20 do 72000."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "Bloki na tick"
+description = "Bloki przywracane co tick w każdym regionie, 1 do 512."
+
+[gui.setting.nuke.craterRadius]
+name = "Promień krateru"
+description = "Promień krateru nuke w blokach, 0 do 32."
+
+[gui.setting.nuke.layerTicks]
+name = "Odstęp warstw"
+description = "Ticki między warstwami krateru, 1 do 20."
+
+[gui.setting.nuke.siren]
+name = "Syrena"
+description = "Odtwarzaj syrenę, gdy pali się lont nuke."
+
+[gui.setting.nuke.defusable]
+name = "Rozbrajanie"
+description = "Pozwól graczom rozbroić aktywny nuke przedmiotem rozbrajającym."
+
+[gui.setting.nuke.defuseItem]
+name = "Przedmiot rozbrajający"
+description = "Przedmiot, który rozbraja aktywny nuke."
+
+[gui.setting.detonator.enabled]
+name = "Detonator"
+description = "Pozwól graczom z brimstone.detonate zdalnie odpalać swoje TNT."
+
+[gui.setting.detonator.range]
+name = "Zasięg"
+description = "Odległość w blokach od gracza, do której sięga detonator, 8 do 256."
+
+[gui.setting.detonator.crafting]
+name = "Receptura detonatora"
+description = "Zarejestruj recepturę wytwarzania detonatora."
+
+[gui.setting.detonator.cooldownTicks]
+name = "Czas odnowienia detonatora"
+description = "Ticki między użyciami detonatora, 0 do 1200."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "Niszczenie bloków"
+description = "Pozwól eksplozji niszczyć bloki."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "Obrażenia bytów"
+description = "Pozwól eksplozji i jej efektom ranić graczy i moby."
+
+[gui.setting.definitions.entry.regenerate]
+name = "Odnawianie"
+description = "Przywróć zniszczone bloki po opóźnieniu odnawiania i nie upuszczaj przedmiotów."

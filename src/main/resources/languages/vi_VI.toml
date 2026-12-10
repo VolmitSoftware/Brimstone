@@ -1,189 +1,815 @@
-# Brimstone - vi_VI
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — vi_VI
+#
+# === Chỉnh sửa tệp ===
+# plugins/Brimstone/languages/vi_VI.toml
+# Bạn có thể chỉnh sửa trực tiếp tệp này. Thay đổi cục bộ được giữ lại; mục thiếu hoặc không hợp lệ dùng bản tiếng Anh tích hợp.
+# /brimstone language server edit vi_VI
+#
+# === Tiền tố ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === Định dạng ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === Biến ===
+# Giữ nguyên tên biến và chỉ dùng những biến có sẵn trong từng thông báo.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&aĐã áp dụng&7 các thay đổi trong tệp cấu hình và tệp ngôn ngữ.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cĐã từ chối thay đổi tệp; các thiết lập hợp lệ gần nhất vẫn đang hoạt động.&r"
-"no-permission" = "{prefix}&r &7› &7&cBạn không có quyền.&r"
-"command.failed" = "{prefix}&r &7› &7&cLệnh thất bại. Hãy kiểm tra nhật ký máy chủ.&r"
-"give.done" = "{prefix}&r &7› &7Đã đưa {amount} TNT {id} cho {player}."
-"give.invalid" = "{prefix}&r &7› &7&cChọn ID TNT đã cấu hình và số lượng từ 1 đến 2304.&r"
-"player.missing" = "{prefix}&r &7› &7&cNgười chơi đó không trực tuyến.&r"
-"list" = "{prefix}&r &7› &7Loại TNT: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types} loại, {active} TNT đang hoạt động, {secondary} hiệu ứng phụ."
-"clear.done" = "{prefix}&r &7› &7Đã lên lịch dọn dẹp {count} hiệu ứng thuộc plugin."
-"launch.no-fuel" = "{prefix}&r &7› &7&cBạn không có đủ nhiên liệu cho bệ phóng này.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cHãy chờ trước khi phóng tiếp.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cBạn không có quyền dùng bệ phóng này.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cBạn không thể phóng TNT trong thế giới này.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cBạn không thể phóng TNT trong khu vực được bảo vệ này.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cBạn không có quyền chế tạo loại TNT này.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cBạn không thể chế tạo TNT trong thế giới này.&r"
-"command.description.give" = "Đưa bệ phóng TNT cho người chơi."
-"command.description.list" = "Liệt kê các loại TNT đã cấu hình."
-"command.description.clear" = "Xóa TNT và hiệu ứng phụ thuộc plugin."
-"command.description.config" = "Chỉnh sửa cấu hình."
-"command.description.language" = "Chọn hoặc chỉnh sửa ngôn ngữ."
-"command.description.status" = "Hiển thị phiên bản và số liệu đang chạy."
-"command.description.debug" = "Công cụ chẩn đoán"
-"command.parameter.id" = "ID TNT đã cấu hình"
-"command.parameter.player" = "Tên người chơi trực tuyến"
-"command.parameter.amount" = "Số bệ phóng"
-"command.parameter.upload" = "Tải lên báo cáo chẩn đoán"
-"director.help.navigation.parent.hover" = "Quay lại nhóm lệnh cha"
-"director.help.navigation.back" = "Quay lại"
-"director.help.no_subcommands" = "Không có lệnh con trên trang này."
-"director.help.no_description" = "Không có mô tả"
-"director.help.command_group" = "Nhóm lệnh. Nhấp để mở."
-"director.help.category" = "Danh mục lệnh"
-"director.help.no_parameters" = "Không có tham số. Nhấp để điền sẵn lệnh."
-"director.help.parameters_hover" = "Di chuột qua các tham số để tìm hiểu thêm."
-"director.help.parameter.required" = "Tham số này là bắt buộc."
-"director.help.parameter.optional" = "Tham số này là tùy chọn."
-"director.help.parameter.default" = "Mặc định là \"{value}\" nếu không được chỉ định."
-"director.help.parameter.type" = "Tham số này có kiểu {type}."
-"director.help.navigation.previous.hover" = "Trang trước"
-"director.help.navigation.next.hover" = "Trang sau"
-"director.help.navigation.page" = "Trang"
-"director.runtime.error.invalid_origin" = "Không thể chạy lệnh này từ nguồn này."
-"director.runtime.error.unknown_parameter" = "Khóa tham số không xác định: {key}"
-"director.runtime.error.unexpected_argument" = "Đối số không mong đợi \"{argument}\". Các tham số tùy chọn phải được chỉ định bằng khóa, ví dụ seed=123"
-"director.runtime.error.unclosed_group" = "Thiếu dấu \"]\" đóng cho tham số {key}"
-"director.runtime.error.conversion_failed" = "Không thể chuyển \"{value}\" thành {type} cho {parameter}"
-"director.runtime.error.default_parse_failed" = "Không thể phân tích giá trị mặc định của tham số {parameter}"
-"director.runtime.error.missing_argument" = "Thiếu đối số \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "Không thể thực thi lệnh {command}: {reason}"
-"language.menu.your_language" = "Ngôn ngữ của bạn"
-"language.menu.reset_your_language" = "Đặt lại ngôn ngữ của bạn"
-"language.menu.server_default" = "Ngôn ngữ mặc định của máy chủ"
-"language.menu.edit_messages" = "Chỉnh sửa thông báo của ngôn ngữ"
-"language.menu.use_server_default" = "Dùng ngôn ngữ mặc định của máy chủ"
-"language.menu.current" = "Hiện tại: {locale}"
-"language.menu.current_with_personal" = "Hiện tại: {locale} (Của bạn: {personal})"
-"language.menu.your_description" = "Chỉ thay đổi những thông báo bạn thấy."
-"language.menu.reset_description" = "Dùng ngôn ngữ mặc định của máy chủ."
-"language.menu.server_description" = "Thay đổi ngôn ngữ mặc định của máy chủ."
-"language.menu.edit_description" = "Mở trình chỉnh sửa thông báo cho từng ngôn ngữ."
-"language.menu.select_description" = "Nhấp để chọn ngôn ngữ này."
-"language.menu.remove_personal_description" = "Xóa lựa chọn ngôn ngữ cá nhân của bạn."
-"language.menu.no_controls" = "Không có tùy chọn ngôn ngữ nào dành cho bạn."
-"language.menu.command" = "Lệnh: {command}"
-"language.menu.selected" = "Đã chọn"
-"language.menu.all-volmit-plugins" = "tất cả plugin Volmit"
-"language.error.stopping" = "&cKhông thể chọn ngôn ngữ khi plugin đang dừng."
-"language.error.editor-player-only" = "&cHãy mở trình chỉnh sửa ngôn ngữ trong trò chơi."
-"language.usage.editor" = "&7Cách dùng: /{command} language server edit [locale]"
-"language.usage.selection" = "&7Cách dùng: /{command} language self [locale|reset] hoặc server [locale]"
-"language.usage.volmit-selection" = "&7Cách dùng: /volmit plugins languages [locale]"
-"language.usage.update" = "&7Cách dùng: /{command} language update"
-"language.error.no-providers" = "&cKhông có nhà cung cấp ngôn ngữ Volmit nào khả dụng."
-"language.error.numeric-page" = "&cNhập số trang bằng chữ số."
-"language.error.personal-player-only" = "&cBạn phải chọn ngôn ngữ cá nhân trong trò chơi."
-"language.error.personal-permission" = "&cBạn không có quyền chọn ngôn ngữ của mình."
-"language.error.plugin-personal-permission" = "&cBạn không có quyền chọn ngôn ngữ cá nhân cho {plugin}."
-"language.error.plugin-server-permission" = "&cBạn không có quyền thay đổi ngôn ngữ máy chủ cho {plugin}."
-"language.error.server-locale-required" = "&cChọn mã ngôn ngữ như en_US làm ngôn ngữ mặc định của máy chủ."
-"language.error.unavailable-for-all" = "&cNgôn ngữ {locale} không khả dụng cho tất cả plugin đã chọn."
-"language.selection.preparing" = "&7Đang chuẩn bị ngôn ngữ {locale} cho {target}..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cKhông thể lưu lựa chọn ngôn ngữ; hãy kiểm tra bảng điều khiển máy chủ."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} không khả dụng; sẽ dùng tiếng Anh (en_US)."
-"language.selection.personal-selected" = "{plugin}&r &7› &7Ngôn ngữ của bạn hiện là {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7Ngôn ngữ máy chủ hiện là {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7Ngôn ngữ của bạn hiện dùng ngôn ngữ mặc định của máy chủ."
-"language.update.checking" = "{plugin}&r &7› &7Đang kiểm tra thay đổi trong kho ngôn ngữ..."
-"language.update.unchanged" = "{plugin}&r &7› &7Các ngôn ngữ đã cài đặt đã khớp với kho."
-"language.update.applied" = "{plugin}&r &7› &7Đã cập nhật {locale} (thêm {added}, thay đổi {updated}, giữ lại {kept} chỉnh sửa cục bộ)."
-"language.update.cooldown" = "{plugin}&r &7› &7Kho ngôn ngữ vừa được kiểm tra; hãy thử lại sau {remaining}."
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale} chưa được cập nhật: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cCập nhật ngôn ngữ thất bại: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "Ngôn ngữ"
-"language.editor.section.search" = "Tìm kiếm"
-"language.editor.section.search-title" = "{locale} / Tìm kiếm"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7Đang tải thông báo của {locale}..."
-"language.editor.prompt.search" = "&7Tìm khóa hoặc nội dung thông báo. Nhập cancel để quay lại."
-"language.editor.prompt.value" = "&7Nhập giá trị mới cho {key} vào khung chat."
-"language.editor.prompt.current" = "&7Giá trị hiện tại: {value}"
-"language.editor.prompt.variables" = "&7Biến: {variables}"
-"language.editor.prompt.guidance" = "&7Dùng \\n để xuống dòng, \\\\ để nhập dấu gạch chéo ngược, hoặc nhập cancel để quay lại."
-"language.editor.input.expired" = "&eĐã hết thời gian nhập trong trình chỉnh sửa ngôn ngữ."
-"language.editor.input.too-long" = "&cNội dung nhập chỉ được có tối đa {maximum} ký tự."
-"language.editor.input.unable-to-save" = "&cKhông thể lưu: {reason}"
-"language.editor.navigation.back" = "&eQuay lại&r"
-"language.editor.navigation.close" = "&cĐóng&r"
-"language.editor.navigation.previous-page" = "&eTrang trước&r"
-"language.editor.navigation.next-page" = "&eTrang sau&r"
-"language.editor.search.messages" = "Tìm thông báo"
-"language.editor.search.messages-lore" = "Nhấp để tìm trong tất cả thông báo."
-"language.editor.search.clear" = "Xóa tìm kiếm"
-"language.editor.message.current-value" = "&7Giá trị hiện tại:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7Nhấp để chỉnh sửa một dạng số nhiều.&r"
-"language.editor.message.edit-lines" = "&7Nhấp để chỉnh sửa từng dòng.&r"
-"language.editor.message.edit-chat" = "&7Nhấp để chỉnh sửa trong khung chat.&r"
-"language.editor.locale.open" = "&8Nhấp để mở ngôn ngữ này.&r"
-"language.editor.category.message-count" = "&7{count} thông báo&r"
-"language.editor.category.open" = "&8Nhấp để mở danh mục này.&r"
-"language.editor.error.no-permission" = "&cBạn không có quyền chỉnh sửa ngôn ngữ của {plugin}."
-"language.editor.error.unable-to-edit" = "&cKhông thể chỉnh sửa: {reason}"
-"language.editor.saved.summary" = "&7Đã lưu {locale}. Các lựa chọn ngôn ngữ không thay đổi."
-"language.editor.saved.change" = "&7{key}: “{before}” đã đổi thành “{after}”."
-"language.editor.part.line" = "Dòng {line}"
-"language.editor.value.none" = "Không có"
-"language.editor.value.empty" = "(trống)"
-"debug.error.missing-permission" = "&cThiếu quyền: {permission}"
-"debug.error.already-preparing" = "&cĐã có một báo cáo chẩn đoán cho {plugin} đang được chuẩn bị."
-"debug.error.already-preparing-short" = "&cĐã có một báo cáo chẩn đoán đang được chuẩn bị."
-"debug.preparing" = "&7Đang chuẩn bị báo cáo chẩn đoán {plugin}..."
-"debug.error.schedule-failed" = "&cKhông thể lên lịch tạo báo cáo chẩn đoán."
-"debug.error.provider-closed" = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng."
-"debug.error.closed-before-capture" = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng trước khi thu thập dữ liệu báo cáo."
-"debug.error.writer-schedule-failed" = "&cKhông thể lên lịch ghi báo cáo chẩn đoán."
-"debug.error.capture-failed" = "&cKhông thể thu thập dữ liệu báo cáo chẩn đoán; hãy kiểm tra bảng điều khiển máy chủ."
-"debug.error.closed-before-write" = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng trước khi ghi báo cáo."
-"debug.error.write-failed" = "&cKhông thể ghi báo cáo chẩn đoán; hãy kiểm tra bảng điều khiển máy chủ."
-"debug.upload.interrupted" = "&7Việc tải báo cáo chẩn đoán lên đã bị gián đoạn; báo cáo cục bộ đã được lưu."
-"debug.upload.failed" = "&cKhông thể tải báo cáo chẩn đoán lên; báo cáo cục bộ đã được lưu."
-"debug.upload.completed" = "&7Đã tải lên với tên VolmitSoftware - {plugin} - v{version}."
-"debug.action.open" = "Mở: {url}"
-"debug.action.open-description" = "Mở báo cáo chẩn đoán đã tải lên."
-"debug.saved" = "&7Đã lưu báo cáo chẩn đoán {plugin} vào {path}."
-"debug.action.copy-path" = "Sao chép đường dẫn cục bộ"
-"debug.action.copy-path-description" = "Sao chép đường dẫn của báo cáo cục bộ."
-"config.editor.title" = "{plugin} / Cấu hình"
-"config.editor.section" = "Mục: {path}"
-"config.editor.page" = "Trang {page}/{pages}"
-"config.editor.entry" = "Phần tử {number}"
-"config.editor.current" = "Hiện tại: {value}"
-"config.editor.open" = "Nhấp để mở mục này."
-"config.editor.toggle" = "Nhấp để chuyển giữa đúng và sai."
-"config.editor.edit" = "Nhấp để nhập giá trị mới trong khung chat."
-"config.editor.adjust" = "Chuột trái +{step}, chuột phải -{step}, Shift x10, Q để nhập giá trị chính xác."
-"config.editor.type.text" = "Văn bản không cần dấu ngoặc kép."
-"config.editor.type.integer" = "Nhập số nguyên."
-"config.editor.type.decimal" = "Nhập một số, chẳng hạn 0.25."
-"config.editor.type.list" = "Dùng danh sách TOML, chẳng hạn [\"stone\", \"deepslate\"]."
-"config.editor.prompt" = "Nhập giá trị mới cho {path}. Nhập cancel để quay lại."
-"config.editor.expired" = "Đã hết thời gian nhập cấu hình."
-"config.editor.too-long" = "Nhập tối đa {maximum} ký tự."
-"config.editor.saving" = "Đang lưu cấu hình..."
-"config.editor.saved" = "Đã lưu {path}. Thay đổi được áp dụng tự động."
-"config.editor.failed" = "Không thể chỉnh sửa cấu hình: {reason}"
-"config.editor.loading" = "Đang tải cấu hình..."
-"config.editor.empty" = "Mục này không có cài đặt."
-"config.editor.player-only" = "Mở trình chỉnh sửa cấu hình trong trò chơi."
-"config.editor.no-permission" = "Bạn không có quyền chỉnh sửa cấu hình này."
-"config.editor.back" = "Quay lại"
-"config.editor.previous" = "Trang trước"
-"config.editor.next" = "Trang sau"
-"config.editor.refresh" = "Làm mới"
-"config.editor.close" = "Đóng"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cBạn đã đạt giới hạn TNT đang hoạt động của mình.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cThế giới này đã đạt giới hạn TNT đang hoạt động.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cMáy chủ đã đạt giới hạn TNT đang hoạt động.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&aĐã áp dụng&7 các thay đổi trong tệp cấu hình và tệp ngôn ngữ.&r"
+failed = "{prefix}&r &7› &7&cĐã từ chối thay đổi tệp; các thiết lập hợp lệ gần nhất vẫn đang hoạt động.&r"
 
-"version" = "{prefix}&r &7› &7Phiên bản {version}"
-"command.description.debug_dump" = "Lưu báo cáo chẩn đoán"
-"command.description.version" = "Hiển thị phiên bản Brimstone đã cài đặt"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cBạn không có quyền.&r"
+failed = "{prefix}&r &7› &7&cLệnh thất bại. Hãy kiểm tra nhật ký máy chủ.&r"
+give_done = "{prefix}&r &7› &7Đã đưa {amount} TNT {id} cho {player}."
+give_invalid = "{prefix}&r &7› &7&cChọn ID TNT đã cấu hình và số lượng từ 1 đến 2304.&r"
+player_missing = "{prefix}&r &7› &7&cNgười chơi đó không trực tuyến.&r"
+clear_done = "{prefix}&r &7› &7Đã lên lịch dọn dẹp {count} hiệu ứng thuộc plugin."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &ađã đổi&7 từ &f{old}&r &7thành &f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eThao tác này xóa {count} hiệu ứng của tất cả mọi người. Chạy lại lệnh trong 10 giây để xác nhận.&r"
+clear_invalid = "{prefix}&r &7› &7&cDùng clear, clear player <tên> hoặc clear world <tên>.&r"
+world_missing = "{prefix}&r &7› &7&cKhông có thế giới nào tên {world} đang tải.&r"
+players_only = "{prefix}&r &7› &7&cChỉ người chơi mới dùng được lệnh này.&r"
+toggle_invalid = "{prefix}&r &7› &7&cDùng launching, notices hoặc sounds, rồi on hoặc off.&r"
+toggle_done = "{prefix}&r &7› &7{toggle} hiện đã {state}&7."
+preset_invalid = "{prefix}&r &7› &7&cDùng survival, low-particles hoặc celebration.&r"
+preset_confirm = "{prefix}&r &7› &7&eÁp dụng {preset}&e sẽ thay đổi nhiều cài đặt. Chạy lại /brimstone preset {id} trong 10 giây để xác nhận.&r"
+preset_done = "{prefix}&r &7› &7&aĐã áp dụng&7 cài đặt có sẵn {preset}&7."
+give_detonator = "{prefix}&r &7› &7Đã đưa {amount} × Kíp nổ từ xa cho {player}."
+
+[command.description]
+give = "Đưa cho người chơi một bệ phóng TNT hoặc kíp nổ."
+list = "Liệt kê các loại TNT đã cấu hình."
+clear = "Xóa TNT và hiệu ứng phụ của tất cả mọi người, một người chơi hoặc một thế giới."
+config = "Chỉnh sửa cấu hình."
+language = "Chọn hoặc chỉnh sửa ngôn ngữ."
+status = "Hiển thị cài đặt, số TNT và trạng thái tích hợp."
+debug = "Công cụ chẩn đoán"
+debug_dump = "Lưu báo cáo chẩn đoán"
+version = "Hiển thị phiên bản Brimstone đã cài đặt"
+info = "Hiển thị chi tiết của một loại TNT."
+check = "Kiểm tra xem lúc này có phóng được không."
+menu = "Mở danh sách bệ phóng."
+toggle = "Bật hoặc tắt việc phóng, thông báo hoặc âm thanh của bạn."
+preset = "Áp dụng một nhóm cài đặt có sẵn."
+
+[command.parameter]
+id = "ID TNT đã cấu hình"
+player = "Tên người chơi trực tuyến"
+amount = "Số bệ phóng"
+page = "Số trang của danh sách"
+upload = "Tải lên báo cáo chẩn đoán"
+scope = "player hoặc world; để trống để xóa tất cả"
+target = "Tên người chơi hoặc thế giới"
+toggle = "launching, notices hoặc sounds"
+state = "on, off hoặc để trống để chuyển đổi"
+preset = "survival, low-particles hoặc celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cBệ phóng này cần {count} {item}.&r"
+cooldown = "{prefix}&r &7› &7&cHãy chờ {seconds} giây trước khi phóng tiếp.&r"
+disabled = "{prefix}&r &7› &7&cTính năng phóng TNT đã bị tắt.&r"
+no_permission = "{prefix}&r &7› &7&cBạn không có quyền dùng bệ phóng này.&r"
+spectator = "{prefix}&r &7› &7&cNgười quan sát không thể phóng TNT.&r"
+toggled = "{prefix}&r &7› &7&cViệc phóng của bạn đang tắt. Dùng /brimstone toggle launching on.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cBạn đã đạt giới hạn TNT đang hoạt động của mình.&r"
+world = "{prefix}&r &7› &7&cThế giới này đã đạt giới hạn TNT đang hoạt động.&r"
+server = "{prefix}&r &7› &7&cMáy chủ đã đạt giới hạn TNT đang hoạt động.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cBạn không thể phóng TNT trong thế giới này.&r"
+protection = "{prefix}&r &7› &7&cBạn không thể phóng TNT trong khu vực được bảo vệ này.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cBạn không có quyền chế tạo loại TNT này.&r"
+world = "{prefix}&r &7› &7&cBạn không thể chế tạo TNT trong thế giới này.&r"
+
+[status]
+header = "Trạng thái Brimstone"
+configuration = "&7Phóng {enabled} &8|&r &7ngôn ngữ &f{language}&r &8|&r &7tải lại nóng {hot_reload}"
+effects = "&7Loại TNT &f{types}&r &8|&r &7TNT đang hoạt động &f{active}&r &8|&r &7hiệu ứng phụ &f{secondary}&r"
+services = "&7Chế tạo {crafting} &8|&r &7thống kê {metrics} &8|&r &7thông báo cập nhật {updates}"
+compatibility = "&7Tương thích &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7Tích hợp &8|&r &7WorldGuard {worldguard} &8|&r &7plugin bảo vệ {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7Bệ phóng đã đặt &f{placed}&r &8|&r &7khối đang chờ tái tạo &f{regenerating}&r"
+personal = "&7Bạn &8|&r &7thời gian hồi &f{cooldown}&r &8|&r &7TNT đang hoạt động &f{active}&7/&f{limit}&r &8|&r &7lượt phóng trong phiên này &f{launches}&r"
+
+[status.state]
+enabled = "&abật&r"
+disabled = "&ctắt&r"
+ready = "&asẵn sàng&r"
+absent = "&7không có&r"
+degraded = "&csuy giảm&r"
+
+[gui]
+title = "Brimstone › Cấu hình"
+
+[gui.languages]
+name = "Ngôn ngữ"
+description = "Chỉnh sửa tin nhắn của từng ngôn ngữ đã cài."
+
+[gui.setting.general]
+name = "Chung"
+description = "Công tắc phóng, ngôn ngữ máy chủ và thông báo cập nhật."
+
+[gui.setting.general.enabled]
+name = "Phóng"
+description = "Cho phép phóng TNT mới."
+
+[gui.setting.general.language]
+name = "Ngôn ngữ máy chủ"
+description = "Ngôn ngữ mặc định cho bảng điều khiển và người chơi chưa tự chọn."
+
+[gui.setting.general.updateNotifications]
+name = "Thông báo cập nhật"
+description = "Báo cho người chơi có quyền brimstone.update về các bản phát hành mới hơn."
+
+[gui.setting.metrics]
+name = "Thống kê"
+description = "Thống kê sử dụng ẩn danh của bStats."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "Gửi thống kê sử dụng ẩn danh tới bStats."
+
+[gui.setting.presentation]
+name = "Trình bày"
+description = "Biểu ngữ khởi động, âm thanh lệnh và nơi hiển thị thông báo từ chối."
+
+[gui.setting.presentation.splashScreen]
+name = "Biểu ngữ khởi động"
+description = "In biểu ngữ Brimstone khi máy chủ khởi động."
+
+[gui.setting.presentation.alternateSplashes]
+name = "Biểu ngữ thay thế"
+description = "Thỉnh thoảng cho phép dùng hình biểu ngữ thay thế."
+
+[gui.setting.presentation.commandSounds]
+name = "Âm thanh lệnh"
+description = "Phát âm thanh khi một lệnh, thao tác menu hoặc thay đổi đã lưu thành công hoặc thất bại."
+
+[gui.setting.hotReload]
+name = "Tải lại nóng"
+description = "Áp dụng các tệp đã sửa mà không cần khởi động lại."
+
+[gui.setting.hotReload.enabled]
+name = "Tự động tải lại"
+description = "Tự động áp dụng các tệp cấu hình và ngôn ngữ đã sửa."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "Khoảng kiểm tra"
+description = "Số mili giây giữa các lần kiểm tra tệp, từ 250 đến 60000."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "Thời gian chờ"
+description = "Số mili giây tệp phải giữ nguyên trước khi được áp dụng, từ 250 đến 60000."
+
+[gui.setting.hotReload.notifyOperators]
+name = "Báo người điều hành"
+description = "Hiển thị thay đổi tệp được áp dụng hoặc bị từ chối trên thanh hành động."
+
+[gui.setting.debug]
+name = "Chẩn đoán"
+description = "Tải lên báo cáo chẩn đoán."
+
+[gui.setting.debug.uploadEnabled]
+name = "Tải lên chẩn đoán"
+description = "Cho phép tải báo cáo gỡ lỗi lên mclo.gs khi được yêu cầu."
+
+[gui.setting.gameplay]
+name = "Lối chơi"
+description = "Chế tạo, thời gian hồi, nhiên liệu, người quan sát và bệ phóng được đặt hoặc bắn từ máy phát."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "Chế tạo"
+description = "Đăng ký công thức chế tạo cho bệ phóng."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "Thời gian hồi"
+description = "Số tick giữa các lần phóng của một người chơi, từ 0 đến 72000."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "Vật phẩm nhiên liệu"
+description = "Vật phẩm mặc định tiêu hao mỗi lần phóng."
+
+[gui.setting.gameplay.fuelCount]
+name = "Số nhiên liệu"
+description = "Số vật phẩm nhiên liệu mặc định cho mỗi lần phóng, từ 0 đến 64."
+
+[gui.setting.access]
+name = "Truy cập"
+description = "Các thế giới và kiểm tra bảo vệ quyết định nơi TNT được phép tác động."
+
+[gui.setting.access.worldMode]
+name = "Chế độ thế giới"
+description = "ALL, ALLOWLIST hoặc DENYLIST."
+
+[gui.setting.access.worlds]
+name = "Thế giới"
+description = "Tên các thế giới mà chế độ thế giới sử dụng."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED hoặc DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "Plugin bảo vệ"
+description = "Chặn hiệu ứng TNT ở nơi người chơi đã phóng không thể phá khối."
+
+[gui.setting.limits]
+name = "Giới hạn"
+description = "Mức tối đa cho TNT đang hoạt động cùng creeper và pháo hoa mà nó tạo ra."
+
+[gui.setting.limits.tntPerPlayer]
+name = "TNT mỗi người chơi"
+description = "TNT đã phóng đang hoạt động của mỗi người chơi, từ 0 đến 10000."
+
+[gui.setting.limits.tntPerWorld]
+name = "TNT mỗi thế giới"
+description = "TNT đã phóng đang hoạt động trong mỗi thế giới, từ 0 đến 10000."
+
+[gui.setting.limits.tntPerServer]
+name = "TNT toàn máy chủ"
+description = "TNT đã phóng đang hoạt động trên máy chủ, từ 0 đến 10000."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "Phụ mỗi người chơi"
+description = "Creeper và pháo hoa đang hoạt động từ TNT của một người chơi, từ 0 đến 50000."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "Phụ mỗi thế giới"
+description = "Creeper và pháo hoa đang hoạt động trong một thế giới, từ 0 đến 50000."
+
+[gui.setting.limits.secondaryPerServer]
+name = "Phụ toàn máy chủ"
+description = "Creeper và pháo hoa đang hoạt động trên máy chủ, từ 0 đến 50000."
+
+[gui.setting.effects]
+name = "Hiệu ứng"
+description = "Ngân sách hạt, thời gian tồn tại của hiệu ứng phụ, hành vi của creeper và đếm ngược ngòi."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "Nhịp vệt hạt"
+description = "Số tick giữa các nhịp vệt hạt, từ 1 đến 200."
+
+[gui.setting.effects.trailParticles]
+name = "Hạt vệt"
+description = "Số hạt trong mỗi nhịp vệt, từ 0 đến 256."
+
+[gui.setting.effects.burstParticles]
+name = "Hạt nổ"
+description = "Số hạt trong mỗi đợt bùng nổ, từ 0 đến 4096."
+
+[gui.setting.effects.particlesPerTick]
+name = "Ngân sách hạt"
+description = "Số hạt Brimstone có thể phát ra mỗi tick, từ 0 đến 65536."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "Tuổi thọ hiệu ứng phụ"
+description = "Số tick trước khi creeper hoặc pháo hoa phụ bị xóa, từ 1 đến 72000."
+
+[gui.setting.effects.creeperAI]
+name = "AI creeper"
+description = "Cho creeper của hiệu ứng creeper đuổi theo và phát nổ gần người chơi."
+
+[gui.setting.definitions]
+name = "Bệ phóng"
+description = "Định nghĩa bệ phóng theo ID."
+
+[gui.setting.definitions.entry.effect]
+name = "Hiệu ứng"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender hoặc nuke."
+
+[gui.setting.definitions.entry.name]
+name = "Tên vật phẩm"
+description = "Tên hiển thị với mã màu &."
+
+[gui.setting.definitions.entry.lore]
+name = "Mô tả vật phẩm"
+description = "Các dòng mô tả với mã màu &."
+
+[gui.setting.definitions.entry.velocity]
+name = "Vận tốc"
+description = "Tốc độ phóng tính bằng khối mỗi tick, từ 0 đến 4."
+
+[gui.setting.definitions.entry.lift]
+name = "Lực nâng"
+description = "Tốc độ phóng lên thêm tính bằng khối mỗi tick, từ 0 đến 2."
+
+[gui.setting.definitions.entry.radius]
+name = "Bán kính"
+description = "Bán kính vụ nổ, từ 0 đến 16."
+
+[gui.setting.definitions.entry.fire]
+name = "Lửa"
+description = "Gây cháy quanh vụ nổ."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "Ngòi nổ"
+description = "Độ dài ngòi nổ tính bằng tick, từ 1 đến 1200."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "Nguyên liệu công thức"
+description = "Vật phẩm kết hợp với một TNT trong công thức."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "Số lượng công thức"
+description = "Số nguyên liệu, từ 0 đến 8; giá trị không sẽ bỏ công thức."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "Vật phẩm nhiên liệu"
+description = "Nhiên liệu cho bệ phóng này; để trống sẽ dùng mặc định của lối chơi."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "Số nhiên liệu"
+description = "Nhiên liệu mỗi lần phóng, từ -1 đến 64; -1 dùng mặc định của lối chơi."
+
+[director.help]
+no_subcommands = "Không có lệnh con trên trang này."
+no_description = "Không có mô tả"
+command_group = "Nhóm lệnh. Nhấp để mở."
+category = "Danh mục lệnh"
+no_parameters = "Không có tham số. Nhấp để điền sẵn lệnh."
+parameters_hover = "Di chuột qua các tham số để tìm hiểu thêm."
+
+[director.help.navigation]
+back = "Quay lại"
+page = "Trang"
+
+[director.help.navigation.parent]
+hover = "Quay lại nhóm lệnh cha"
+
+[director.help.navigation.previous]
+hover = "Trang trước"
+
+[director.help.navigation.next]
+hover = "Trang sau"
+
+[director.help.parameter]
+required = "Tham số này là bắt buộc."
+optional = "Tham số này là tùy chọn."
+default = "Mặc định là \"{value}\" nếu không được chỉ định."
+type = "Tham số này có kiểu {type}."
+
+[director.runtime.error]
+invalid_origin = "Không thể chạy lệnh này từ nguồn này."
+unknown_parameter = "Khóa tham số không xác định: {key}"
+unexpected_argument = "Đối số không mong đợi \"{argument}\". Các tham số tùy chọn phải được chỉ định bằng khóa, ví dụ seed=123"
+unclosed_group = "Thiếu dấu \"]\" đóng cho tham số {key}"
+conversion_failed = "Không thể chuyển \"{value}\" thành {type} cho {parameter}"
+default_parse_failed = "Không thể phân tích giá trị mặc định của tham số {parameter}"
+missing_argument = "Thiếu đối số \"{parameter}\" ({type})"
+execution_failed = "Không thể thực thi lệnh {command}: {reason}"
+
+[language.menu]
+your_language = "Ngôn ngữ của bạn"
+reset_your_language = "Đặt lại ngôn ngữ của bạn"
+server_default = "Ngôn ngữ mặc định của máy chủ"
+edit_messages = "Chỉnh sửa thông báo của ngôn ngữ"
+use_server_default = "Dùng ngôn ngữ mặc định của máy chủ"
+current = "Hiện tại: {locale}"
+current_with_personal = "Hiện tại: {locale} (Của bạn: {personal})"
+your_description = "Chỉ thay đổi những thông báo bạn thấy."
+reset_description = "Dùng ngôn ngữ mặc định của máy chủ."
+server_description = "Thay đổi ngôn ngữ mặc định của máy chủ."
+edit_description = "Mở trình chỉnh sửa thông báo cho từng ngôn ngữ."
+select_description = "Nhấp để chọn ngôn ngữ này."
+remove_personal_description = "Xóa lựa chọn ngôn ngữ cá nhân của bạn."
+no_controls = "Không có tùy chọn ngôn ngữ nào dành cho bạn."
+command = "Lệnh: {command}"
+selected = "Đã chọn"
+all-volmit-plugins = "tất cả plugin Volmit"
+
+[language.error]
+stopping = "&cKhông thể chọn ngôn ngữ khi plugin đang dừng."
+editor-player-only = "&cHãy mở trình chỉnh sửa ngôn ngữ trong trò chơi."
+no-providers = "&cKhông có nhà cung cấp ngôn ngữ Volmit nào khả dụng."
+numeric-page = "&cNhập số trang bằng chữ số."
+personal-player-only = "&cBạn phải chọn ngôn ngữ cá nhân trong trò chơi."
+personal-permission = "&cBạn không có quyền chọn ngôn ngữ của mình."
+plugin-personal-permission = "&cBạn không có quyền chọn ngôn ngữ cá nhân cho {plugin}."
+plugin-server-permission = "&cBạn không có quyền thay đổi ngôn ngữ máy chủ cho {plugin}."
+server-locale-required = "&cChọn mã ngôn ngữ như en_US làm ngôn ngữ mặc định của máy chủ."
+unavailable-for-all = "&cNgôn ngữ {locale} không khả dụng cho tất cả plugin đã chọn."
+
+[language.usage]
+editor = "&7Cách dùng: /{command} language server edit [locale]"
+selection = "&7Cách dùng: /{command} language self [locale|reset] hoặc server [locale]"
+volmit-selection = "&7Cách dùng: /volmit plugins languages [locale]"
+update = "&7Cách dùng: /{command} language update"
+
+[language.selection]
+preparing = "&7Đang chuẩn bị ngôn ngữ {locale} cho {target}..."
+save-failed = "{plugin}&r &7› &7&cKhông thể lưu lựa chọn ngôn ngữ; hãy kiểm tra bảng điều khiển máy chủ."
+english-fallback = "{plugin}&r &7› &7&e{locale} không khả dụng; sẽ dùng tiếng Anh (en_US)."
+personal-selected = "{plugin}&r &7› &7Ngôn ngữ của bạn hiện là {locale}."
+server-selected = "{plugin}&r &7› &7Ngôn ngữ máy chủ hiện là {locale}."
+server-default-selected = "{plugin}&r &7› &7Ngôn ngữ của bạn hiện dùng ngôn ngữ mặc định của máy chủ."
+
+[language.update]
+checking = "{plugin}&r &7› &7Đang kiểm tra thay đổi trong kho ngôn ngữ..."
+unchanged = "{plugin}&r &7› &7Các ngôn ngữ đã cài đặt đã khớp với kho."
+applied = "{plugin}&r &7› &7Đã cập nhật {locale} (thêm {added}, thay đổi {updated}, giữ lại {kept} chỉnh sửa cục bộ)."
+cooldown = "{plugin}&r &7› &7Kho ngôn ngữ vừa được kiểm tra; hãy thử lại sau {remaining}."
+locale-failed = "{plugin}&r &7› &7&c{locale} chưa được cập nhật: {reason}"
+failed = "{plugin}&r &7› &7&cCập nhật ngôn ngữ thất bại: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7Đang tải thông báo của {locale}..."
+
+[language.editor.section]
+languages = "Ngôn ngữ"
+search = "Tìm kiếm"
+search-title = "{locale} / Tìm kiếm"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7Tìm khóa hoặc nội dung thông báo. Nhập cancel để quay lại."
+value = "&7Nhập giá trị mới cho {key} vào khung chat."
+current = "&7Giá trị hiện tại: {value}"
+variables = "&7Biến: {variables}"
+guidance = "&7Dùng \\n để xuống dòng, \\\\ để nhập dấu gạch chéo ngược, hoặc nhập cancel để quay lại."
+
+[language.editor.input]
+expired = "&eĐã hết thời gian nhập trong trình chỉnh sửa ngôn ngữ."
+too-long = "&cNội dung nhập chỉ được có tối đa {maximum} ký tự."
+unable-to-save = "&cKhông thể lưu: {reason}"
+
+[language.editor.navigation]
+back = "&eQuay lại&r"
+close = "&cĐóng&r"
+previous-page = "&eTrang trước&r"
+next-page = "&eTrang sau&r"
+
+[language.editor.search]
+messages = "Tìm thông báo"
+messages-lore = "Nhấp để tìm trong tất cả thông báo."
+clear = "Xóa tìm kiếm"
+
+[language.editor.message]
+current-value = "&7Giá trị hiện tại:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7Nhấp để chỉnh sửa một dạng số nhiều.&r"
+edit-lines = "&7Nhấp để chỉnh sửa từng dòng.&r"
+edit-chat = "&7Nhấp để chỉnh sửa trong khung chat.&r"
+
+[language.editor.locale]
+open = "&8Nhấp để mở ngôn ngữ này.&r"
+
+[language.editor.category]
+message-count = "&7{count} thông báo&r"
+open = "&8Nhấp để mở danh mục này.&r"
+
+[language.editor.error]
+no-permission = "&cBạn không có quyền chỉnh sửa ngôn ngữ của {plugin}."
+unable-to-edit = "&cKhông thể chỉnh sửa: {reason}"
+
+[language.editor.saved]
+summary = "&7Đã lưu {locale}. Các lựa chọn ngôn ngữ không thay đổi."
+change = "&7{key}: “{before}” đã đổi thành “{after}”."
+
+[language.editor.part]
+line = "Dòng {line}"
+
+[language.editor.value]
+none = "Không có"
+empty = "(trống)"
+
+[debug]
+preparing = "&7Đang chuẩn bị báo cáo chẩn đoán {plugin}..."
+saved = "&7Đã lưu báo cáo chẩn đoán {plugin} vào {path}."
+
+[debug.error]
+missing-permission = "&cThiếu quyền: {permission}"
+already-preparing = "&cĐã có một báo cáo chẩn đoán cho {plugin} đang được chuẩn bị."
+already-preparing-short = "&cĐã có một báo cáo chẩn đoán đang được chuẩn bị."
+schedule-failed = "&cKhông thể lên lịch tạo báo cáo chẩn đoán."
+provider-closed = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng."
+closed-before-capture = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng trước khi thu thập dữ liệu báo cáo."
+writer-schedule-failed = "&cKhông thể lên lịch ghi báo cáo chẩn đoán."
+capture-failed = "&cKhông thể thu thập dữ liệu báo cáo chẩn đoán; hãy kiểm tra bảng điều khiển máy chủ."
+closed-before-write = "&cBộ cung cấp dữ liệu chẩn đoán đã đóng trước khi ghi báo cáo."
+write-failed = "&cKhông thể ghi báo cáo chẩn đoán; hãy kiểm tra bảng điều khiển máy chủ."
+
+[debug.upload]
+interrupted = "&7Việc tải báo cáo chẩn đoán lên đã bị gián đoạn; báo cáo cục bộ đã được lưu."
+failed = "&cKhông thể tải báo cáo chẩn đoán lên; báo cáo cục bộ đã được lưu."
+completed = "&7Đã tải lên với tên VolmitSoftware - {plugin} - v{version}."
+
+[debug.action]
+open = "Mở: {url}"
+open-description = "Mở báo cáo chẩn đoán đã tải lên."
+copy-path = "Sao chép đường dẫn cục bộ"
+copy-path-description = "Sao chép đường dẫn của báo cáo cục bộ."
+
+[config.editor]
+title = "{plugin} / Cấu hình"
+section = "Mục: {path}"
+page = "Trang {page}/{pages}"
+entry = "Phần tử {number}"
+current = "Hiện tại: {value}"
+open = "Nhấp để mở mục này."
+toggle = "Nhấp để chuyển giữa đúng và sai."
+edit = "Nhấp để nhập giá trị mới trong khung chat."
+prompt = "Nhập giá trị mới cho {path}. Nhập cancel để quay lại."
+expired = "Đã hết thời gian nhập cấu hình."
+too-long = "Nhập tối đa {maximum} ký tự."
+saving = "Đang lưu cấu hình..."
+saved = "Đã lưu {path}. Thay đổi được áp dụng tự động."
+failed = "Không thể chỉnh sửa cấu hình: {reason}"
+loading = "Đang tải cấu hình..."
+empty = "Mục này không có cài đặt."
+player-only = "Mở trình chỉnh sửa cấu hình trong trò chơi."
+no-permission = "Bạn không có quyền chỉnh sửa cấu hình này."
+back = "Quay lại"
+previous = "Trang trước"
+next = "Trang sau"
+refresh = "Làm mới"
+close = "Đóng"
+adjust = "Chuột trái +{step}, chuột phải -{step}, Shift x10, Q để nhập giá trị chính xác."
+
+[config.editor.type]
+text = "Văn bản không cần dấu ngoặc kép."
+integer = "Nhập số nguyên."
+decimal = "Nhập một số, chẳng hạn 0.25."
+list = "Dùng danh sách TOML, chẳng hạn [\"stone\", \"deepslate\"]."
+
+[gui.presets]
+name = "Cài đặt có sẵn"
+description = "Áp dụng một nhóm cài đặt cho sinh tồn, ít hạt hoặc ăn mừng."
+
+[list]
+header = "Các loại TNT"
+hint = "Di chuột vào một loại để xem chi tiết hoặc nhấp để mở thẻ đầy đủ."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7Hiệu ứng &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7Bán kính &f{radius}&r &8|&r &7ngòi &f{fuse} giây&r &8|&r &7lửa {fire}"
+motion = "&7Vận tốc &f{velocity}&r &8|&r &7lực nâng &f{lift}&r"
+fuel = "&7Nhiên liệu &f{count} {item}&r"
+recipe = "&7Công thức &fmột TNT và {count} {item}&r"
+recipe_none = "&7Công thức &fkhông có&r"
+flags = "&7Phá khối {blocks} &8|&r &7gây sát thương cho thực thể {entities} &8|&r &7tái tạo {regenerate}"
+
+[item.detonator]
+name = "&cKíp nổ từ xa"
+lore = "&7Nhấp chuột phải để kích nổ TNT bạn đã phóng và đã đặt."
+
+[menu.launchers]
+title = "Brimstone › Bệ phóng"
+
+[menu.launcher]
+take = "&eNhấp để lấy một cái, Shift+nhấp để lấy 16."
+details = "&eNhấp để xem thẻ đầy đủ trong chat."
+
+[menu.presets]
+title = "Brimstone › Cài đặt có sẵn"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aĐã chọn"
+choose = "&eNhấp để chọn."
+held = "&fDùng vật phẩm đang cầm: {item}"
+current = "&fHiện tại: {item}"
+type = "&fNhập một giá trị vào chat"
+included = "&aĐã gồm&7, nhấp để bỏ."
+excluded = "&7Chưa gồm, nhấp để thêm."
+
+[menu.toggle]
+state = "&7Hiện đang {state}&7, nhấp để chuyển."
+
+[menu]
+back = "&fQuay lại"
+previous = "&fTrang trước"
+next = "&fTrang sau"
+close = "&fĐóng"
+
+[toggle]
+launching = "Phóng"
+notices = "Thông báo từ chối"
+sounds = "Âm thanh lệnh"
+
+[preset.survival]
+description = "&7Thời gian hồi dài hơn, hai nhiên liệu mỗi lần phóng, giới hạn thấp hơn, không có người quan sát."
+name = "Sinh tồn"
+
+[preset.low-particles]
+description = "&7Vệt thưa, vụ nổ nhỏ và ngân sách hạt chặt."
+name = "Ít hạt"
+
+[preset.celebration]
+description = "&7Thời gian hồi ngắn, hạt dày và âm thanh to hơn."
+name = "Ăn mừng"
+
+[check]
+unknown = "{prefix}&r &7› &7&cKhông có loại TNT nào tên {id}.&r"
+no_launcher = "{prefix}&r &7› &7&cHãy cầm một bệ phóng hoặc nêu tên một loại TNT.&r"
+target = "{prefix}&r &7› &7Đang kiểm tra {player}:"
+ready = "{prefix}&r &7› &7&a{id} có thể phóng ngay bây giờ.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7Không có TNT nào của bạn trong tầm.&r"
+fired = "{prefix}&r &7› &7Đã kích nổ {count} TNT."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cKíp nổ đang tắt.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aĐã vô hiệu hóa bom hạt nhân.&r"
+
+[gui.setting.sounds]
+name = "Âm thanh"
+description = "Âm lượng và các giai đoạn của âm thanh phóng, bay và kích nổ TNT."
+
+[gui.setting.regeneration]
+name = "Tái tạo"
+description = "Thời gian khôi phục các khối bị bệ phóng tái tạo phá vỡ."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Kích thước hố, tốc độ lớp, còi báo động và việc vô hiệu hóa của hiệu ứng nuke."
+
+[gui.setting.detonator]
+name = "Kíp nổ"
+description = "Tầm, công thức và thời gian hồi của kíp nổ từ xa."
+
+[gui.setting.presentation.denialChannel]
+name = "Thông báo từ chối"
+description = "ACTION_BAR, CHAT hoặc OFF cho các lần từ chối phóng và chế tạo."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "Phóng khi quan sát"
+description = "Cho phép người chơi ở chế độ quan sát phóng TNT."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "Bệ phóng đặt được"
+description = "Cho phép người chơi đặt bệ phóng thành khối và phóng khi được châm."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "Bệ phóng trong máy phát"
+description = "Cho phép máy phát bắn các bệ phóng chúng đang giữ."
+
+[gui.setting.effects.countdown]
+name = "Đếm ngược ngòi"
+description = "Hiển thị thời gian ngòi còn lại phía trên TNT đã phóng."
+
+[gui.setting.sounds.enabled]
+name = "Âm thanh TNT"
+description = "Phát âm thanh phóng, bay và kích nổ."
+
+[gui.setting.sounds.volume]
+name = "Âm lượng"
+description = "Hệ số âm lượng của âm thanh TNT, từ 0 đến 2."
+
+[gui.setting.sounds.launch]
+name = "Âm thanh phóng"
+description = "Phát âm thanh khi TNT được phóng."
+
+[gui.setting.sounds.flight]
+name = "Âm thanh bay"
+description = "Phát âm thanh khi TNT đang ở trên không."
+
+[gui.setting.sounds.detonation]
+name = "Âm thanh kích nổ"
+description = "Phát âm thanh hiệu ứng khi TNT nổ."
+
+[gui.setting.regeneration.delayTicks]
+name = "Độ trễ tái tạo"
+description = "Số tick trước khi các khối bị phá bắt đầu quay lại, từ 20 đến 72000."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "Khối mỗi tick"
+description = "Số khối được khôi phục mỗi tick ở mỗi vùng, từ 1 đến 512."
+
+[gui.setting.nuke.craterRadius]
+name = "Bán kính hố"
+description = "Bán kính hố của nuke tính bằng khối, từ 0 đến 32."
+
+[gui.setting.nuke.layerTicks]
+name = "Khoảng cách lớp"
+description = "Số tick giữa các lớp của hố, từ 1 đến 20."
+
+[gui.setting.nuke.siren]
+name = "Còi báo động"
+description = "Phát còi báo động khi ngòi nuke đang cháy."
+
+[gui.setting.nuke.defusable]
+name = "Vô hiệu hóa"
+description = "Cho phép người chơi vô hiệu hóa nuke đang chạy bằng vật phẩm vô hiệu hóa."
+
+[gui.setting.nuke.defuseItem]
+name = "Vật phẩm vô hiệu hóa"
+description = "Vật phẩm vô hiệu hóa một nuke đang chạy."
+
+[gui.setting.detonator.enabled]
+name = "Kíp nổ"
+description = "Cho phép người chơi có brimstone.detonate kích nổ TNT của mình từ xa."
+
+[gui.setting.detonator.range]
+name = "Tầm"
+description = "Khoảng cách tính bằng khối từ người chơi mà kíp nổ với tới, từ 8 đến 256."
+
+[gui.setting.detonator.crafting]
+name = "Công thức kíp nổ"
+description = "Đăng ký công thức chế tạo kíp nổ."
+
+[gui.setting.detonator.cooldownTicks]
+name = "Thời gian hồi kíp nổ"
+description = "Số tick giữa các lần dùng kíp nổ, từ 0 đến 1200."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "Phá khối"
+description = "Cho phép vụ nổ phá khối."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "Gây sát thương thực thể"
+description = "Cho phép vụ nổ và hiệu ứng của nó làm hại người chơi và mob."
+
+[gui.setting.definitions.entry.regenerate]
+name = "Tái tạo"
+description = "Khôi phục các khối bị phá sau độ trễ tái tạo và không rơi vật phẩm."

@@ -80,14 +80,14 @@ class LanguageServiceTest {
     void customLocalesUseTheirMetaNameAndBaseChainBeforeEnglish() throws Exception {
         try (LanguageService language = service()) {
             language.install(language.prepare("en_US"));
-            Files.writeString(language.languageFile("de_DE").toPath(), "\"player.missing\" = \"Spieler fehlt.\"\n");
-            Files.writeString(language.languageFile("pirate").toPath(), "\"no-permission\" = \"Arr, no permission.\"\n\n"
+            Files.writeString(language.languageFile("de_DE").toPath(), "\"command.feedback.player_missing\" = \"Spieler fehlt.\"\n");
+            Files.writeString(language.languageFile("pirate").toPath(), "\"command.feedback.no_permission\" = \"Arr, no permission.\"\n\n"
                     + "[meta]\nname = \"Pirate Speak\"\nbase = \"de_DE\"\n");
             language.install(language.prepare("pirate"));
-            assertEquals("Arr, no permission.", language.render(null, "no-permission").plain());
-            assertEquals("Spieler fehlt.", language.render(null, "player.missing").plain());
-            assertEquals("Brimstone › TNT types: love", language.render(null, "list",
-                    MessageArgs.builder().untrusted("types", "love").build()).plain());
+            assertEquals("Arr, no permission.", language.render(null, "command.feedback.no_permission").plain());
+            assertEquals("Spieler fehlt.", language.render(null, "command.feedback.player_missing").plain());
+            assertEquals("Brimstone › No world named love is loaded.", language.render(null, "command.feedback.world_missing",
+                    MessageArgs.builder().untrusted("world", "love").build()).plain());
             assertTrue(language.availableLocales().contains("pirate"));
             assertEquals("Pirate Speak", language.localeDisplayName("pirate"));
             assertEquals("German (Germany)", language.localeDisplayName("de_DE"));
@@ -116,16 +116,16 @@ class LanguageServiceTest {
         }
         Path english = directory.resolve("languages/en_US.toml");
         Path sidecar = directory.resolve("languages/.upstream/en_US.toml");
-        String olderReference = TomlLanguageEditor.remove(Files.readString(sidecar), "no-permission").content();
+        String olderReference = TomlLanguageEditor.remove(Files.readString(sidecar), "command.feedback.no_permission").content();
         Files.writeString(sidecar, olderReference);
         Files.writeString(english, TomlLanguageEditor.upsertText(olderReference, BrimstoneMessages.PREFIX, "&6Boom").content());
         try (LanguageService language = service()) {
             language.install(language.prepare("en_US"));
             Map<String, String> values = TomlLanguageParser.parseText(Files.readString(english));
-            assertTrue(values.containsKey("no-permission"));
+            assertTrue(values.containsKey("command.feedback.no_permission"));
             assertEquals("&6Boom", values.get(BrimstoneMessages.PREFIX));
-            assertEquals("Boom › You do not have permission.", language.render(null, "no-permission").plain());
-            assertTrue(Files.readString(sidecar).contains("no-permission"));
+            assertEquals("Boom › You do not have permission.", language.render(null, "command.feedback.no_permission").plain());
+            assertTrue(TomlLanguageParser.parseText(Files.readString(sidecar)).containsKey("command.feedback.no_permission"));
         }
     }
 
@@ -133,12 +133,12 @@ class LanguageServiceTest {
     void missingMessagesUseEnglishAndUntrustedArgumentsStayLiteral() throws IOException {
         try (LanguageService language = service()) {
             LanguageService.PreparedLanguage german = language.prepare("de_DE");
-            Files.writeString(german.file().toPath(), "\"no-permission\" = \"Keine Berechtigung.\"\n");
+            Files.writeString(german.file().toPath(), "\"command.feedback.no_permission\" = \"Keine Berechtigung.\"\n");
             language.install(language.prepare("de_DE"));
-            assertEquals("Keine Berechtigung.", language.render(null, "no-permission").plain());
-            assertEquals("Brimstone › That player is not online.", language.render(null, "player.missing").plain());
-            assertEquals("Brimstone › TNT types: <red>test</red>", language.render(null, "list",
-                    MessageArgs.builder().untrusted("types", "<red>test</red>").build()).plain());
+            assertEquals("Keine Berechtigung.", language.render(null, "command.feedback.no_permission").plain());
+            assertEquals("Brimstone › That player is not online.", language.render(null, "command.feedback.player_missing").plain());
+            assertEquals("Brimstone › No world named <red>test</red> is loaded.", language.render(null, "command.feedback.world_missing",
+                    MessageArgs.builder().untrusted("world", "<red>test</red>").build()).plain());
         }
     }
 
@@ -152,9 +152,9 @@ class LanguageServiceTest {
             assertEquals(original, Files.readString(german.file().toPath()));
             Files.writeString(german.file().toPath(), "broken = [");
             assertThrows(IOException.class, () -> language.prepareReload("en_US"));
-            assertEquals("Brimstone › You do not have permission.", language.render(null, "no-permission").plain());
+            assertEquals("Brimstone › You do not have permission.", language.render(null, "command.feedback.no_permission").plain());
             language.install(language.englishFallback("de_DE"));
-            assertEquals("Brimstone › You do not have permission.", language.render(null, "no-permission").plain());
+            assertEquals("Brimstone › You do not have permission.", language.render(null, "command.feedback.no_permission").plain());
         }
     }
 
@@ -178,7 +178,7 @@ class LanguageServiceTest {
     @Test
     void editorPersistsTranslationsAndRefreshesPlayerAndDefaultMessages() throws Exception {
         UUID player = UUID.randomUUID();
-        TextKey key = (TextKey) BrimstoneMessages.catalog().require("no-permission");
+        TextKey key = (TextKey) BrimstoneMessages.catalog().require("command.feedback.no_permission");
         try (LanguageService language = service()) {
             language.install(language.prepare("en_US"));
             PluginLanguageService selections = language.initializeSelections(() -> "en_US", (locale, snapshot) -> {});
@@ -204,25 +204,25 @@ class LanguageServiceTest {
 
     @Test
     void editorRejectsStaleMessagesAndInvalidPlaceholdersWithoutChangingDisk() throws Exception {
-        TextKey key = (TextKey) BrimstoneMessages.catalog().require("list");
+        TextKey key = (TextKey) BrimstoneMessages.catalog().require("command.feedback.world_missing");
         try (LanguageService language = service()) {
             language.install(language.prepare("en_US"));
             PluginLanguageService selections = language.initializeSelections(() -> "en_US", (locale, snapshot) -> {});
             try (PluginLanguageEditor editor = new PluginLanguageEditor(selections, language.editorOptions())) {
                 PluginLanguageEditor.Document document = editor.load("en_US").get(10, TimeUnit.SECONDS);
-                TextValue saved = new TextValue("Available TNT: {types}");
+                TextValue saved = new TextValue("Available TNT: {world}");
                 editor.save(new PluginLanguageEditor.Edit("en_US", key.id(), document.snapshot().value(key), saved))
                         .get(10, TimeUnit.SECONDS);
                 String content = Files.readString(language.activeFile().toPath());
                 assertThrows(ExecutionException.class, () -> editor.save(new PluginLanguageEditor.Edit(
-                        "en_US", key.id(), document.snapshot().value(key), new TextValue("Old edit: {types}")))
+                        "en_US", key.id(), document.snapshot().value(key), new TextValue("Old edit: {world}")))
                         .get(10, TimeUnit.SECONDS));
                 assertThrows(ExecutionException.class, () -> editor.save(new PluginLanguageEditor.Edit(
                         "en_US", key.id(), saved, new TextValue("Missing required argument")))
                         .get(10, TimeUnit.SECONDS));
                 assertEquals(content, Files.readString(language.activeFile().toPath()));
                 assertEquals("Available TNT: love", language.render(null, key.id(),
-                        MessageArgs.builder().untrusted("types", "love").build()).plain());
+                        MessageArgs.builder().untrusted("world", "love").build()).plain());
             }
         }
     }
@@ -238,7 +238,7 @@ class LanguageServiceTest {
             String translated = ((TextValue) language.prepare("de_DE").snapshot().value(key)).template();
             assertEquals(translated, LanguageAudience.call(player,
                     () -> language.directorResolver().resolve(key, MessageArgs.empty())));
-            assertEquals("Give a TNT launcher to a player.", language.directorResolver().resolve(key, MessageArgs.empty()));
+            assertEquals("Give a TNT launcher or the detonator to a player.", language.directorResolver().resolve(key, MessageArgs.empty()));
         }
     }
 

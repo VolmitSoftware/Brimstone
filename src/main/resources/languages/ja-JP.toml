@@ -1,189 +1,815 @@
-# Brimstone - ja-JP
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — ja-JP
+#
+# === ファイルの編集 ===
+# plugins/Brimstone/languages/ja-JP.toml
+# このファイルを直接編集できます。ローカルの変更は保持され、不足または無効な項目には内蔵の英語を使用します。
+# /brimstone language server edit ja-JP
+#
+# === 接頭辞 ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === 書式 ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === 変数 ===
+# 変数名を変更せず、各メッセージに元からある変数だけを使用してください。
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&a適用完了&7：設定ファイルと言語ファイルの変更を反映しました。&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cファイルの変更を却下しました。最後に正常だった設定が引き続き有効です。&r"
-"no-permission" = "{prefix}&r &7› &7&c権限がありません。&r"
-"command.failed" = "{prefix}&r &7› &7&cコマンドに失敗しました。サーバーログを確認してください。&r"
-"give.done" = "{prefix}&r &7› &7{player} に {id} TNT を {amount} 個渡しました。"
-"give.invalid" = "{prefix}&r &7› &7&c設定済みの TNT ID と 1～2304 の数量を指定してください。&r"
-"player.missing" = "{prefix}&r &7› &7&cそのプレイヤーはオンラインではありません。&r"
-"list" = "{prefix}&r &7› &7TNT の種類: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types}種類、アクティブなTNT {active}個、二次エフェクト{secondary}個。"
-"clear.done" = "{prefix}&r &7› &7プラグイン所有のエフェクト{count}個の削除を予約しました。"
-"launch.no-fuel" = "{prefix}&r &7› &7&cこのランチャーに必要な燃料が足りません。&r"
-"launch.cooldown" = "{prefix}&r &7› &7&c次の発射までお待ちください。&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cこのランチャーを使う権限がありません。&r"
-"access.world-denied" = "{prefix}&r &7› &7&cこのワールドではTNTを発射できません。&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cこの保護されたエリアではTNTを発射できません。&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cこのTNTをクラフトする権限がありません。&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cこのワールドではTNTをクラフトできません。&r"
-"command.description.give" = "プレイヤーに TNT ランチャーを渡します。"
-"command.description.list" = "設定済みの TNT の種類を表示します。"
-"command.description.clear" = "プラグイン所有のTNTと二次エフェクトを削除します。"
-"command.description.config" = "設定を編集します。"
-"command.description.language" = "言語を選択または編集します。"
-"command.description.status" = "バージョンと稼働中の数を表示します。"
-"command.description.debug" = "診断ツール"
-"command.parameter.id" = "設定済みの TNT 識別子"
-"command.parameter.player" = "オンラインのプレイヤー名"
-"command.parameter.amount" = "ランチャーの数量"
-"command.parameter.upload" = "診断レポートをアップロード"
-"director.help.navigation.parent.hover" = "親コマンドグループに戻る"
-"director.help.navigation.back" = "戻る"
-"director.help.no_subcommands" = "このページにサブコマンドはありません。"
-"director.help.no_description" = "説明はありません"
-"director.help.command_group" = "コマンドグループ。クリックして開きます。"
-"director.help.category" = "コマンドのカテゴリー"
-"director.help.no_parameters" = "パラメーターはありません。クリックするとコマンドを入力欄に挿入します。"
-"director.help.parameters_hover" = "パラメーターにカーソルを合わせると詳細が表示されます。"
-"director.help.parameter.required" = "このパラメーターは必須です。"
-"director.help.parameter.optional" = "このパラメーターは任意です。"
-"director.help.parameter.default" = "未指定の場合は \"{value}\" になります。"
-"director.help.parameter.type" = "このパラメーターの型は {type} です。"
-"director.help.navigation.previous.hover" = "前のページ"
-"director.help.navigation.next.hover" = "次のページ"
-"director.help.navigation.page" = "ページ"
-"director.runtime.error.invalid_origin" = "この実行元からはコマンドを実行できません。"
-"director.runtime.error.unknown_parameter" = "不明なパラメーターキー: {key}"
-"director.runtime.error.unexpected_argument" = "予期しない引数 \"{argument}\"。任意のパラメーターはキー付きで指定してください。例: seed=123"
-"director.runtime.error.unclosed_group" = "パラメーター {key} の閉じかっこ \"]\" がありません"
-"director.runtime.error.conversion_failed" = "\"{value}\" を {parameter} 用の {type} に変換できません"
-"director.runtime.error.default_parse_failed" = "パラメーター {parameter} のデフォルト値を解析できません"
-"director.runtime.error.missing_argument" = "引数 \"{parameter}\" ({type}) が必要です"
-"director.runtime.error.execution_failed" = "コマンド {command} の実行に失敗しました: {reason}"
-"language.menu.your_language" = "自分の言語"
-"language.menu.reset_your_language" = "自分の言語をリセット"
-"language.menu.server_default" = "サーバーのデフォルト"
-"language.menu.edit_messages" = "言語メッセージを編集"
-"language.menu.use_server_default" = "サーバーのデフォルトを使用"
-"language.menu.current" = "現在: {locale}"
-"language.menu.current_with_personal" = "現在: {locale} (自分の言語: {personal})"
-"language.menu.your_description" = "表示されるメッセージだけを変更します。"
-"language.menu.reset_description" = "サーバーのデフォルト言語を使用します。"
-"language.menu.server_description" = "サーバーのデフォルト言語を変更します。"
-"language.menu.edit_description" = "言語ごとのメッセージエディターを開きます。"
-"language.menu.select_description" = "クリックしてこの言語を選択します。"
-"language.menu.remove_personal_description" = "自分の言語の選択を解除します。"
-"language.menu.no_controls" = "利用できる言語設定はありません。"
-"language.menu.command" = "コマンド: {command}"
-"language.menu.selected" = "選択済み"
-"language.menu.all-volmit-plugins" = "すべてのVolmitプラグイン"
-"language.error.stopping" = "&cプラグインを停止している間は言語を選択できません。"
-"language.error.editor-player-only" = "&cゲーム内で言語エディターを開いてください。"
-"language.usage.editor" = "&7使い方: /{command} language server edit [locale]"
-"language.usage.selection" = "&7使い方: /{command} language self [locale|reset] または server [locale]"
-"language.usage.volmit-selection" = "&7使い方: /volmit plugins languages [locale]"
-"language.usage.update" = "&7使い方: /{command} language update"
-"language.error.no-providers" = "&c利用できるVolmit言語プロバイダーがありません。"
-"language.error.numeric-page" = "&cページ番号を数字で入力してください。"
-"language.error.personal-player-only" = "&cプレイヤーごとの言語はゲーム内で選択してください。"
-"language.error.personal-permission" = "&c自分の言語を選択する権限がありません。"
-"language.error.plugin-personal-permission" = "&c{plugin}で自分の言語を選択する権限がありません。"
-"language.error.plugin-server-permission" = "&c{plugin}のサーバー言語を変更する権限がありません。"
-"language.error.server-locale-required" = "&cサーバーのデフォルトとして en_US などの言語コードを選択してください。"
-"language.error.unavailable-for-all" = "&c選択したすべてのプラグインで言語{locale}を利用できるわけではありません。"
-"language.selection.preparing" = "&7{target} 向けに言語 {locale} を準備しています..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&c言語の選択を保存できませんでした。サーバーコンソールを確認してください。"
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale}は利用できないため、英語（en_US）を使用します。"
-"language.selection.personal-selected" = "{plugin}&r &7› &7自分の言語を{locale}に変更しました。"
-"language.selection.server-selected" = "{plugin}&r &7› &7サーバー言語を{locale}に変更しました。"
-"language.selection.server-default-selected" = "{plugin}&r &7› &7自分の言語はサーバーのデフォルトに従うようになりました。"
-"language.update.checking" = "{plugin}&r &7› &7言語リポジトリの変更を確認しています…"
-"language.update.unchanged" = "{plugin}&r &7› &7インストール済みの言語はすでにリポジトリと一致しています。"
-"language.update.applied" = "{plugin}&r &7› &7{locale}を更新しました（追加 {added}、変更 {updated}、保持したローカル編集 {kept}）。"
-"language.update.cooldown" = "{plugin}&r &7› &7言語リポジトリは最近確認されたばかりです。{remaining}後にもう一度お試しください。"
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale}は更新されませんでした：{reason}"
-"language.update.failed" = "{plugin}&r &7› &7&c言語の更新に失敗しました：{reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "言語"
-"language.editor.section.search" = "検索"
-"language.editor.section.search-title" = "{locale} / 検索"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7{locale}のメッセージを読み込んでいます..."
-"language.editor.prompt.search" = "&7メッセージキーまたは本文を検索してください。cancelと入力すると戻ります。"
-"language.editor.prompt.value" = "&7{key}の新しい値をチャットに入力してください。"
-"language.editor.prompt.current" = "&7現在の値: {value}"
-"language.editor.prompt.variables" = "&7変数: {variables}"
-"language.editor.prompt.guidance" = "&7改行には\\n、バックスラッシュには\\\\を使ってください。cancelと入力すると戻ります。"
-"language.editor.input.expired" = "&e言語エディターの入力時間が切れました。"
-"language.editor.input.too-long" = "&c入力は{maximum}文字以内にしてください。"
-"language.editor.input.unable-to-save" = "&c保存できませんでした: {reason}"
-"language.editor.navigation.back" = "&e戻る&r"
-"language.editor.navigation.close" = "&c閉じる&r"
-"language.editor.navigation.previous-page" = "&e前のページ&r"
-"language.editor.navigation.next-page" = "&e次のページ&r"
-"language.editor.search.messages" = "メッセージを検索"
-"language.editor.search.messages-lore" = "クリックしてすべてのメッセージを検索します。"
-"language.editor.search.clear" = "検索をクリア"
-"language.editor.message.current-value" = "&7現在の値:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7クリックして複数形を編集します。&r"
-"language.editor.message.edit-lines" = "&7クリックして各行を編集します。&r"
-"language.editor.message.edit-chat" = "&7クリックしてチャットで編集します。&r"
-"language.editor.locale.open" = "&8クリックしてこの言語を開きます。&r"
-"language.editor.category.message-count" = "&7{count}件のメッセージ&r"
-"language.editor.category.open" = "&8クリックしてこのカテゴリーを開きます。&r"
-"language.editor.error.no-permission" = "&c{plugin}の言語を編集する権限がありません。"
-"language.editor.error.unable-to-edit" = "&c編集できませんでした: {reason}"
-"language.editor.saved.summary" = "&7{locale}を保存しました。言語の選択は変更されていません。"
-"language.editor.saved.change" = "&7{key}: 「{before}」を「{after}」に変更しました。"
-"language.editor.part.line" = "{line}行目"
-"language.editor.value.none" = "なし"
-"language.editor.value.empty" = "(空)"
-"debug.error.missing-permission" = "&c権限がありません: {permission}"
-"debug.error.already-preparing" = "&c{plugin} の診断レポートはすでに作成中です。"
-"debug.error.already-preparing-short" = "&c診断レポートはすでに作成中です。"
-"debug.preparing" = "&7{plugin} の診断レポートを作成しています..."
-"debug.error.schedule-failed" = "&c診断レポートの作成をスケジュールできません。"
-"debug.error.provider-closed" = "&c診断プロバイダーは終了しています。"
-"debug.error.closed-before-capture" = "&cレポートのデータを収集する前に診断プロバイダーが終了しました。"
-"debug.error.writer-schedule-failed" = "&c診断レポートの書き込みをスケジュールできません。"
-"debug.error.capture-failed" = "&c診断レポートのデータを収集できません。サーバーコンソールを確認してください。"
-"debug.error.closed-before-write" = "&cレポートを書き込む前に診断プロバイダーが終了しました。"
-"debug.error.write-failed" = "&c診断レポートを書き込めません。サーバーコンソールを確認してください。"
-"debug.upload.interrupted" = "&7診断レポートのアップロードが中断されました。ローカルのレポートは保存されています。"
-"debug.upload.failed" = "&c診断レポートのアップロードに失敗しました。ローカルのレポートは保存されています。"
-"debug.upload.completed" = "&7VolmitSoftware - {plugin} - v{version} としてアップロードしました。"
-"debug.action.open" = "開く: {url}"
-"debug.action.open-description" = "アップロードした診断レポートを開きます。"
-"debug.saved" = "&7{plugin} の診断レポートを {path} に保存しました。"
-"debug.action.copy-path" = "ローカルパスをコピー"
-"debug.action.copy-path-description" = "ローカルのレポートのパスをコピーします。"
-"config.editor.title" = "{plugin} / 設定"
-"config.editor.section" = "セクション: {path}"
-"config.editor.page" = "{page} / {pages} ページ"
-"config.editor.entry" = "項目 {number}"
-"config.editor.current" = "現在: {value}"
-"config.editor.open" = "クリックしてこのセクションを開きます。"
-"config.editor.toggle" = "クリックして true と false を切り替えます。"
-"config.editor.edit" = "クリックしてチャットで新しい値を入力します。"
-"config.editor.adjust" = "左クリックで +{step}、右クリックで -{step}、Shift で x10、Q で正確な値を入力します。"
-"config.editor.type.text" = "テキストです。前後を引用符で囲む必要はありません。"
-"config.editor.type.integer" = "整数を入力してください。"
-"config.editor.type.decimal" = "0.25 などの数値を入力してください。"
-"config.editor.type.list" = "[\"stone\", \"deepslate\"] などの TOML リストを使用してください。"
-"config.editor.prompt" = "{path} の新しい値を入力してください。cancel と入力すると戻ります。"
-"config.editor.expired" = "設定の入力時間が切れました。"
-"config.editor.too-long" = "{maximum} 文字以内で入力してください。"
-"config.editor.saving" = "設定を保存しています..."
-"config.editor.saved" = "{path} を保存しました。変更は自動的に適用されます。"
-"config.editor.failed" = "設定を編集できません: {reason}"
-"config.editor.loading" = "設定を読み込んでいます..."
-"config.editor.empty" = "このセクションに設定はありません。"
-"config.editor.player-only" = "ゲーム内で設定エディターを開いてください。"
-"config.editor.no-permission" = "この設定を編集する権限がありません。"
-"config.editor.back" = "戻る"
-"config.editor.previous" = "前のページ"
-"config.editor.next" = "次のページ"
-"config.editor.refresh" = "更新"
-"config.editor.close" = "閉じる"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cアクティブなTNTの個人上限に達しました。&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cこのワールドのアクティブなTNTの上限に達しました。&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cサーバーのアクティブなTNTの上限に達しました。&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&a適用完了&7：設定ファイルと言語ファイルの変更を反映しました。&r"
+failed = "{prefix}&r &7› &7&cファイルの変更を却下しました。最後に正常だった設定が引き続き有効です。&r"
 
-"version" = "{prefix}&r &7› &7バージョン {version}"
-"command.description.debug_dump" = "診断レポートを保存"
-"command.description.version" = "インストール済みのBrimstoneのバージョンを表示"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&c権限がありません。&r"
+failed = "{prefix}&r &7› &7&cコマンドに失敗しました。サーバーログを確認してください。&r"
+give_done = "{prefix}&r &7› &7{player} に {id} TNT を {amount} 個渡しました。"
+give_invalid = "{prefix}&r &7› &7&c設定済みの TNT ID と 1～2304 の数量を指定してください。&r"
+player_missing = "{prefix}&r &7› &7&cそのプレイヤーはオンラインではありません。&r"
+clear_done = "{prefix}&r &7› &7プラグイン所有のエフェクト{count}個の削除を予約しました。"
+config_saved = "{prefix}&r &7› &7&f{setting}&r &aを変更しました&7: &f{old}&r &7→ &f{new}&r&7。"
+clear_confirm = "{prefix}&r &7› &7&e全員の所有エフェクト {count} 件を削除します。確定するには 10 秒以内にもう一度コマンドを実行してください。&r"
+clear_invalid = "{prefix}&r &7› &7&cclear、clear player <名前>、clear world <名前> のいずれかを使用してください。&r"
+world_missing = "{prefix}&r &7› &7&c{world} という名前のワールドは読み込まれていません。&r"
+players_only = "{prefix}&r &7› &7&cプレイヤーのみ使用できます。&r"
+toggle_invalid = "{prefix}&r &7› &7&claunching、notices、sounds のいずれかを指定し、続けて on または off を指定してください。&r"
+toggle_done = "{prefix}&r &7› &7{toggle} を {state}&7にしました。"
+preset_invalid = "{prefix}&r &7› &7&csurvival、low-particles、celebration のいずれかを指定してください。&r"
+preset_confirm = "{prefix}&r &7› &7&e{preset}&eを適用すると複数の設定が変わります。確定するには 10 秒以内にもう一度 /brimstone preset {id} を実行してください。&r"
+preset_done = "{prefix}&r &7› &7{preset}&7プリセットを&a適用&7しました。"
+give_detonator = "{prefix}&r &7› &7{player} に リモート起爆装置 を {amount} 個渡しました。"
+
+[command.description]
+give = "TNT ランチャーまたは起爆装置をプレイヤーに渡します。"
+list = "設定済みの TNT の種類を表示します。"
+clear = "全員、特定のプレイヤー、またはワールドの TNT と二次エフェクトを削除します。"
+config = "設定を編集します。"
+language = "言語を選択または編集します。"
+status = "設定、TNT の数、連携の状態を表示します。"
+debug = "診断ツール"
+debug_dump = "診断レポートを保存"
+version = "インストール済みのBrimstoneのバージョンを表示"
+info = "TNT タイプ 1 つの詳細を表示します。"
+check = "今すぐ発射できるかどうかを確認します。"
+menu = "ランチャー一覧を開きます。"
+toggle = "発射、通知、効果音のオンとオフを切り替えます。"
+preset = "設定のプリセットを適用します。"
+
+[command.parameter]
+id = "設定済みの TNT 識別子"
+player = "オンラインのプレイヤー名"
+amount = "ランチャーの数量"
+page = "一覧のページ番号"
+upload = "診断レポートをアップロード"
+scope = "player または world。空欄ですべて削除"
+target = "プレイヤー名またはワールド名"
+toggle = "launching、notices、sounds のいずれか"
+state = "on、off、または空欄で切り替え"
+preset = "survival、low-particles、celebration のいずれか"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cこのランチャーには {item} が {count} 個必要です。&r"
+cooldown = "{prefix}&r &7› &7&c次に発射するまであと {seconds} 秒お待ちください。&r"
+disabled = "{prefix}&r &7› &7&cTNTの発射は無効になっています。&r"
+no_permission = "{prefix}&r &7› &7&cこのランチャーを使う権限がありません。&r"
+spectator = "{prefix}&r &7› &7&cスペクテイターは TNT を発射できません。&r"
+toggled = "{prefix}&r &7› &7&c発射がオフになっています。/brimstone toggle launching on を使用してください。&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cアクティブなTNTの個人上限に達しました。&r"
+world = "{prefix}&r &7› &7&cこのワールドのアクティブなTNTの上限に達しました。&r"
+server = "{prefix}&r &7› &7&cサーバーのアクティブなTNTの上限に達しました。&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cこのワールドではTNTを発射できません。&r"
+protection = "{prefix}&r &7› &7&cこの保護されたエリアではTNTを発射できません。&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cこのTNTをクラフトする権限がありません。&r"
+world = "{prefix}&r &7› &7&cこのワールドではTNTをクラフトできません。&r"
+
+[status]
+header = "Brimstone の状態"
+configuration = "&7発射 {enabled} &8|&r &7言語 &f{language}&r &8|&r &7ホットリロード {hot_reload}"
+effects = "&7TNT の種類 &f{types}&r &8|&r &7アクティブな TNT &f{active}&r &8|&r &7二次エフェクト &f{secondary}&r"
+services = "&7クラフト {crafting} &8|&r &7統計 {metrics} &8|&r &7更新通知 {updates}"
+compatibility = "&7互換性 &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7連携 &8|&r &7WorldGuard {worldguard} &8|&r &7保護プラグイン {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7設置済みランチャー &f{placed}&r &8|&r &7再生待ちブロック &f{regenerating}&r"
+personal = "&7あなた &8|&r &7クールダウン &f{cooldown}&r &8|&r &7稼働中の TNT &f{active}&7/&f{limit}&r &8|&r &7今回の発射数 &f{launches}&r"
+
+[status.state]
+enabled = "&a有効&r"
+disabled = "&c無効&r"
+ready = "&a準備完了&r"
+absent = "&7なし&r"
+degraded = "&c低下&r"
+
+[gui]
+title = "Brimstone › 設定"
+
+[gui.languages]
+name = "言語"
+description = "インストール済みの各言語のメッセージを編集します。"
+
+[gui.setting.general]
+name = "一般"
+description = "発射スイッチ、サーバー言語、更新通知。"
+
+[gui.setting.general.enabled]
+name = "発射"
+description = "新しい TNT の発射を許可します。"
+
+[gui.setting.general.language]
+name = "サーバー言語"
+description = "コンソールと個人設定のないプレイヤーの既定言語。"
+
+[gui.setting.general.updateNotifications]
+name = "更新通知"
+description = "brimstone.update を持つプレイヤーに新しいリリースを知らせます。"
+
+[gui.setting.metrics]
+name = "統計"
+description = "bStats の匿名利用統計。"
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "匿名の利用統計を bStats に送信します。"
+
+[gui.setting.presentation]
+name = "表示"
+description = "起動バナー、コマンド音、拒否メッセージの表示先。"
+
+[gui.setting.presentation.splashScreen]
+name = "起動バナー"
+description = "サーバー起動時に Brimstone のバナーを表示します。"
+
+[gui.setting.presentation.alternateSplashes]
+name = "代替バナー"
+description = "ときどき代替のバナーアートを使うことを許可します。"
+
+[gui.setting.presentation.commandSounds]
+name = "コマンド音"
+description = "コマンド、メニュー操作、保存した変更の成功または失敗時に音を鳴らします。"
+
+[gui.setting.hotReload]
+name = "ホットリロード"
+description = "編集したファイルを再起動せずに適用します。"
+
+[gui.setting.hotReload.enabled]
+name = "自動リロード"
+description = "編集した設定ファイルと言語ファイルを自動で適用します。"
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "確認間隔"
+description = "ファイル確認の間隔 (ミリ秒)、250～60000。"
+
+[gui.setting.hotReload.cooldownMillis]
+name = "待機時間"
+description = "ファイルを適用する前に変更がない状態が続く必要がある時間 (ミリ秒)、250～60000。"
+
+[gui.setting.hotReload.notifyOperators]
+name = "オペレーターに通知"
+description = "適用または拒否されたファイル変更をアクションバーに表示します。"
+
+[gui.setting.debug]
+name = "診断"
+description = "診断レポートのアップロード。"
+
+[gui.setting.debug.uploadEnabled]
+name = "レポートのアップロード"
+description = "要求されたときにデバッグレポートを mclo.gs にアップロードすることを許可します。"
+
+[gui.setting.gameplay]
+name = "ゲームプレイ"
+description = "クラフト、クールダウン、燃料、スペクテイター、設置型やディスペンサー型のランチャー。"
+
+[gui.setting.gameplay.craftingEnabled]
+name = "クラフト"
+description = "ランチャーのクラフトレシピを登録します。"
+
+[gui.setting.gameplay.cooldownTicks]
+name = "クールダウン"
+description = "同じプレイヤーが次に発射するまでのティック数、0～72000。"
+
+[gui.setting.gameplay.fuelMaterial]
+name = "燃料アイテム"
+description = "発射ごとに消費される既定のアイテム。"
+
+[gui.setting.gameplay.fuelCount]
+name = "燃料の数"
+description = "発射ごとの既定の燃料アイテム数、0～64。"
+
+[gui.setting.access]
+name = "アクセス"
+description = "TNT が作用できる場所を決めるワールドと保護チェック。"
+
+[gui.setting.access.worldMode]
+name = "ワールドモード"
+description = "ALL、ALLOWLIST、DENYLIST のいずれか。"
+
+[gui.setting.access.worlds]
+name = "ワールド"
+description = "ワールドモードで使うワールド名。"
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO、REQUIRED、DISABLED のいずれか。"
+
+[gui.setting.access.protectionPlugins]
+name = "保護プラグイン"
+description = "発射したプレイヤーがブロックを壊せない場所では TNT の効果を拒否します。"
+
+[gui.setting.limits]
+name = "上限"
+description = "アクティブな TNT と、それが出現させるクリーパーと花火の上限。"
+
+[gui.setting.limits.tntPerPlayer]
+name = "プレイヤー別の TNT"
+description = "プレイヤーごとの発射済みでアクティブな TNT の数、0～10000。"
+
+[gui.setting.limits.tntPerWorld]
+name = "ワールド別の TNT"
+description = "ワールドごとの発射済みでアクティブな TNT の数、0～10000。"
+
+[gui.setting.limits.tntPerServer]
+name = "サーバー全体の TNT"
+description = "サーバー上の発射済みでアクティブな TNT の数、0～10000。"
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "プレイヤー別の二次エフェクト"
+description = "1 人のプレイヤーの TNT から出たアクティブなクリーパーと花火の数、0～50000。"
+
+[gui.setting.limits.secondaryPerWorld]
+name = "ワールド別の二次エフェクト"
+description = "1 つのワールド内のアクティブなクリーパーと花火の数、0～50000。"
+
+[gui.setting.limits.secondaryPerServer]
+name = "サーバー全体の二次エフェクト"
+description = "サーバー上のアクティブなクリーパーと花火の数、0～50000。"
+
+[gui.setting.effects]
+name = "エフェクト"
+description = "パーティクル予算、二次エフェクトの持続時間、クリーパーの挙動、導火線のカウントダウン。"
+
+[gui.setting.effects.trailIntervalTicks]
+name = "軌跡の間隔"
+description = "パーティクルの軌跡を出す間隔のティック数、1～200。"
+
+[gui.setting.effects.trailParticles]
+name = "軌跡のパーティクル"
+description = "軌跡 1 回あたりのパーティクル数、0～256。"
+
+[gui.setting.effects.burstParticles]
+name = "爆発のパーティクル"
+description = "爆発 1 回あたりのパーティクル数、0～4096。"
+
+[gui.setting.effects.particlesPerTick]
+name = "パーティクル上限"
+description = "Brimstone が 1 ティックに出せるパーティクル数、0～65536。"
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "二次エフェクトの寿命"
+description = "二次エフェクトのクリーパーや花火が削除されるまでのティック数、1～72000。"
+
+[gui.setting.effects.creeperAI]
+name = "クリーパー AI"
+description = "creeper エフェクトのクリーパーがプレイヤーを追いかけて近くで爆発できるようにします。"
+
+[gui.setting.definitions]
+name = "ランチャー"
+description = "ID ごとのランチャー定義。"
+
+[gui.setting.definitions.entry.effect]
+name = "エフェクト"
+description = "notch、creeper、firework、love、dj、rainbow、water、impact、cluster、bouncy、frost、smoke、mining、airstrike、napalm、lightning、blackhole、shockwave、ender、nuke のいずれか。"
+
+[gui.setting.definitions.entry.name]
+name = "アイテム名"
+description = "& カラーコードを使える表示名。"
+
+[gui.setting.definitions.entry.lore]
+name = "アイテム説明文"
+description = "& カラーコードを使える説明文の行。"
+
+[gui.setting.definitions.entry.velocity]
+name = "速度"
+description = "1 ティックあたりのブロック数で表す発射速度、0～4。"
+
+[gui.setting.definitions.entry.lift]
+name = "上昇"
+description = "1 ティックあたりのブロック数で表す追加の上向き発射速度、0～2。"
+
+[gui.setting.definitions.entry.radius]
+name = "半径"
+description = "爆発の半径、0～16。"
+
+[gui.setting.definitions.entry.fire]
+name = "炎"
+description = "爆発の周囲に火をつけます。"
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "導火線"
+description = "導火線の長さのティック数、1～1200。"
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "レシピの材料"
+description = "レシピで TNT 1 個と組み合わせるアイテム。"
+
+[gui.setting.definitions.entry.craftingCount]
+name = "レシピの個数"
+description = "材料の個数は 0～8 で、0 ならレシピを省略します。"
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "燃料アイテム"
+description = "このランチャーの燃料で、空欄ならゲームプレイの既定値を使います。"
+
+[gui.setting.definitions.entry.fuelCount]
+name = "燃料の数"
+description = "発射ごとの燃料は -1～64 で、-1 ならゲームプレイの既定値を使います。"
+
+[director.help]
+no_subcommands = "このページにサブコマンドはありません。"
+no_description = "説明はありません"
+command_group = "コマンドグループ。クリックして開きます。"
+category = "コマンドのカテゴリー"
+no_parameters = "パラメーターはありません。クリックするとコマンドを入力欄に挿入します。"
+parameters_hover = "パラメーターにカーソルを合わせると詳細が表示されます。"
+
+[director.help.navigation]
+back = "戻る"
+page = "ページ"
+
+[director.help.navigation.parent]
+hover = "親コマンドグループに戻る"
+
+[director.help.navigation.previous]
+hover = "前のページ"
+
+[director.help.navigation.next]
+hover = "次のページ"
+
+[director.help.parameter]
+required = "このパラメーターは必須です。"
+optional = "このパラメーターは任意です。"
+default = "未指定の場合は \"{value}\" になります。"
+type = "このパラメーターの型は {type} です。"
+
+[director.runtime.error]
+invalid_origin = "この実行元からはコマンドを実行できません。"
+unknown_parameter = "不明なパラメーターキー: {key}"
+unexpected_argument = "予期しない引数 \"{argument}\"。任意のパラメーターはキー付きで指定してください。例: seed=123"
+unclosed_group = "パラメーター {key} の閉じかっこ \"]\" がありません"
+conversion_failed = "\"{value}\" を {parameter} 用の {type} に変換できません"
+default_parse_failed = "パラメーター {parameter} のデフォルト値を解析できません"
+missing_argument = "引数 \"{parameter}\" ({type}) が必要です"
+execution_failed = "コマンド {command} の実行に失敗しました: {reason}"
+
+[language.menu]
+your_language = "自分の言語"
+reset_your_language = "自分の言語をリセット"
+server_default = "サーバーのデフォルト"
+edit_messages = "言語メッセージを編集"
+use_server_default = "サーバーのデフォルトを使用"
+current = "現在: {locale}"
+current_with_personal = "現在: {locale} (自分の言語: {personal})"
+your_description = "表示されるメッセージだけを変更します。"
+reset_description = "サーバーのデフォルト言語を使用します。"
+server_description = "サーバーのデフォルト言語を変更します。"
+edit_description = "言語ごとのメッセージエディターを開きます。"
+select_description = "クリックしてこの言語を選択します。"
+remove_personal_description = "自分の言語の選択を解除します。"
+no_controls = "利用できる言語設定はありません。"
+command = "コマンド: {command}"
+selected = "選択済み"
+all-volmit-plugins = "すべてのVolmitプラグイン"
+
+[language.error]
+stopping = "&cプラグインを停止している間は言語を選択できません。"
+editor-player-only = "&cゲーム内で言語エディターを開いてください。"
+no-providers = "&c利用できるVolmit言語プロバイダーがありません。"
+numeric-page = "&cページ番号を数字で入力してください。"
+personal-player-only = "&cプレイヤーごとの言語はゲーム内で選択してください。"
+personal-permission = "&c自分の言語を選択する権限がありません。"
+plugin-personal-permission = "&c{plugin}で自分の言語を選択する権限がありません。"
+plugin-server-permission = "&c{plugin}のサーバー言語を変更する権限がありません。"
+server-locale-required = "&cサーバーのデフォルトとして en_US などの言語コードを選択してください。"
+unavailable-for-all = "&c選択したすべてのプラグインで言語{locale}を利用できるわけではありません。"
+
+[language.usage]
+editor = "&7使い方: /{command} language server edit [locale]"
+selection = "&7使い方: /{command} language self [locale|reset] または server [locale]"
+volmit-selection = "&7使い方: /volmit plugins languages [locale]"
+update = "&7使い方: /{command} language update"
+
+[language.selection]
+preparing = "&7{target} 向けに言語 {locale} を準備しています..."
+save-failed = "{plugin}&r &7› &7&c言語の選択を保存できませんでした。サーバーコンソールを確認してください。"
+english-fallback = "{plugin}&r &7› &7&e{locale}は利用できないため、英語（en_US）を使用します。"
+personal-selected = "{plugin}&r &7› &7自分の言語を{locale}に変更しました。"
+server-selected = "{plugin}&r &7› &7サーバー言語を{locale}に変更しました。"
+server-default-selected = "{plugin}&r &7› &7自分の言語はサーバーのデフォルトに従うようになりました。"
+
+[language.update]
+checking = "{plugin}&r &7› &7言語リポジトリの変更を確認しています…"
+unchanged = "{plugin}&r &7› &7インストール済みの言語はすでにリポジトリと一致しています。"
+applied = "{plugin}&r &7› &7{locale}を更新しました（追加 {added}、変更 {updated}、保持したローカル編集 {kept}）。"
+cooldown = "{plugin}&r &7› &7言語リポジトリは最近確認されたばかりです。{remaining}後にもう一度お試しください。"
+locale-failed = "{plugin}&r &7› &7&c{locale}は更新されませんでした：{reason}"
+failed = "{plugin}&r &7› &7&c言語の更新に失敗しました：{reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7{locale}のメッセージを読み込んでいます..."
+
+[language.editor.section]
+languages = "言語"
+search = "検索"
+search-title = "{locale} / 検索"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7メッセージキーまたは本文を検索してください。cancelと入力すると戻ります。"
+value = "&7{key}の新しい値をチャットに入力してください。"
+current = "&7現在の値: {value}"
+variables = "&7変数: {variables}"
+guidance = "&7改行には\\n、バックスラッシュには\\\\を使ってください。cancelと入力すると戻ります。"
+
+[language.editor.input]
+expired = "&e言語エディターの入力時間が切れました。"
+too-long = "&c入力は{maximum}文字以内にしてください。"
+unable-to-save = "&c保存できませんでした: {reason}"
+
+[language.editor.navigation]
+back = "&e戻る&r"
+close = "&c閉じる&r"
+previous-page = "&e前のページ&r"
+next-page = "&e次のページ&r"
+
+[language.editor.search]
+messages = "メッセージを検索"
+messages-lore = "クリックしてすべてのメッセージを検索します。"
+clear = "検索をクリア"
+
+[language.editor.message]
+current-value = "&7現在の値:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7クリックして複数形を編集します。&r"
+edit-lines = "&7クリックして各行を編集します。&r"
+edit-chat = "&7クリックしてチャットで編集します。&r"
+
+[language.editor.locale]
+open = "&8クリックしてこの言語を開きます。&r"
+
+[language.editor.category]
+message-count = "&7{count}件のメッセージ&r"
+open = "&8クリックしてこのカテゴリーを開きます。&r"
+
+[language.editor.error]
+no-permission = "&c{plugin}の言語を編集する権限がありません。"
+unable-to-edit = "&c編集できませんでした: {reason}"
+
+[language.editor.saved]
+summary = "&7{locale}を保存しました。言語の選択は変更されていません。"
+change = "&7{key}: 「{before}」を「{after}」に変更しました。"
+
+[language.editor.part]
+line = "{line}行目"
+
+[language.editor.value]
+none = "なし"
+empty = "(空)"
+
+[debug]
+preparing = "&7{plugin} の診断レポートを作成しています..."
+saved = "&7{plugin} の診断レポートを {path} に保存しました。"
+
+[debug.error]
+missing-permission = "&c権限がありません: {permission}"
+already-preparing = "&c{plugin} の診断レポートはすでに作成中です。"
+already-preparing-short = "&c診断レポートはすでに作成中です。"
+schedule-failed = "&c診断レポートの作成をスケジュールできません。"
+provider-closed = "&c診断プロバイダーは終了しています。"
+closed-before-capture = "&cレポートのデータを収集する前に診断プロバイダーが終了しました。"
+writer-schedule-failed = "&c診断レポートの書き込みをスケジュールできません。"
+capture-failed = "&c診断レポートのデータを収集できません。サーバーコンソールを確認してください。"
+closed-before-write = "&cレポートを書き込む前に診断プロバイダーが終了しました。"
+write-failed = "&c診断レポートを書き込めません。サーバーコンソールを確認してください。"
+
+[debug.upload]
+interrupted = "&7診断レポートのアップロードが中断されました。ローカルのレポートは保存されています。"
+failed = "&c診断レポートのアップロードに失敗しました。ローカルのレポートは保存されています。"
+completed = "&7VolmitSoftware - {plugin} - v{version} としてアップロードしました。"
+
+[debug.action]
+open = "開く: {url}"
+open-description = "アップロードした診断レポートを開きます。"
+copy-path = "ローカルパスをコピー"
+copy-path-description = "ローカルのレポートのパスをコピーします。"
+
+[config.editor]
+title = "{plugin} / 設定"
+section = "セクション: {path}"
+page = "{page} / {pages} ページ"
+entry = "項目 {number}"
+current = "現在: {value}"
+open = "クリックしてこのセクションを開きます。"
+toggle = "クリックして true と false を切り替えます。"
+edit = "クリックしてチャットで新しい値を入力します。"
+prompt = "{path} の新しい値を入力してください。cancel と入力すると戻ります。"
+expired = "設定の入力時間が切れました。"
+too-long = "{maximum} 文字以内で入力してください。"
+saving = "設定を保存しています..."
+saved = "{path} を保存しました。変更は自動的に適用されます。"
+failed = "設定を編集できません: {reason}"
+loading = "設定を読み込んでいます..."
+empty = "このセクションに設定はありません。"
+player-only = "ゲーム内で設定エディターを開いてください。"
+no-permission = "この設定を編集する権限がありません。"
+back = "戻る"
+previous = "前のページ"
+next = "次のページ"
+refresh = "更新"
+close = "閉じる"
+adjust = "左クリックで +{step}、右クリックで -{step}、Shift で x10、Q で正確な値を入力します。"
+
+[config.editor.type]
+text = "テキストです。前後を引用符で囲む必要はありません。"
+integer = "整数を入力してください。"
+decimal = "0.25 などの数値を入力してください。"
+list = "[\"stone\", \"deepslate\"] などの TOML リストを使用してください。"
+
+[gui.presets]
+name = "プリセット"
+description = "サバイバル、低パーティクル、お祝い向けの設定をまとめて適用します。"
+
+[list]
+header = "TNT タイプ"
+hint = "タイプにカーソルを合わせると詳細、クリックすると全情報を表示します。"
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7エフェクト &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7半径 &f{radius}&r &8|&r &7導火線 &f{fuse}秒&r &8|&r &7火 {fire}"
+motion = "&7速度 &f{velocity}&r &8|&r &7上昇 &f{lift}&r"
+fuel = "&7燃料 &f{item} {count}個&r"
+recipe = "&7レシピ &fTNT 1 個と {item} {count}個&r"
+recipe_none = "&7レシピ &fなし&r"
+flags = "&7ブロック破壊 {blocks} &8|&r &7エンティティへのダメージ {entities} &8|&r &7再生 {regenerate}"
+
+[item.detonator]
+name = "&cリモート起爆装置"
+lore = "&7右クリックで、発射または設置した自分の TNT を起爆します。"
+
+[menu.launchers]
+title = "Brimstone › ランチャー"
+
+[menu.launcher]
+take = "&eクリックで 1 個、Shift+クリックで 16 個。"
+details = "&eクリックでチャットに全情報を表示。"
+
+[menu.presets]
+title = "Brimstone › プリセット"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&a選択中"
+choose = "&eクリックで選択。"
+held = "&f手持ちのアイテムを使う: {item}"
+current = "&f現在: {item}"
+type = "&fチャットで値を入力"
+included = "&a含まれています&7。クリックで削除。"
+excluded = "&7含まれていません。クリックで追加。"
+
+[menu.toggle]
+state = "&7現在 {state}&7。クリックで切り替え。"
+
+[menu]
+back = "&f戻る"
+previous = "&f前のページ"
+next = "&f次のページ"
+close = "&f閉じる"
+
+[toggle]
+launching = "発射"
+notices = "拒否通知"
+sounds = "コマンド音"
+
+[preset.survival]
+description = "&7長めのクールダウン、発射ごとに燃料 2 個、低めの上限、スペクテイターは不可。"
+name = "サバイバル"
+
+[preset.low-particles]
+description = "&7軌跡は少なめ、爆発は小さめ、パーティクル予算も小さく。"
+name = "低パーティクル"
+
+[preset.celebration]
+description = "&7短いクールダウン、多めのパーティクル、大きめの効果音。"
+name = "お祝い"
+
+[check]
+unknown = "{prefix}&r &7› &7&c{id} という名前の TNT タイプはありません。&r"
+no_launcher = "{prefix}&r &7› &7&cランチャーを持つか、TNT タイプを指定してください。&r"
+target = "{prefix}&r &7› &7{player} を確認中:"
+ready = "{prefix}&r &7› &7&a{id} は今すぐ発射できます。&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7範囲内にあなたの TNT はありません。&r"
+fired = "{prefix}&r &7› &7TNT を {count} 個起爆しました。"
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&c起爆装置はオフになっています。&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aNuke を解除しました。&r"
+
+[gui.setting.sounds]
+name = "効果音"
+description = "TNT の発射、飛行、爆発の音量と段階。"
+
+[gui.setting.regeneration]
+name = "再生"
+description = "再生型ランチャーで壊れたブロックを元に戻すタイミング。"
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Nuke エフェクトのクレーターの大きさ、層の速度、サイレン、解除。"
+
+[gui.setting.detonator]
+name = "起爆装置"
+description = "リモート起爆装置の範囲、レシピ、クールダウン。"
+
+[gui.setting.presentation.denialChannel]
+name = "拒否メッセージ"
+description = "発射とクラフトの拒否を ACTION_BAR、CHAT、OFF のどれで表示するか。"
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "スペクテイターの発射"
+description = "スペクテイターモードのプレイヤーによる TNT の発射を許可します。"
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "設置型ランチャー"
+description = "ランチャーをブロックとして設置でき、着火すると発射されます。"
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "ディスペンサー型ランチャー"
+description = "ディスペンサーが持っているランチャーを発射できるようにします。"
+
+[gui.setting.effects.countdown]
+name = "導火線カウントダウン"
+description = "発射した TNT の上に導火線の残り時間を表示します。"
+
+[gui.setting.sounds.enabled]
+name = "TNT の効果音"
+description = "発射、飛行、爆発の音を鳴らします。"
+
+[gui.setting.sounds.volume]
+name = "音量"
+description = "TNT の効果音の音量倍率、0～2。"
+
+[gui.setting.sounds.launch]
+name = "発射音"
+description = "TNT の発射時に音を鳴らします。"
+
+[gui.setting.sounds.flight]
+name = "飛行音"
+description = "TNT が空中にある間、音を鳴らします。"
+
+[gui.setting.sounds.detonation]
+name = "爆発音"
+description = "TNT の爆発時にエフェクトの音を鳴らします。"
+
+[gui.setting.regeneration.delayTicks]
+name = "再生の遅延"
+description = "壊れたブロックが戻り始めるまでのティック数、20～72000。"
+
+[gui.setting.regeneration.blocksPerTick]
+name = "ティックあたりのブロック数"
+description = "各リージョンで 1 ティックごとに復元するブロック数、1～512。"
+
+[gui.setting.nuke.craterRadius]
+name = "クレーターの半径"
+description = "Nuke のクレーターの半径 (ブロック)、0～32。"
+
+[gui.setting.nuke.layerTicks]
+name = "層の間隔"
+description = "クレーターの層ごとの間隔 (ティック)、1～20。"
+
+[gui.setting.nuke.siren]
+name = "サイレン"
+description = "Nuke の導火線が燃えている間、サイレンを鳴らします。"
+
+[gui.setting.nuke.defusable]
+name = "解除"
+description = "解除アイテムを使って、起動中の Nuke を解除できるようにします。"
+
+[gui.setting.nuke.defuseItem]
+name = "解除アイテム"
+description = "起動中の Nuke を解除するアイテム。"
+
+[gui.setting.detonator.enabled]
+name = "起爆装置"
+description = "brimstone.detonate を持つプレイヤーが TNT を遠隔で起爆できるようにします。"
+
+[gui.setting.detonator.range]
+name = "範囲"
+description = "起爆装置が届くプレイヤーからのブロック数、8～256。"
+
+[gui.setting.detonator.crafting]
+name = "起爆装置のレシピ"
+description = "起爆装置のクラフトレシピを登録します。"
+
+[gui.setting.detonator.cooldownTicks]
+name = "起爆装置のクールダウン"
+description = "起爆装置の使用間隔 (ティック)、0～1200。"
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "ブロック破壊"
+description = "爆発でブロックを破壊します。"
+
+[gui.setting.definitions.entry.damageEntities]
+name = "エンティティへのダメージ"
+description = "爆発とそのエフェクトがプレイヤーやモブにダメージを与えます。"
+
+[gui.setting.definitions.entry.regenerate]
+name = "再生"
+description = "再生の遅延後に壊れたブロックを復元し、アイテムはドロップしません。"

@@ -1,189 +1,815 @@
-# Brimstone - he_IL
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — he_IL
+#
+# === עריכת הקובץ ===
+# plugins/Brimstone/languages/he_IL.toml
+# אפשר לערוך קובץ זה ישירות. שינויים מקומיים נשמרים; ערכים חסרים או לא תקינים משתמשים באנגלית המובנית.
+# /brimstone language server edit he_IL
+#
+# === קידומת ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === עיצוב ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === משתנים ===
+# יש לשמור על שמות המשתנים ולהשתמש רק במשתנים הקיימים בכל הודעה.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&aהוחלו&7 השינויים בקובצי ההגדרות והשפה.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cהשינויים בקבצים נדחו; ההגדרות התקינות האחרונות נשארות פעילות.&r"
-"no-permission" = "{prefix}&r &7› &7&cאין לך הרשאה.&r"
-"command.failed" = "{prefix}&r &7› &7&cהפקודה נכשלה. בדוק את יומן השרת.&r"
-"give.done" = "{prefix}&r &7› &7ניתנו {amount} פריטי TNT מסוג {id} לשחקן {player}."
-"give.invalid" = "{prefix}&r &7› &7&cבחר מזהה TNT מוגדר וכמות בין 1 ל-2304.&r"
-"player.missing" = "{prefix}&r &7› &7&cהשחקן הזה אינו מחובר.&r"
-"list" = "{prefix}&r &7› &7סוגי TNT: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types} סוגים, {active} TNT פעיל, {secondary} אפקטים משניים."
-"clear.done" = "{prefix}&r &7› &7תוזמן ניקוי של {count} אפקטים בבעלות התוסף."
-"launch.no-fuel" = "{prefix}&r &7› &7&cאין לך מספיק דלק עבור המשגר הזה.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cהמתן לפני השיגור הבא.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cאין לך הרשאה להשתמש במשגר הזה.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cלא ניתן לשגר TNT בעולם הזה.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cלא ניתן לשגר TNT באזור המוגן הזה.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cאין לך הרשאה ליצור את ה-TNT הזה.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cלא ניתן ליצור TNT בעולם הזה.&r"
-"command.description.give" = "תן משגר TNT לשחקן."
-"command.description.list" = "הצג את סוגי ה-TNT המוגדרים."
-"command.description.clear" = "הסר TNT ואפקטים משניים בבעלות התוסף."
-"command.description.config" = "ערוך את ההגדרות."
-"command.description.language" = "בחר או ערוך שפה."
-"command.description.status" = "הצג גרסה ומונים."
-"command.description.debug" = "כלי אבחון"
-"command.parameter.id" = "מזהה TNT מוגדר"
-"command.parameter.player" = "שם שחקן מחובר"
-"command.parameter.amount" = "מספר המשגרים"
-"command.parameter.upload" = "העלה את דוח האבחון"
-"director.help.navigation.parent.hover" = "חזרה לקבוצת פקודות האב"
-"director.help.navigation.back" = "חזרה"
-"director.help.no_subcommands" = "אין פקודות משנה בעמוד זה."
-"director.help.no_description" = "לא סופק תיאור"
-"director.help.command_group" = "קבוצת פקודות. לחץ כדי לפתוח."
-"director.help.category" = "קטגוריית פקודות"
-"director.help.no_parameters" = "אין פרמטרים. לחץ כדי למלא את הפקודה מראש."
-"director.help.parameters_hover" = "רחף מעל הפרמטרים כדי ללמוד עוד."
-"director.help.parameter.required" = "פרמטר זה הוא חובה."
-"director.help.parameter.optional" = "פרמטר זה הוא אופציונלי."
-"director.help.parameter.default" = "ברירת המחדל היא \"{value}\" אם לא הוגדר."
-"director.help.parameter.type" = "פרמטר זה הוא מסוג {type}."
-"director.help.navigation.previous.hover" = "העמוד הקודם"
-"director.help.navigation.next.hover" = "העמוד הבא"
-"director.help.navigation.page" = "עמוד"
-"director.runtime.error.invalid_origin" = "לא ניתן להריץ פקודה זו ממקור זה."
-"director.runtime.error.unknown_parameter" = "מפתח פרמטר לא ידוע: {key}"
-"director.runtime.error.unexpected_argument" = "ארגומנט לא צפוי \"{argument}\". פרמטרים אופציונליים חייבים להינתן עם מפתח, לדוגמה seed=123"
-"director.runtime.error.unclosed_group" = "חסר סוגר \"]\" עבור הפרמטר {key}"
-"director.runtime.error.conversion_failed" = "לא ניתן להמיר את \"{value}\" ל-{type} עבור {parameter}"
-"director.runtime.error.default_parse_failed" = "לא ניתן לנתח את ערך ברירת המחדל של הפרמטר {parameter}"
-"director.runtime.error.missing_argument" = "חסר ארגומנט \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "הפעלת הפקודה {command} נכשלה: {reason}"
-"language.menu.your_language" = "השפה שלך"
-"language.menu.reset_your_language" = "איפוס השפה שלך"
-"language.menu.server_default" = "ברירת המחדל של השרת"
-"language.menu.edit_messages" = "עריכת הודעות השפה"
-"language.menu.use_server_default" = "שימוש בברירת המחדל של השרת"
-"language.menu.current" = "נוכחית: {locale}"
-"language.menu.current_with_personal" = "נוכחית: {locale} (שלך: {personal})"
-"language.menu.your_description" = "שנה רק את ההודעות שאתה רואה."
-"language.menu.reset_description" = "השתמש בשפת ברירת המחדל של השרת."
-"language.menu.server_description" = "שנה את שפת ברירת המחדל של השרת."
-"language.menu.edit_description" = "פתח את עורך ההודעות לכל שפה."
-"language.menu.select_description" = "לחץ כדי לבחור בשפה זו."
-"language.menu.remove_personal_description" = "הסר את בחירת השפה האישית שלך."
-"language.menu.no_controls" = "אין לך גישה להגדרות שפה."
-"language.menu.command" = "פקודה: {command}"
-"language.menu.selected" = "נבחר"
-"language.menu.all-volmit-plugins" = "כל תוספי Volmit"
-"language.error.stopping" = "&cבחירת שפה אינה זמינה בזמן שהתוסף נעצר."
-"language.error.editor-player-only" = "&cפתח את עורך השפה בתוך המשחק."
-"language.usage.editor" = "&7שימוש: /{command} language server edit [locale]"
-"language.usage.selection" = "&7שימוש: /{command} language self [locale|reset] או server [locale]"
-"language.usage.volmit-selection" = "&7שימוש: /volmit plugins languages [locale]"
-"language.usage.update" = "&7שימוש: /{command} language update"
-"language.error.no-providers" = "&cאין ספקי שפה זמינים של Volmit."
-"language.error.numeric-page" = "&cהזן מספר עמוד בספרות."
-"language.error.personal-player-only" = "&cיש לבחור העדפות שפה של שחקן במשחק."
-"language.error.personal-permission" = "&cאין לך הרשאה לבחור את השפה שלך."
-"language.error.plugin-personal-permission" = "&cאין לך הרשאה לבחור שפה אישית עבור {plugin}."
-"language.error.plugin-server-permission" = "&cאין לך הרשאה לשנות את שפת השרת עבור {plugin}."
-"language.error.server-locale-required" = "&cבחר קוד שפה כגון en_US עבור ברירת המחדל של השרת."
-"language.error.unavailable-for-all" = "&cהשפה {locale} אינה זמינה לכל התוספים שנבחרו."
-"language.selection.preparing" = "&7מכין את השפה {locale} עבור {target}..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cלא ניתן לשמור את בחירת השפה; בדוק את מסוף השרת."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&eהשפה {locale} אינה זמינה; נעשה שימוש באנגלית (en_US)."
-"language.selection.personal-selected" = "{plugin}&r &7› &7השפה שלך היא כעת {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7שפת השרת היא כעת {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7השפה שלך משתמשת כעת בברירת המחדל של השרת."
-"language.update.checking" = "{plugin}&r &7› &7מתבצעת בדיקת שינויים במאגר השפות..."
-"language.update.unchanged" = "{plugin}&r &7› &7השפות המותקנות כבר תואמות למאגר."
-"language.update.applied" = "{plugin}&r &7› &7{locale} עודכן ({added} נוספו, {updated} שונו, {kept} עריכות מקומיות נשמרו)."
-"language.update.cooldown" = "{plugin}&r &7› &7מאגר השפות נבדק לאחרונה; נסה שוב בעוד {remaining}."
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale} לא עודכן: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cעדכון השפות נכשל: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "שפות"
-"language.editor.section.search" = "חיפוש"
-"language.editor.section.search-title" = "{locale} / חיפוש"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7טוען הודעות עבור {locale}..."
-"language.editor.prompt.search" = "&7חפש מפתח הודעה או טקסט. הקלד cancel כדי לחזור."
-"language.editor.prompt.value" = "&7הקלד בצ׳אט ערך חדש עבור {key}."
-"language.editor.prompt.current" = "&7ערך נוכחי: {value}"
-"language.editor.prompt.variables" = "&7משתנים: {variables}"
-"language.editor.prompt.guidance" = "&7השתמש ב־\\n לשורה חדשה, ב־\\\\ ללוכסן הפוך, או הקלד cancel כדי לחזור."
-"language.editor.input.expired" = "&eזמן ההזנה בעורך השפה פג."
-"language.editor.input.too-long" = "&cהקלט יכול להכיל לכל היותר {maximum} תווים."
-"language.editor.input.unable-to-save" = "&cלא ניתן לשמור: {reason}"
-"language.editor.navigation.back" = "&eחזרה&r"
-"language.editor.navigation.close" = "&cסגירה&r"
-"language.editor.navigation.previous-page" = "&eהעמוד הקודם&r"
-"language.editor.navigation.next-page" = "&eהעמוד הבא&r"
-"language.editor.search.messages" = "חיפוש הודעות"
-"language.editor.search.messages-lore" = "לחץ כדי לחפש בכל ההודעות."
-"language.editor.search.clear" = "ניקוי החיפוש"
-"language.editor.message.current-value" = "&7ערך נוכחי:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7לחץ כדי לערוך צורת רבים.&r"
-"language.editor.message.edit-lines" = "&7לחץ כדי לערוך שורות בודדות.&r"
-"language.editor.message.edit-chat" = "&7לחץ כדי לערוך בצ׳אט.&r"
-"language.editor.locale.open" = "&8לחץ כדי לפתוח את השפה הזו.&r"
-"language.editor.category.message-count" = "&7{count} הודעות&r"
-"language.editor.category.open" = "&8לחץ כדי לפתוח את הקטגוריה הזו.&r"
-"language.editor.error.no-permission" = "&cאין לך הרשאה לערוך את השפות של {plugin}."
-"language.editor.error.unable-to-edit" = "&cלא ניתן לערוך: {reason}"
-"language.editor.saved.summary" = "&7{locale} נשמרה. בחירות השפה לא השתנו."
-"language.editor.saved.change" = "&7{key}: הערך ״{before}״ הוחלף ב־״{after}״."
-"language.editor.part.line" = "שורה {line}"
-"language.editor.value.none" = "אין"
-"language.editor.value.empty" = "(ריק)"
-"debug.error.missing-permission" = "&cחסרה הרשאה: {permission}"
-"debug.error.already-preparing" = "&cכבר מתבצעת הכנת דוח אבחון עבור {plugin}."
-"debug.error.already-preparing-short" = "&cכבר מתבצעת הכנת דוח אבחון."
-"debug.preparing" = "&7מכין דוח אבחון של {plugin}..."
-"debug.error.schedule-failed" = "&cלא ניתן לתזמן את הכנת דוח האבחון."
-"debug.error.provider-closed" = "&cספק האבחון סגור."
-"debug.error.closed-before-capture" = "&cספק האבחון נסגר לפני איסוף נתוני הדוח."
-"debug.error.writer-schedule-failed" = "&cלא ניתן לתזמן את כתיבת דוח האבחון."
-"debug.error.capture-failed" = "&cלא ניתן לאסוף את נתוני דוח האבחון; יש לבדוק את מסוף השרת."
-"debug.error.closed-before-write" = "&cספק האבחון נסגר לפני כתיבת הדוח."
-"debug.error.write-failed" = "&cלא ניתן לכתוב את דוח האבחון; יש לבדוק את מסוף השרת."
-"debug.upload.interrupted" = "&7העלאת דוח האבחון הופסקה; הדוח המקומי נשמר."
-"debug.upload.failed" = "&cהעלאת דוח האבחון נכשלה; הדוח המקומי נשמר."
-"debug.upload.completed" = "&7הועלה בשם VolmitSoftware - {plugin} - v{version}."
-"debug.action.open" = "פתיחה: {url}"
-"debug.action.open-description" = "פתח את דוח האבחון שהועלה."
-"debug.saved" = "&7דוח האבחון של {plugin} נשמר בנתיב {path}."
-"debug.action.copy-path" = "העתקת הנתיב המקומי"
-"debug.action.copy-path-description" = "העתק את הנתיב של הדוח המקומי."
-"config.editor.title" = "{plugin} / הגדרות"
-"config.editor.section" = "מקטע: {path}"
-"config.editor.page" = "עמוד {page} מתוך {pages}"
-"config.editor.entry" = "רשומה {number}"
-"config.editor.current" = "נוכחי: {value}"
-"config.editor.open" = "לחץ כדי לפתוח מקטע זה."
-"config.editor.toggle" = "לחץ כדי להחליף בין אמת לשקר."
-"config.editor.edit" = "לחץ כדי להזין ערך חדש בצ׳אט."
-"config.editor.adjust" = "לחיצה שמאלית +{step}, לחיצה ימנית -{step}, Shift x10, Q להקלדת ערך מדויק."
-"config.editor.type.text" = "טקסט; אין צורך במירכאות."
-"config.editor.type.integer" = "הזן מספר שלם."
-"config.editor.type.decimal" = "הזן מספר, למשל 0.25."
-"config.editor.type.list" = "השתמש ברשימת TOML, למשל [\"stone\", \"deepslate\"]."
-"config.editor.prompt" = "הזן ערך חדש עבור {path}. הקלד cancel כדי לחזור."
-"config.editor.expired" = "זמן ההזנה להגדרות פג."
-"config.editor.too-long" = "הזן עד {maximum} תווים."
-"config.editor.saving" = "שומר הגדרות..."
-"config.editor.saved" = "{path} נשמר. השינויים חלים אוטומטית."
-"config.editor.failed" = "לא ניתן לערוך את ההגדרות: {reason}"
-"config.editor.loading" = "טוען הגדרות..."
-"config.editor.empty" = "אין הגדרות במקטע הזה."
-"config.editor.player-only" = "פתח את עורך ההגדרות בתוך המשחק."
-"config.editor.no-permission" = "אין לך הרשאה לערוך את ההגדרות האלה."
-"config.editor.back" = "חזרה"
-"config.editor.previous" = "העמוד הקודם"
-"config.editor.next" = "עמוד הבא"
-"config.editor.refresh" = "רענון"
-"config.editor.close" = "סגירה"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cהגעת למגבלת ה-TNT הפעיל שלך.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cהעולם הזה הגיע למגבלת ה-TNT הפעיל שלו.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cהשרת הגיע למגבלת ה-TNT הפעיל שלו.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&aהוחלו&7 השינויים בקובצי ההגדרות והשפה.&r"
+failed = "{prefix}&r &7› &7&cהשינויים בקבצים נדחו; ההגדרות התקינות האחרונות נשארות פעילות.&r"
 
-"version" = "{prefix}&r &7› &7גרסה {version}"
-"command.description.debug_dump" = "שמור דוח אבחון"
-"command.description.version" = "הצג את הגרסה המותקנת של Brimstone"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cאין לך הרשאה.&r"
+failed = "{prefix}&r &7› &7&cהפקודה נכשלה. בדוק את יומן השרת.&r"
+give_done = "{prefix}&r &7› &7ניתנו {amount} פריטי TNT מסוג {id} לשחקן {player}."
+give_invalid = "{prefix}&r &7› &7&cבחר מזהה TNT מוגדר וכמות בין 1 ל-2304.&r"
+player_missing = "{prefix}&r &7› &7&cהשחקן הזה אינו מחובר.&r"
+clear_done = "{prefix}&r &7› &7תוזמן ניקוי של {count} אפקטים בבעלות התוסף."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &aשונה&7 מ-&f{old}&r &7ל-&f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eפעולה זו מסירה {count} אפקטים בבעלות התוסף עבור כולם. הרץ את הפקודה שוב תוך 10 שניות כדי לאשר.&r"
+clear_invalid = "{prefix}&r &7› &7&cהשתמש ב-clear, ב-clear player <שם> או ב-clear world <שם>.&r"
+world_missing = "{prefix}&r &7› &7&cלא נטען עולם בשם {world}.&r"
+players_only = "{prefix}&r &7› &7&cרק שחקנים יכולים להשתמש בזה.&r"
+toggle_invalid = "{prefix}&r &7› &7&cהשתמש ב-launching, notices או sounds, ואז ב-on או off.&r"
+toggle_done = "{prefix}&r &7› &7{toggle}: {state}&7."
+preset_invalid = "{prefix}&r &7› &7&cהשתמש ב-survival, low-particles או celebration.&r"
+preset_confirm = "{prefix}&r &7› &7&eהחלת {preset}&e משנה כמה הגדרות. הרץ שוב /brimstone preset {id} תוך 10 שניות כדי לאשר.&r"
+preset_done = "{prefix}&r &7› &7&aהוחלה&7 ההגדרה המוכנה {preset}&7."
+give_detonator = "{prefix}&r &7› &7ניתנו {amount} × פוצץ מרחוק לשחקן {player}."
+
+[command.description]
+give = "תן לשחקן משגר TNT או את הפוצץ."
+list = "הצג את סוגי ה-TNT המוגדרים."
+clear = "הסר TNT ואפקטים משניים בבעלות התוסף עבור כולם, שחקן או עולם."
+config = "ערוך את ההגדרות."
+language = "בחר או ערוך שפה."
+status = "הצג הגדרות, מוני TNT ומצב שילובים."
+debug = "כלי אבחון"
+debug_dump = "שמור דוח אבחון"
+version = "הצג את הגרסה המותקנת של Brimstone"
+info = "הצג פרטים על סוג TNT אחד."
+check = "בדוק אם שיגור יצליח כרגע."
+menu = "פתח את דפדפן המשגרים."
+toggle = "הפעל או כבה את השיגור, ההודעות או הצלילים שלך."
+preset = "החל קבוצת הגדרות מוכנה."
+
+[command.parameter]
+id = "מזהה TNT מוגדר"
+player = "שם שחקן מחובר"
+amount = "מספר המשגרים"
+page = "מספר עמוד ברשימה"
+upload = "העלה את דוח האבחון"
+scope = "player או world; ריק מנקה הכול"
+target = "שם שחקן או עולם"
+toggle = "launching, notices או sounds"
+state = "on, off או ריק להחלפה"
+preset = "survival, low-particles או celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cהמשגר הזה דורש {count} {item}.&r"
+cooldown = "{prefix}&r &7› &7&cהמתן {seconds}s לפני השיגור הבא.&r"
+disabled = "{prefix}&r &7› &7&cשיגורי TNT כבויים.&r"
+no_permission = "{prefix}&r &7› &7&cאין לך הרשאה להשתמש במשגר הזה.&r"
+spectator = "{prefix}&r &7› &7&cצופים אינם יכולים לשגר TNT.&r"
+toggled = "{prefix}&r &7› &7&cהשיגור שלך כבוי. השתמש ב-/brimstone toggle launching on.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cהגעת למגבלת ה-TNT הפעיל שלך.&r"
+world = "{prefix}&r &7› &7&cהעולם הזה הגיע למגבלת ה-TNT הפעיל שלו.&r"
+server = "{prefix}&r &7› &7&cהשרת הגיע למגבלת ה-TNT הפעיל שלו.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cלא ניתן לשגר TNT בעולם הזה.&r"
+protection = "{prefix}&r &7› &7&cלא ניתן לשגר TNT באזור המוגן הזה.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cאין לך הרשאה ליצור את ה-TNT הזה.&r"
+world = "{prefix}&r &7› &7&cלא ניתן ליצור TNT בעולם הזה.&r"
+
+[status]
+header = "מצב Brimstone"
+configuration = "&7שיגורים {enabled} &8|&r &7שפה &f{language}&r &8|&r &7טעינה חמה {hot_reload}"
+effects = "&7סוגי TNT &f{types}&r &8|&r &7TNT פעיל &f{active}&r &8|&r &7אפקטים משניים &f{secondary}&r"
+services = "&7יצירה {crafting} &8|&r &7מדדים {metrics} &8|&r &7הודעות עדכון {updates}"
+compatibility = "&7תאימות &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7שילובים &8|&r &7WorldGuard {worldguard} &8|&r &7תוספי הגנה {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7משגרים שהוצבו &f{placed}&r &8|&r &7בלוקים שממתינים לחידוש &f{regenerating}&r"
+personal = "&7אתה &8|&r &7זמן המתנה &f{cooldown}&r &8|&r &7TNT פעיל &f{active}&7/&f{limit}&r &8|&r &7שיגורים בהפעלה זו &f{launches}&r"
+
+[status.state]
+enabled = "&aמופעל&r"
+disabled = "&cמושבת&r"
+ready = "&aמוכן&r"
+absent = "&7לא קיים&r"
+degraded = "&cפגוע&r"
+
+[gui]
+title = "Brimstone › הגדרות"
+
+[gui.languages]
+name = "שפות"
+description = "עריכת ההודעות של כל שפה מותקנת."
+
+[gui.setting.general]
+name = "כללי"
+description = "מתג השיגורים, שפת השרת והודעות עדכון."
+
+[gui.setting.general.enabled]
+name = "שיגורים"
+description = "לאפשר שיגורי TNT חדשים."
+
+[gui.setting.general.language]
+name = "שפת השרת"
+description = "שפת ברירת המחדל לקונסולה ולשחקנים ללא בחירה אישית."
+
+[gui.setting.general.updateNotifications]
+name = "הודעות עדכון"
+description = "להודיע לשחקנים עם brimstone.update על גרסאות חדשות יותר."
+
+[gui.setting.metrics]
+name = "מדדים"
+description = "סטטיסטיקות שימוש אנונימיות של bStats."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "שליחת סטטיסטיקות שימוש אנונימיות ל-bStats."
+
+[gui.setting.presentation]
+name = "תצוגה"
+description = "באנר הפעלה, צלילי פקודות והמקום שבו מוצגות הודעות דחייה."
+
+[gui.setting.presentation.splashScreen]
+name = "באנר פתיחה"
+description = "הדפסת באנר Brimstone בעת הפעלת השרת."
+
+[gui.setting.presentation.alternateSplashes]
+name = "באנרים חלופיים"
+description = "לאפשר מדי פעם עיצוב באנר חלופי."
+
+[gui.setting.presentation.commandSounds]
+name = "צלילי פקודות"
+description = "השמע צליל כשפקודה, פעולת תפריט או שינוי שנשמר מצליחים או נכשלים."
+
+[gui.setting.hotReload]
+name = "טעינה חמה"
+description = "החלת קבצים שנערכו ללא הפעלה מחדש."
+
+[gui.setting.hotReload.enabled]
+name = "טעינה אוטומטית"
+description = "החלה אוטומטית של שינויים בקובצי ההגדרות והשפה."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "מרווח בדיקה"
+description = "אלפיות שנייה בין בדיקות קבצים, 250 עד 60000."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "המתנה"
+description = "אלפיות שנייה שבהן קובץ חייב להישאר ללא שינוי לפני שהוא חל, 250 עד 60000."
+
+[gui.setting.hotReload.notifyOperators]
+name = "הודעה למפעילים"
+description = "הצגת שינויי קבצים שהוחלו או נדחו בסרגל הפעולות."
+
+[gui.setting.debug]
+name = "אבחון"
+description = "העלאת דוחות אבחון."
+
+[gui.setting.debug.uploadEnabled]
+name = "העלאת דוחות"
+description = "לאפשר העלאת דוחות ניפוי באגים ל-mclo.gs לפי בקשה."
+
+[gui.setting.gameplay]
+name = "משחקיות"
+description = "יצירה, זמן המתנה, דלק, צופים ומשגרים שהוצבו או הוזנו מדיספנסר."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "יצירה"
+description = "רישום מתכוני יצירה עבור משגרים."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "זמן המתנה"
+description = "טיקים בין שיגורים של אותו שחקן, 0 עד 72000."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "פריט דלק"
+description = "פריט ברירת המחדל שנצרך בכל שיגור."
+
+[gui.setting.gameplay.fuelCount]
+name = "כמות דלק"
+description = "מספר פריטי הדלק כברירת מחדל לכל שיגור, 0 עד 64."
+
+[gui.setting.access]
+name = "גישה"
+description = "עולמות ובדיקות הגנה שקובעים היכן TNT יכול לפעול."
+
+[gui.setting.access.worldMode]
+name = "מצב עולמות"
+description = "ALL, ALLOWLIST או DENYLIST."
+
+[gui.setting.access.worlds]
+name = "עולמות"
+description = "שמות העולמות שבהם משתמש מצב העולמות."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED או DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "תוספי הגנה"
+description = "מניעת אפקטי TNT במקומות שבהם השחקן המשגר לא יכול לשבור בלוקים."
+
+[gui.setting.limits]
+name = "מגבלות"
+description = "מגבלות על TNT פעיל ועל הקריפרים והזיקוקים שהוא יוצר."
+
+[gui.setting.limits.tntPerPlayer]
+name = "TNT לשחקן"
+description = "TNT משוגר ופעיל לכל שחקן, 0 עד 10000."
+
+[gui.setting.limits.tntPerWorld]
+name = "TNT לעולם"
+description = "TNT משוגר ופעיל לכל עולם, 0 עד 10000."
+
+[gui.setting.limits.tntPerServer]
+name = "TNT לשרת"
+description = "TNT משוגר ופעיל בשרת, 0 עד 10000."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "משניים לשחקן"
+description = "קריפרים וזיקוקים פעילים מה-TNT של שחקן אחד, 0 עד 50000."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "משניים לעולם"
+description = "קריפרים וזיקוקים פעילים בעולם אחד, 0 עד 50000."
+
+[gui.setting.limits.secondaryPerServer]
+name = "משניים לשרת"
+description = "קריפרים וזיקוקים פעילים בשרת, 0 עד 50000."
+
+[gui.setting.effects]
+name = "אפקטים"
+description = "תקציבי חלקיקים, משך החיים של אפקטים משניים, התנהגות קריפרים וספירה לאחור של פתילים."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "מרווח שובל"
+description = "טיקים בין פעימות של שובל החלקיקים, 1 עד 200."
+
+[gui.setting.effects.trailParticles]
+name = "חלקיקי שובל"
+description = "חלקיקים בכל פעימת שובל, 0 עד 256."
+
+[gui.setting.effects.burstParticles]
+name = "חלקיקי פיצוץ"
+description = "חלקיקים בכל התפרצות של פיצוץ, 0 עד 4096."
+
+[gui.setting.effects.particlesPerTick]
+name = "תקציב חלקיקים"
+description = "חלקיקים ש-Brimstone רשאי להפיק בכל טיק, 0 עד 65536."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "משך חיים משני"
+description = "טיקים לפני שקריפר או זיקוק משני מוסר, 1 עד 72000."
+
+[gui.setting.effects.creeperAI]
+name = "AI של קריפרים"
+description = "לאפשר לקריפרים של אפקט creeper לרדוף אחרי שחקנים ולהתפוצץ לידם."
+
+[gui.setting.definitions]
+name = "משגרים"
+description = "הגדרות משגרים לפי מזהה."
+
+[gui.setting.definitions.entry.effect]
+name = "אפקט"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender או nuke."
+
+[gui.setting.definitions.entry.name]
+name = "שם הפריט"
+description = "שם תצוגה עם קודי צבע &."
+
+[gui.setting.definitions.entry.lore]
+name = "תיאור הפריט"
+description = "שורות תיאור עם קודי צבע &."
+
+[gui.setting.definitions.entry.velocity]
+name = "מהירות"
+description = "מהירות השיגור בבלוקים לטיק, 0 עד 4."
+
+[gui.setting.definitions.entry.lift]
+name = "הרמה"
+description = "מהירות שיגור נוספת כלפי מעלה בבלוקים לטיק, 0 עד 2."
+
+[gui.setting.definitions.entry.radius]
+name = "רדיוס"
+description = "רדיוס הפיצוץ, 0 עד 16."
+
+[gui.setting.definitions.entry.fire]
+name = "אש"
+description = "הצתת אש סביב הפיצוץ."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "פתיל"
+description = "אורך הפתיל בטיקים, 1 עד 1200."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "רכיב מתכון"
+description = "הפריט שמשולב עם TNT אחד במתכון."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "כמות במתכון"
+description = "כמות הרכיב, 0 עד 8; אפס משמיט את המתכון."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "פריט דלק"
+description = "הדלק עבור המשגר הזה; ערך ריק משתמש בברירת המחדל של המשחקיות."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "כמות דלק"
+description = "דלק לכל שיגור, -1 עד 64; -1 משתמש בברירת המחדל של המשחקיות."
+
+[director.help]
+no_subcommands = "אין פקודות משנה בעמוד זה."
+no_description = "לא סופק תיאור"
+command_group = "קבוצת פקודות. לחץ כדי לפתוח."
+category = "קטגוריית פקודות"
+no_parameters = "אין פרמטרים. לחץ כדי למלא את הפקודה מראש."
+parameters_hover = "רחף מעל הפרמטרים כדי ללמוד עוד."
+
+[director.help.navigation]
+back = "חזרה"
+page = "עמוד"
+
+[director.help.navigation.parent]
+hover = "חזרה לקבוצת פקודות האב"
+
+[director.help.navigation.previous]
+hover = "העמוד הקודם"
+
+[director.help.navigation.next]
+hover = "העמוד הבא"
+
+[director.help.parameter]
+required = "פרמטר זה הוא חובה."
+optional = "פרמטר זה הוא אופציונלי."
+default = "ברירת המחדל היא \"{value}\" אם לא הוגדר."
+type = "פרמטר זה הוא מסוג {type}."
+
+[director.runtime.error]
+invalid_origin = "לא ניתן להריץ פקודה זו ממקור זה."
+unknown_parameter = "מפתח פרמטר לא ידוע: {key}"
+unexpected_argument = "ארגומנט לא צפוי \"{argument}\". פרמטרים אופציונליים חייבים להינתן עם מפתח, לדוגמה seed=123"
+unclosed_group = "חסר סוגר \"]\" עבור הפרמטר {key}"
+conversion_failed = "לא ניתן להמיר את \"{value}\" ל-{type} עבור {parameter}"
+default_parse_failed = "לא ניתן לנתח את ערך ברירת המחדל של הפרמטר {parameter}"
+missing_argument = "חסר ארגומנט \"{parameter}\" ({type})"
+execution_failed = "הפעלת הפקודה {command} נכשלה: {reason}"
+
+[language.menu]
+your_language = "השפה שלך"
+reset_your_language = "איפוס השפה שלך"
+server_default = "ברירת המחדל של השרת"
+edit_messages = "עריכת הודעות השפה"
+use_server_default = "שימוש בברירת המחדל של השרת"
+current = "נוכחית: {locale}"
+current_with_personal = "נוכחית: {locale} (שלך: {personal})"
+your_description = "שנה רק את ההודעות שאתה רואה."
+reset_description = "השתמש בשפת ברירת המחדל של השרת."
+server_description = "שנה את שפת ברירת המחדל של השרת."
+edit_description = "פתח את עורך ההודעות לכל שפה."
+select_description = "לחץ כדי לבחור בשפה זו."
+remove_personal_description = "הסר את בחירת השפה האישית שלך."
+no_controls = "אין לך גישה להגדרות שפה."
+command = "פקודה: {command}"
+selected = "נבחר"
+all-volmit-plugins = "כל תוספי Volmit"
+
+[language.error]
+stopping = "&cבחירת שפה אינה זמינה בזמן שהתוסף נעצר."
+editor-player-only = "&cפתח את עורך השפה בתוך המשחק."
+no-providers = "&cאין ספקי שפה זמינים של Volmit."
+numeric-page = "&cהזן מספר עמוד בספרות."
+personal-player-only = "&cיש לבחור העדפות שפה של שחקן במשחק."
+personal-permission = "&cאין לך הרשאה לבחור את השפה שלך."
+plugin-personal-permission = "&cאין לך הרשאה לבחור שפה אישית עבור {plugin}."
+plugin-server-permission = "&cאין לך הרשאה לשנות את שפת השרת עבור {plugin}."
+server-locale-required = "&cבחר קוד שפה כגון en_US עבור ברירת המחדל של השרת."
+unavailable-for-all = "&cהשפה {locale} אינה זמינה לכל התוספים שנבחרו."
+
+[language.usage]
+editor = "&7שימוש: /{command} language server edit [locale]"
+selection = "&7שימוש: /{command} language self [locale|reset] או server [locale]"
+volmit-selection = "&7שימוש: /volmit plugins languages [locale]"
+update = "&7שימוש: /{command} language update"
+
+[language.selection]
+preparing = "&7מכין את השפה {locale} עבור {target}..."
+save-failed = "{plugin}&r &7› &7&cלא ניתן לשמור את בחירת השפה; בדוק את מסוף השרת."
+english-fallback = "{plugin}&r &7› &7&eהשפה {locale} אינה זמינה; נעשה שימוש באנגלית (en_US)."
+personal-selected = "{plugin}&r &7› &7השפה שלך היא כעת {locale}."
+server-selected = "{plugin}&r &7› &7שפת השרת היא כעת {locale}."
+server-default-selected = "{plugin}&r &7› &7השפה שלך משתמשת כעת בברירת המחדל של השרת."
+
+[language.update]
+checking = "{plugin}&r &7› &7מתבצעת בדיקת שינויים במאגר השפות..."
+unchanged = "{plugin}&r &7› &7השפות המותקנות כבר תואמות למאגר."
+applied = "{plugin}&r &7› &7{locale} עודכן ({added} נוספו, {updated} שונו, {kept} עריכות מקומיות נשמרו)."
+cooldown = "{plugin}&r &7› &7מאגר השפות נבדק לאחרונה; נסה שוב בעוד {remaining}."
+locale-failed = "{plugin}&r &7› &7&c{locale} לא עודכן: {reason}"
+failed = "{plugin}&r &7› &7&cעדכון השפות נכשל: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7טוען הודעות עבור {locale}..."
+
+[language.editor.section]
+languages = "שפות"
+search = "חיפוש"
+search-title = "{locale} / חיפוש"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7חפש מפתח הודעה או טקסט. הקלד cancel כדי לחזור."
+value = "&7הקלד בצ׳אט ערך חדש עבור {key}."
+current = "&7ערך נוכחי: {value}"
+variables = "&7משתנים: {variables}"
+guidance = "&7השתמש ב־\\n לשורה חדשה, ב־\\\\ ללוכסן הפוך, או הקלד cancel כדי לחזור."
+
+[language.editor.input]
+expired = "&eזמן ההזנה בעורך השפה פג."
+too-long = "&cהקלט יכול להכיל לכל היותר {maximum} תווים."
+unable-to-save = "&cלא ניתן לשמור: {reason}"
+
+[language.editor.navigation]
+back = "&eחזרה&r"
+close = "&cסגירה&r"
+previous-page = "&eהעמוד הקודם&r"
+next-page = "&eהעמוד הבא&r"
+
+[language.editor.search]
+messages = "חיפוש הודעות"
+messages-lore = "לחץ כדי לחפש בכל ההודעות."
+clear = "ניקוי החיפוש"
+
+[language.editor.message]
+current-value = "&7ערך נוכחי:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7לחץ כדי לערוך צורת רבים.&r"
+edit-lines = "&7לחץ כדי לערוך שורות בודדות.&r"
+edit-chat = "&7לחץ כדי לערוך בצ׳אט.&r"
+
+[language.editor.locale]
+open = "&8לחץ כדי לפתוח את השפה הזו.&r"
+
+[language.editor.category]
+message-count = "&7{count} הודעות&r"
+open = "&8לחץ כדי לפתוח את הקטגוריה הזו.&r"
+
+[language.editor.error]
+no-permission = "&cאין לך הרשאה לערוך את השפות של {plugin}."
+unable-to-edit = "&cלא ניתן לערוך: {reason}"
+
+[language.editor.saved]
+summary = "&7{locale} נשמרה. בחירות השפה לא השתנו."
+change = "&7{key}: הערך ״{before}״ הוחלף ב־״{after}״."
+
+[language.editor.part]
+line = "שורה {line}"
+
+[language.editor.value]
+none = "אין"
+empty = "(ריק)"
+
+[debug]
+preparing = "&7מכין דוח אבחון של {plugin}..."
+saved = "&7דוח האבחון של {plugin} נשמר בנתיב {path}."
+
+[debug.error]
+missing-permission = "&cחסרה הרשאה: {permission}"
+already-preparing = "&cכבר מתבצעת הכנת דוח אבחון עבור {plugin}."
+already-preparing-short = "&cכבר מתבצעת הכנת דוח אבחון."
+schedule-failed = "&cלא ניתן לתזמן את הכנת דוח האבחון."
+provider-closed = "&cספק האבחון סגור."
+closed-before-capture = "&cספק האבחון נסגר לפני איסוף נתוני הדוח."
+writer-schedule-failed = "&cלא ניתן לתזמן את כתיבת דוח האבחון."
+capture-failed = "&cלא ניתן לאסוף את נתוני דוח האבחון; יש לבדוק את מסוף השרת."
+closed-before-write = "&cספק האבחון נסגר לפני כתיבת הדוח."
+write-failed = "&cלא ניתן לכתוב את דוח האבחון; יש לבדוק את מסוף השרת."
+
+[debug.upload]
+interrupted = "&7העלאת דוח האבחון הופסקה; הדוח המקומי נשמר."
+failed = "&cהעלאת דוח האבחון נכשלה; הדוח המקומי נשמר."
+completed = "&7הועלה בשם VolmitSoftware - {plugin} - v{version}."
+
+[debug.action]
+open = "פתיחה: {url}"
+open-description = "פתח את דוח האבחון שהועלה."
+copy-path = "העתקת הנתיב המקומי"
+copy-path-description = "העתק את הנתיב של הדוח המקומי."
+
+[config.editor]
+title = "{plugin} / הגדרות"
+section = "מקטע: {path}"
+page = "עמוד {page} מתוך {pages}"
+entry = "רשומה {number}"
+current = "נוכחי: {value}"
+open = "לחץ כדי לפתוח מקטע זה."
+toggle = "לחץ כדי להחליף בין אמת לשקר."
+edit = "לחץ כדי להזין ערך חדש בצ׳אט."
+prompt = "הזן ערך חדש עבור {path}. הקלד cancel כדי לחזור."
+expired = "זמן ההזנה להגדרות פג."
+too-long = "הזן עד {maximum} תווים."
+saving = "שומר הגדרות..."
+saved = "{path} נשמר. השינויים חלים אוטומטית."
+failed = "לא ניתן לערוך את ההגדרות: {reason}"
+loading = "טוען הגדרות..."
+empty = "אין הגדרות במקטע הזה."
+player-only = "פתח את עורך ההגדרות בתוך המשחק."
+no-permission = "אין לך הרשאה לערוך את ההגדרות האלה."
+back = "חזרה"
+previous = "העמוד הקודם"
+next = "עמוד הבא"
+refresh = "רענון"
+close = "סגירה"
+adjust = "לחיצה שמאלית +{step}, לחיצה ימנית -{step}, Shift x10, Q להקלדת ערך מדויק."
+
+[config.editor.type]
+text = "טקסט; אין צורך במירכאות."
+integer = "הזן מספר שלם."
+decimal = "הזן מספר, למשל 0.25."
+list = "השתמש ברשימת TOML, למשל [\"stone\", \"deepslate\"]."
+
+[gui.presets]
+name = "הגדרות מוכנות"
+description = "החל קבוצת הגדרות להישרדות, מעט חלקיקים או חגיגות."
+
+[list]
+header = "סוגי TNT"
+hint = "רחף מעל סוג לפרטים או לחץ עליו לכרטיס המלא."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7אפקט &f{effect}&r &8|&r &7מזהה &f{id}&r"
+blast = "&7רדיוס &f{radius}&r &8|&r &7פתיל &f{fuse}s&r &8|&r &7אש {fire}"
+motion = "&7מהירות &f{velocity}&r &8|&r &7עילוי &f{lift}&r"
+fuel = "&7דלק &f{count} {item}&r"
+recipe = "&7מתכון &fTNT אחד ו-{count} {item}&r"
+recipe_none = "&7מתכון &fאין&r"
+flags = "&7שובר בלוקים {blocks} &8|&r &7פוגע בישויות {entities} &8|&r &7מתחדש {regenerate}"
+
+[item.detonator]
+name = "&cפוצץ מרחוק"
+lore = "&7לחיצה ימנית מפוצצת את ה-TNT ששיגרת והצבת."
+
+[menu.launchers]
+title = "Brimstone › משגרים"
+
+[menu.launcher]
+take = "&eלחץ לקבלת אחד, Shift+לחיצה ל-16."
+details = "&eלחץ לכרטיס המלא בצ'אט."
+
+[menu.presets]
+title = "Brimstone › הגדרות מוכנות"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aנבחר"
+choose = "&eלחץ כדי לבחור."
+held = "&fהשתמש בפריט שביד: {item}"
+current = "&fנוכחי: {item}"
+type = "&fהקלד ערך בצ'אט"
+included = "&aכלול&7, לחץ להסרה."
+excluded = "&7לא כלול, לחץ להוספה."
+
+[menu.toggle]
+state = "&7כרגע {state}&7, לחץ להחלפה."
+
+[menu]
+back = "&fחזרה"
+previous = "&fהעמוד הקודם"
+next = "&fהעמוד הבא"
+close = "&fסגירה"
+
+[toggle]
+launching = "שיגור"
+notices = "הודעות דחייה"
+sounds = "צלילי פקודות"
+
+[preset.survival]
+description = "&7זמן המתנה ארוך יותר, שני פריטי דלק לשיגור, מגבלות נמוכות, בלי צופים."
+name = "הישרדות"
+
+[preset.low-particles]
+description = "&7שובלים דלילים, התפרצויות קטנות ותקציב חלקיקים הדוק."
+name = "מעט חלקיקים"
+
+[preset.celebration]
+description = "&7זמן המתנה קצר, חלקיקים צפופים וצלילים חזקים יותר."
+name = "חגיגה"
+
+[check]
+unknown = "{prefix}&r &7› &7&cאין סוג TNT בשם {id}.&r"
+no_launcher = "{prefix}&r &7› &7&cהחזק משגר או ציין סוג TNT.&r"
+target = "{prefix}&r &7› &7בודק את {player}:"
+ready = "{prefix}&r &7› &7&a{id} יכול להשתגר עכשיו.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7אין TNT שלך בטווח.&r"
+fired = "{prefix}&r &7› &7פוצצו {count} TNT."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cהפוצץ כבוי.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aפצצת הגרעין נוטרלה.&r"
+
+[gui.setting.sounds]
+name = "צלילים"
+description = "עוצמה ושלבים של צלילי שיגור, טיסה והתפוצצות של TNT."
+
+[gui.setting.regeneration]
+name = "חידוש"
+description = "תזמון שחזור בלוקים ששברו משגרים מתחדשים."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "גודל המכתש, מהירות השכבות, סירנה ונטרול של אפקט ה-nuke."
+
+[gui.setting.detonator]
+name = "פוצץ"
+description = "טווח, מתכון וזמן המתנה של הפוצץ מרחוק."
+
+[gui.setting.presentation.denialChannel]
+name = "הודעות דחייה"
+description = "ACTION_BAR, CHAT או OFF עבור דחיות שיגור ויצירה."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "שיגור כצופה"
+description = "אפשר לשחקנים במצב צפייה לשגר TNT."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "משגרים להצבה"
+description = "אפשר להציב משגרים כבלוקים שמשגרים כשהם מופעלים."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "משגרים מדיספנסר"
+description = "אפשר לדיספנסרים לירות משגרים שהם מחזיקים."
+
+[gui.setting.effects.countdown]
+name = "ספירה לאחור של פתיל"
+description = "הצג את זמן הפתיל שנותר מעל TNT ששוגר."
+
+[gui.setting.sounds.enabled]
+name = "צלילי TNT"
+description = "השמע צלילי שיגור, טיסה והתפוצצות."
+
+[gui.setting.sounds.volume]
+name = "עוצמה"
+description = "מכפיל עוצמה לצלילי TNT, 0 עד 2."
+
+[gui.setting.sounds.launch]
+name = "צלילי שיגור"
+description = "השמע צליל כשמשגרים TNT."
+
+[gui.setting.sounds.flight]
+name = "צלילי טיסה"
+description = "השמע צלילים בזמן ש-TNT באוויר."
+
+[gui.setting.sounds.detonation]
+name = "צלילי התפוצצות"
+description = "השמע צלילי אפקט כש-TNT מתפוצץ."
+
+[gui.setting.regeneration.delayTicks]
+name = "השהיית חידוש"
+description = "טיקים עד שבלוקים שנשברו מתחילים לחזור, 20 עד 72000."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "בלוקים לטיק"
+description = "בלוקים שמשוחזרים בכל טיק בכל אזור, 1 עד 512."
+
+[gui.setting.nuke.craterRadius]
+name = "רדיוס המכתש"
+description = "רדיוס מכתש ה-nuke בבלוקים, 0 עד 32."
+
+[gui.setting.nuke.layerTicks]
+name = "מרווח שכבות"
+description = "טיקים בין שכבות המכתש, 1 עד 20."
+
+[gui.setting.nuke.siren]
+name = "סירנה"
+description = "השמע סירנה בזמן שפתיל ה-nuke בוער."
+
+[gui.setting.nuke.defusable]
+name = "נטרול"
+description = "אפשר לשחקנים לנטרל nuke פעיל באמצעות פריט הנטרול."
+
+[gui.setting.nuke.defuseItem]
+name = "פריט נטרול"
+description = "הפריט שמנטרל nuke פעיל."
+
+[gui.setting.detonator.enabled]
+name = "פוצץ"
+description = "אפשר לשחקנים עם brimstone.detonate לפוצץ את ה-TNT שלהם מרחוק."
+
+[gui.setting.detonator.range]
+name = "טווח"
+description = "בלוקים מהשחקן שהפוצץ מגיע אליהם, 8 עד 256."
+
+[gui.setting.detonator.crafting]
+name = "מתכון הפוצץ"
+description = "רשום את מתכון היצירה של הפוצץ."
+
+[gui.setting.detonator.cooldownTicks]
+name = "זמן המתנה של הפוצץ"
+description = "טיקים בין שימושים בפוצץ, 0 עד 1200."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "שבירת בלוקים"
+description = "אפשר לפיצוץ לשבור בלוקים."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "פגיעה בישויות"
+description = "אפשר לפיצוץ ולאפקטים שלו לפגוע בשחקנים וביצורים."
+
+[gui.setting.definitions.entry.regenerate]
+name = "חידוש"
+description = "שחזר בלוקים שנשברו אחרי השהיית החידוש, בלי להפיל פריטים."

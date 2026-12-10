@@ -1,189 +1,815 @@
-# Brimstone - nl_NL
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — nl_NL
+#
+# === Bestand bewerken ===
+# plugins/Brimstone/languages/nl_NL.toml
+# Je kunt dit bestand rechtstreeks bewerken. Lokale wijzigingen blijven behouden; ontbrekende of ongeldige vermeldingen gebruiken het ingebouwde Engels.
+# /brimstone language server edit nl_NL
+#
+# === Voorvoegsel ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === Opmaak ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === Variabelen ===
+# Behoud de namen van variabelen en gebruik alleen de variabelen die bij het bericht horen.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&aToegepast&7: wijzigingen in de configuratie en taalbestanden.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cDe bestandswijzigingen zijn geweigerd; de laatst geldige instellingen blijven actief.&r"
-"no-permission" = "{prefix}&r &7› &7&cJe hebt geen toestemming.&r"
-"command.failed" = "{prefix}&r &7› &7&cDe opdracht is mislukt. Bekijk het serverlogboek.&r"
-"give.done" = "{prefix}&r &7› &7{amount} {id} TNT aan {player} gegeven."
-"give.invalid" = "{prefix}&r &7› &7&cKies een ingesteld TNT-ID en een aantal van 1 tot 2304.&r"
-"player.missing" = "{prefix}&r &7› &7&cDie speler is niet online.&r"
-"list" = "{prefix}&r &7› &7TNT-soorten: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types} typen, {active} actieve TNT, {secondary} secundaire effecten."
-"clear.done" = "{prefix}&r &7› &7Opruimen van {count} eigen effecten ingepland."
-"launch.no-fuel" = "{prefix}&r &7› &7&cJe hebt niet genoeg brandstof voor deze lanceerder.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cWacht voordat je opnieuw afvuurt.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cJe hebt geen toestemming om deze lanceerder te gebruiken.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cJe kunt in deze wereld geen TNT afvuren.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cJe kunt in dit beschermde gebied geen TNT afvuren.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cJe hebt geen toestemming om deze TNT te maken.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cJe kunt in deze wereld geen TNT maken.&r"
-"command.description.give" = "Geef een TNT-lanceerder aan een speler."
-"command.description.list" = "Toon ingestelde TNT-soorten."
-"command.description.clear" = "Eigen TNT en secundaire effecten verwijderen."
-"command.description.config" = "Bewerk de configuratie."
-"command.description.language" = "Kies of bewerk een taal."
-"command.description.status" = "Toon versie en tellers."
-"command.description.debug" = "Diagnostische hulpmiddelen"
-"command.parameter.id" = "Ingesteld TNT-ID"
-"command.parameter.player" = "Naam van online speler"
-"command.parameter.amount" = "Aantal lanceerders"
-"command.parameter.upload" = "Upload het diagnoserapport"
-"director.help.navigation.parent.hover" = "Terug naar de bovenliggende opdrachtgroep"
-"director.help.navigation.back" = "Terug"
-"director.help.no_subcommands" = "Geen subopdrachten op deze pagina."
-"director.help.no_description" = "Geen beschrijving opgegeven"
-"director.help.command_group" = "Opdrachtgroep. Klik om te openen."
-"director.help.category" = "Opdrachtcategorie"
-"director.help.no_parameters" = "Geen parameters. Klik om de opdracht vooraf in te vullen."
-"director.help.parameters_hover" = "Beweeg de muis over de parameters voor meer informatie."
-"director.help.parameter.required" = "Deze parameter is verplicht."
-"director.help.parameter.optional" = "Deze parameter is optioneel."
-"director.help.parameter.default" = "Standaard \"{value}\" indien niet opgegeven."
-"director.help.parameter.type" = "Deze parameter is van het type {type}."
-"director.help.navigation.previous.hover" = "Vorige pagina"
-"director.help.navigation.next.hover" = "Volgende pagina"
-"director.help.navigation.page" = "Pagina"
-"director.runtime.error.invalid_origin" = "Deze opdracht kan niet vanuit deze bron worden uitgevoerd."
-"director.runtime.error.unknown_parameter" = "Onbekende parametersleutel: {key}"
-"director.runtime.error.unexpected_argument" = "Onverwacht argument \"{argument}\". Optionele parameters moeten met een sleutel worden opgegeven, bijv. seed=123"
-"director.runtime.error.unclosed_group" = "Ontbrekende sluitende \"]\" voor parameter {key}"
-"director.runtime.error.conversion_failed" = "Kan \"{value}\" voor {parameter} niet naar {type} converteren"
-"director.runtime.error.default_parse_failed" = "Kan de standaardwaarde voor parameter {parameter} niet verwerken"
-"director.runtime.error.missing_argument" = "Ontbrekend argument \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "Opdracht {command} kon niet worden uitgevoerd: {reason}"
-"language.menu.your_language" = "Jouw taal"
-"language.menu.reset_your_language" = "Jouw taalkeuze herstellen"
-"language.menu.server_default" = "Standaardtaal van de server"
-"language.menu.edit_messages" = "Taalberichten bewerken"
-"language.menu.use_server_default" = "Standaardtaal van de server gebruiken"
-"language.menu.current" = "Huidig: {locale}"
-"language.menu.current_with_personal" = "Huidig: {locale} (Jouw keuze: {personal})"
-"language.menu.your_description" = "Wijzig alleen de berichten die jij ziet."
-"language.menu.reset_description" = "Gebruik de standaardtaal van de server."
-"language.menu.server_description" = "Wijzig de standaardtaal van de server."
-"language.menu.edit_description" = "Open de berichteneditor voor elke taal."
-"language.menu.select_description" = "Klik om deze taal te selecteren."
-"language.menu.remove_personal_description" = "Verwijder jouw persoonlijke taalkeuze."
-"language.menu.no_controls" = "Je hebt geen toegang tot taalinstellingen."
-"language.menu.command" = "Opdracht: {command}"
-"language.menu.selected" = "geselecteerd"
-"language.menu.all-volmit-plugins" = "alle Volmit-plugins"
-"language.error.stopping" = "&cTaalselectie is niet beschikbaar terwijl de plugin stopt."
-"language.error.editor-player-only" = "&cOpen de taaleditor in het spel."
-"language.usage.editor" = "&7Gebruik: /{command} language server edit [locale]"
-"language.usage.selection" = "&7Gebruik: /{command} language self [locale|reset] of server [locale]"
-"language.usage.volmit-selection" = "&7Gebruik: /volmit plugins languages [locale]"
-"language.usage.update" = "&7Gebruik: /{command} language update"
-"language.error.no-providers" = "&cEr zijn geen Volmit-taalaanbieders beschikbaar."
-"language.error.numeric-page" = "&cVoer een paginanummer in."
-"language.error.personal-player-only" = "&cSpelertaalvoorkeuren moeten in het spel worden geselecteerd."
-"language.error.personal-permission" = "&cJe hebt geen toestemming om je taal te selecteren."
-"language.error.plugin-personal-permission" = "&cJe hebt geen toestemming om je taal voor {plugin} te kiezen."
-"language.error.plugin-server-permission" = "&cJe hebt geen toestemming om de servertaal voor {plugin} te wijzigen."
-"language.error.server-locale-required" = "&cKies een taalcode zoals en_US voor de standaardtaal van de server."
-"language.error.unavailable-for-all" = "&cDe taal {locale} is niet voor alle geselecteerde plugins beschikbaar."
-"language.selection.preparing" = "&7Taal {locale} wordt voorbereid voor {target}..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cDe taalkeuze kon niet worden opgeslagen; controleer de serverconsole."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} is niet beschikbaar; Engels (en_US) wordt gebruikt."
-"language.selection.personal-selected" = "{plugin}&r &7› &7Je taal is nu {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7De servertaal is nu {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7Je taal volgt nu de standaardtaal van de server."
-"language.update.checking" = "{plugin}&r &7› &7De taalrepository wordt gecontroleerd op wijzigingen..."
-"language.update.unchanged" = "{plugin}&r &7› &7Geïnstalleerde talen komen al overeen met de repository."
-"language.update.applied" = "{plugin}&r &7› &7{locale} bijgewerkt ({added} toegevoegd, {updated} gewijzigd, {kept} lokale bewerkingen behouden)."
-"language.update.cooldown" = "{plugin}&r &7› &7De taalrepository is onlangs gecontroleerd; probeer het over {remaining} opnieuw."
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale} is niet bijgewerkt: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cTaalupdate mislukt: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "Talen"
-"language.editor.section.search" = "Zoeken"
-"language.editor.section.search-title" = "{locale} / Zoeken"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7Berichten voor {locale} worden geladen..."
-"language.editor.prompt.search" = "&7Zoek op berichtsleutel of tekst. Typ cancel om terug te gaan."
-"language.editor.prompt.value" = "&7Typ in de chat een nieuwe waarde voor {key}."
-"language.editor.prompt.current" = "&7Huidige waarde: {value}"
-"language.editor.prompt.variables" = "&7Variabelen: {variables}"
-"language.editor.prompt.guidance" = "&7Gebruik \\n voor een nieuwe regel, \\\\ voor een backslash, of typ cancel om terug te gaan."
-"language.editor.input.expired" = "&eDe invoer voor de taaleditor is verlopen."
-"language.editor.input.too-long" = "&cDe invoer mag maximaal {maximum} tekens bevatten."
-"language.editor.input.unable-to-save" = "&cOpslaan mislukt: {reason}"
-"language.editor.navigation.back" = "&eTerug&r"
-"language.editor.navigation.close" = "&cSluiten&r"
-"language.editor.navigation.previous-page" = "&eVorige pagina&r"
-"language.editor.navigation.next-page" = "&eVolgende pagina&r"
-"language.editor.search.messages" = "Berichten doorzoeken"
-"language.editor.search.messages-lore" = "Klik om alle berichten te doorzoeken."
-"language.editor.search.clear" = "Zoekopdracht wissen"
-"language.editor.message.current-value" = "&7Huidige waarde:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7Klik om een meervoudsvorm te bewerken.&r"
-"language.editor.message.edit-lines" = "&7Klik om afzonderlijke regels te bewerken.&r"
-"language.editor.message.edit-chat" = "&7Klik om in de chat te bewerken.&r"
-"language.editor.locale.open" = "&8Klik om deze taal te openen.&r"
-"language.editor.category.message-count" = "&7{count} berichten&r"
-"language.editor.category.open" = "&8Klik om deze categorie te openen.&r"
-"language.editor.error.no-permission" = "&cJe hebt geen toestemming om de talen van {plugin} te bewerken."
-"language.editor.error.unable-to-edit" = "&cBewerken mislukt: {reason}"
-"language.editor.saved.summary" = "&7{locale} opgeslagen. De taalkeuzes blijven ongewijzigd."
-"language.editor.saved.change" = "&7{key}: “{before}” is gewijzigd in “{after}”."
-"language.editor.part.line" = "Regel {line}"
-"language.editor.value.none" = "Geen"
-"language.editor.value.empty" = "(leeg)"
-"debug.error.missing-permission" = "&cOntbrekende toestemming: {permission}"
-"debug.error.already-preparing" = "&cEr wordt al een diagnoserapport voor {plugin} voorbereid."
-"debug.error.already-preparing-short" = "&cEr wordt al een diagnoserapport voorbereid."
-"debug.preparing" = "&7Diagnoserapport voor {plugin} wordt voorbereid..."
-"debug.error.schedule-failed" = "&cHet maken van het diagnoserapport kon niet worden ingepland."
-"debug.error.provider-closed" = "&cDe diagnoseprovider is gesloten."
-"debug.error.closed-before-capture" = "&cDe diagnoseprovider is gesloten voordat de rapportgegevens waren verzameld."
-"debug.error.writer-schedule-failed" = "&cHet schrijven van het diagnoserapport kon niet worden ingepland."
-"debug.error.capture-failed" = "&cDe gegevens voor het diagnoserapport konden niet worden verzameld. Controleer de serverconsole."
-"debug.error.closed-before-write" = "&cDe diagnoseprovider is gesloten voordat het rapport was geschreven."
-"debug.error.write-failed" = "&cHet diagnoserapport kon niet worden geschreven. Controleer de serverconsole."
-"debug.upload.interrupted" = "&7Het uploaden van het diagnoserapport is onderbroken. Het lokale rapport is opgeslagen."
-"debug.upload.failed" = "&cHet uploaden van het diagnoserapport is mislukt. Het lokale rapport is opgeslagen."
-"debug.upload.completed" = "&7Geüpload als VolmitSoftware - {plugin} - v{version}."
-"debug.action.open" = "Openen: {url}"
-"debug.action.open-description" = "Open het geüploade diagnoserapport."
-"debug.saved" = "&7Diagnoserapport voor {plugin} opgeslagen in {path}."
-"debug.action.copy-path" = "Lokaal pad kopiëren"
-"debug.action.copy-path-description" = "Kopieer het pad van het lokale rapport."
-"config.editor.title" = "{plugin} / Configuratie"
-"config.editor.section" = "Sectie: {path}"
-"config.editor.page" = "Pagina {page} van {pages}"
-"config.editor.entry" = "Item {number}"
-"config.editor.current" = "Huidig: {value}"
-"config.editor.open" = "Klik om deze sectie te openen."
-"config.editor.toggle" = "Klik om te wisselen tussen waar en onwaar."
-"config.editor.edit" = "Klik om een nieuwe waarde in de chat in te voeren."
-"config.editor.adjust" = "Links +{step}, rechts -{step}, Shift x10, Q voor een exacte waarde."
-"config.editor.type.text" = "Tekst zonder aanhalingstekens."
-"config.editor.type.integer" = "Voer een geheel getal in."
-"config.editor.type.decimal" = "Voer een getal in, zoals 0.25."
-"config.editor.type.list" = "Gebruik een TOML-lijst, zoals [\"stone\", \"deepslate\"]."
-"config.editor.prompt" = "Voer een nieuwe waarde voor {path} in. Typ cancel om terug te gaan."
-"config.editor.expired" = "De invoer voor de configuratie is verlopen."
-"config.editor.too-long" = "Voer maximaal {maximum} tekens in."
-"config.editor.saving" = "Configuratie wordt opgeslagen..."
-"config.editor.saved" = "{path} opgeslagen. Wijzigingen worden automatisch toegepast."
-"config.editor.failed" = "Configuratie kan niet worden bewerkt: {reason}"
-"config.editor.loading" = "Configuratie wordt geladen..."
-"config.editor.empty" = "Deze sectie heeft geen instellingen."
-"config.editor.player-only" = "Open de configuratie-editor in het spel."
-"config.editor.no-permission" = "Je hebt geen toestemming om deze configuratie te bewerken."
-"config.editor.back" = "Terug"
-"config.editor.previous" = "Vorige pagina"
-"config.editor.next" = "Volgende pagina"
-"config.editor.refresh" = "Vernieuwen"
-"config.editor.close" = "Sluiten"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cJe hebt je limiet voor actieve TNT bereikt.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cDeze wereld heeft de limiet voor actieve TNT bereikt.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cDe server heeft de limiet voor actieve TNT bereikt.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&aToegepast&7: wijzigingen in de configuratie en taalbestanden.&r"
+failed = "{prefix}&r &7› &7&cDe bestandswijzigingen zijn geweigerd; de laatst geldige instellingen blijven actief.&r"
 
-"version" = "{prefix}&r &7› &7Versie {version}"
-"command.description.debug_dump" = "Een diagnoserapport opslaan"
-"command.description.version" = "De geïnstalleerde Brimstone-versie tonen"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cJe hebt geen toestemming.&r"
+failed = "{prefix}&r &7› &7&cDe opdracht is mislukt. Bekijk het serverlogboek.&r"
+give_done = "{prefix}&r &7› &7{amount} {id} TNT aan {player} gegeven."
+give_invalid = "{prefix}&r &7› &7&cKies een ingesteld TNT-ID en een aantal van 1 tot 2304.&r"
+player_missing = "{prefix}&r &7› &7&cDie speler is niet online.&r"
+clear_done = "{prefix}&r &7› &7Opruimen van {count} eigen effecten ingepland."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &agewijzigd&7 van &f{old}&r &7naar &f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eDit verwijdert {count} eigen effecten voor iedereen. Voer de opdracht binnen 10 seconden opnieuw uit om te bevestigen.&r"
+clear_invalid = "{prefix}&r &7› &7&cGebruik clear, clear player <naam> of clear world <naam>.&r"
+world_missing = "{prefix}&r &7› &7&cEr is geen wereld met de naam {world} geladen.&r"
+players_only = "{prefix}&r &7› &7&cAlleen spelers kunnen dit gebruiken.&r"
+toggle_invalid = "{prefix}&r &7› &7&cGebruik launching, notices of sounds, gevolgd door on of off.&r"
+toggle_done = "{prefix}&r &7› &7{toggle} is nu {state}&7."
+preset_invalid = "{prefix}&r &7› &7&cGebruik survival, low-particles of celebration.&r"
+preset_confirm = "{prefix}&r &7› &7&eMet {preset}&e toepassen wijzig je meerdere instellingen. Voer /brimstone preset {id} binnen 10 seconden opnieuw uit om te bevestigen.&r"
+preset_done = "{prefix}&r &7› &7&aToegepast&7: de preset {preset}&7."
+give_detonator = "{prefix}&r &7› &7{amount} × Detonator op afstand aan {player} gegeven."
+
+[command.description]
+give = "Geef een TNT-lanceerder of de detonator aan een speler."
+list = "Toon ingestelde TNT-soorten."
+clear = "Eigen TNT en secundaire effecten verwijderen voor iedereen, een speler of een wereld."
+config = "Bewerk de configuratie."
+language = "Kies of bewerk een taal."
+status = "Toon instellingen, TNT-tellers en integraties."
+debug = "Diagnostische hulpmiddelen"
+debug_dump = "Een diagnoserapport opslaan"
+version = "De geïnstalleerde Brimstone-versie tonen"
+info = "Toon details van één TNT-type."
+check = "Test of een lancering nu zou lukken."
+menu = "Open de lanceerderbrowser."
+toggle = "Zet je lanceringen, meldingen of geluiden aan of uit."
+preset = "Pas een vooraf ingestelde groep instellingen toe."
+
+[command.parameter]
+id = "Ingesteld TNT-ID"
+player = "Naam van online speler"
+amount = "Aantal lanceerders"
+page = "Paginanummer van de lijst"
+upload = "Upload het diagnoserapport"
+scope = "player of world; leeg wist alles"
+target = "Naam van speler of wereld"
+toggle = "launching, notices of sounds"
+state = "on, off of leeg om te wisselen"
+preset = "survival, low-particles of celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cDeze lanceerder heeft {count} {item} nodig.&r"
+cooldown = "{prefix}&r &7› &7&cWacht {seconds}s voordat je opnieuw lanceert.&r"
+disabled = "{prefix}&r &7› &7&cTNT-lanceringen zijn uitgeschakeld.&r"
+no_permission = "{prefix}&r &7› &7&cJe hebt geen toestemming om deze lanceerder te gebruiken.&r"
+spectator = "{prefix}&r &7› &7&cToeschouwers kunnen geen TNT lanceren.&r"
+toggled = "{prefix}&r &7› &7&cJe lanceren staat uit. Gebruik /brimstone toggle launching on.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cJe hebt je limiet voor actieve TNT bereikt.&r"
+world = "{prefix}&r &7› &7&cDeze wereld heeft de limiet voor actieve TNT bereikt.&r"
+server = "{prefix}&r &7› &7&cDe server heeft de limiet voor actieve TNT bereikt.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cJe kunt in deze wereld geen TNT afvuren.&r"
+protection = "{prefix}&r &7› &7&cJe kunt in dit beschermde gebied geen TNT afvuren.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cJe hebt geen toestemming om deze TNT te maken.&r"
+world = "{prefix}&r &7› &7&cJe kunt in deze wereld geen TNT maken.&r"
+
+[status]
+header = "Brimstone-status"
+configuration = "&7Lanceringen {enabled} &8|&r &7taal &f{language}&r &8|&r &7hot reload {hot_reload}"
+effects = "&7TNT-soorten &f{types}&r &8|&r &7actieve TNT &f{active}&r &8|&r &7secundaire effecten &f{secondary}&r"
+services = "&7Maken {crafting} &8|&r &7statistieken {metrics} &8|&r &7updatemeldingen {updates}"
+compatibility = "&7Compatibiliteit &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7Integraties &8|&r &7WorldGuard {worldguard} &8|&r &7beschermingsplugins {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7Geplaatste lanceerders &f{placed}&r &8|&r &7blokken die wachten op herstel &f{regenerating}&r"
+personal = "&7Jij &8|&r &7afkoeltijd &f{cooldown}&r &8|&r &7actieve TNT &f{active}&7/&f{limit}&r &8|&r &7lanceringen deze sessie &f{launches}&r"
+
+[status.state]
+enabled = "&aingeschakeld&r"
+disabled = "&cuitgeschakeld&r"
+ready = "&agereed&r"
+absent = "&7afwezig&r"
+degraded = "&cverminderd&r"
+
+[gui]
+title = "Brimstone › Configuratie"
+
+[gui.languages]
+name = "Talen"
+description = "Bewerk de berichten van elke geïnstalleerde taal."
+
+[gui.setting.general]
+name = "Algemeen"
+description = "Lanceerschakelaar, servertaal en updatemeldingen."
+
+[gui.setting.general.enabled]
+name = "Lanceringen"
+description = "Nieuwe TNT-lanceringen toestaan."
+
+[gui.setting.general.language]
+name = "Servertaal"
+description = "Standaardtaal voor de console en spelers zonder eigen keuze."
+
+[gui.setting.general.updateNotifications]
+name = "Updatemeldingen"
+description = "Spelers met brimstone.update informeren over nieuwere versies."
+
+[gui.setting.metrics]
+name = "Statistieken"
+description = "Anonieme gebruiksstatistieken van bStats."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "Stuur anonieme gebruiksstatistieken naar bStats."
+
+[gui.setting.presentation]
+name = "Weergave"
+description = "Opstartbanner, opdrachtgeluiden en waar weigeringsberichten verschijnen."
+
+[gui.setting.presentation.splashScreen]
+name = "Opstartbanner"
+description = "Toon de Brimstone-banner wanneer de server start."
+
+[gui.setting.presentation.alternateSplashes]
+name = "Alternatieve banners"
+description = "Sta af en toe een alternatieve banner toe."
+
+[gui.setting.presentation.commandSounds]
+name = "Commandogeluiden"
+description = "Speel een geluid af wanneer een opdracht, menuactie of opgeslagen wijziging slaagt of mislukt."
+
+[gui.setting.hotReload]
+name = "Hot reload"
+description = "Bewerkte bestanden toepassen zonder herstart."
+
+[gui.setting.hotReload.enabled]
+name = "Automatisch herladen"
+description = "Bewerkte configuratie- en taalbestanden automatisch toepassen."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "Controle-interval"
+description = "Milliseconden tussen bestandscontroles, 250 tot 60000."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "Wachttijd"
+description = "Milliseconden dat een bestand ongewijzigd moet blijven voordat het wordt toegepast, 250 tot 60000."
+
+[gui.setting.hotReload.notifyOperators]
+name = "Operators melden"
+description = "Toon toegepaste of geweigerde bestandswijzigingen in de actiebalk."
+
+[gui.setting.debug]
+name = "Diagnose"
+description = "Uploads van diagnoserapporten."
+
+[gui.setting.debug.uploadEnabled]
+name = "Rapportuploads"
+description = "Sta toe dat diagnoserapporten op verzoek naar mclo.gs worden geüpload."
+
+[gui.setting.gameplay]
+name = "Gameplay"
+description = "Maken, afkoeltijd, brandstof, toeschouwers en geplaatste of door dispensers afgevuurde lanceerders."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "Maken"
+description = "Recepten registreren om lanceerders te maken."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "Afkoeltijd"
+description = "Ticks tussen lanceringen van één speler, 0 tot 72000."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "Brandstofitem"
+description = "Standaarditem dat bij elke lancering wordt verbruikt."
+
+[gui.setting.gameplay.fuelCount]
+name = "Brandstofaantal"
+description = "Standaardaantal brandstofitems per lancering, 0 tot 64."
+
+[gui.setting.access]
+name = "Toegang"
+description = "Werelden en beschermingscontroles die bepalen waar TNT mag werken."
+
+[gui.setting.access.worldMode]
+name = "Wereldmodus"
+description = "ALL, ALLOWLIST of DENYLIST."
+
+[gui.setting.access.worlds]
+name = "Werelden"
+description = "Wereldnamen die de wereldmodus gebruikt."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED of DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "Beschermingsplugins"
+description = "Weiger TNT-effecten waar de lancerende speler geen blokken kan breken."
+
+[gui.setting.limits]
+name = "Limieten"
+description = "Limieten voor actieve TNT en de creepers en vuurpijlen die het laat verschijnen."
+
+[gui.setting.limits.tntPerPlayer]
+name = "TNT per speler"
+description = "Actieve gelanceerde TNT per speler, 0 tot 10000."
+
+[gui.setting.limits.tntPerWorld]
+name = "TNT per wereld"
+description = "Actieve gelanceerde TNT per wereld, 0 tot 10000."
+
+[gui.setting.limits.tntPerServer]
+name = "TNT per server"
+description = "Actieve gelanceerde TNT op de server, 0 tot 10000."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "Secundair per speler"
+description = "Actieve creepers en vuurpijlen van de TNT van één speler, 0 tot 50000."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "Secundair per wereld"
+description = "Actieve creepers en vuurpijlen in één wereld, 0 tot 50000."
+
+[gui.setting.limits.secondaryPerServer]
+name = "Secundair per server"
+description = "Actieve creepers en vuurpijlen op de server, 0 tot 50000."
+
+[gui.setting.effects]
+name = "Effecten"
+description = "Deeltjesbudgetten, levensduur van secundaire effecten, gedrag van creepers en lontaftellingen."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "Spoorinterval"
+description = "Ticks tussen pulsen van het deeltjesspoor, 1 tot 200."
+
+[gui.setting.effects.trailParticles]
+name = "Spoordeeltjes"
+description = "Deeltjes in elke spoorpuls, 0 tot 256."
+
+[gui.setting.effects.burstParticles]
+name = "Explosiedeeltjes"
+description = "Deeltjes in elke explosie, 0 tot 4096."
+
+[gui.setting.effects.particlesPerTick]
+name = "Deeltjesbudget"
+description = "Deeltjes die Brimstone per tick mag uitzenden, 0 tot 65536."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "Secundaire levensduur"
+description = "Ticks voordat een secundaire creeper of vuurpijl wordt verwijderd, 1 tot 72000."
+
+[gui.setting.effects.creeperAI]
+name = "Creeper-AI"
+description = "Laat creepers van het creeper-effect spelers achtervolgen en bij hen ontploffen."
+
+[gui.setting.definitions]
+name = "Lanceerders"
+description = "Lanceerderdefinities per ID."
+
+[gui.setting.definitions.entry.effect]
+name = "Effect"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender of nuke."
+
+[gui.setting.definitions.entry.name]
+name = "Itemnaam"
+description = "Weergavenaam met &-kleurcodes."
+
+[gui.setting.definitions.entry.lore]
+name = "Itemlore"
+description = "Loreregels met &-kleurcodes."
+
+[gui.setting.definitions.entry.velocity]
+name = "Snelheid"
+description = "Lanceersnelheid in blokken per tick, 0 tot 4."
+
+[gui.setting.definitions.entry.lift]
+name = "Lift"
+description = "Extra opwaartse lanceersnelheid in blokken per tick, 0 tot 2."
+
+[gui.setting.definitions.entry.radius]
+name = "Straal"
+description = "Explosiestraal, 0 tot 16."
+
+[gui.setting.definitions.entry.fire]
+name = "Vuur"
+description = "Steek de omgeving van de explosie in brand."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "Lont"
+description = "Lontlengte in ticks, 1 tot 1200."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "Receptingrediënt"
+description = "Item dat in het recept met één TNT wordt gecombineerd."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "Receptaantal"
+description = "Aantal ingrediënten, 0 tot 8; nul laat het recept weg."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "Brandstofitem"
+description = "Brandstof voor deze lanceerder; leeg gebruikt de gameplaystandaard."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "Brandstofaantal"
+description = "Brandstof per lancering, -1 tot 64; -1 gebruikt de gameplaystandaard."
+
+[director.help]
+no_subcommands = "Geen subopdrachten op deze pagina."
+no_description = "Geen beschrijving opgegeven"
+command_group = "Opdrachtgroep. Klik om te openen."
+category = "Opdrachtcategorie"
+no_parameters = "Geen parameters. Klik om de opdracht vooraf in te vullen."
+parameters_hover = "Beweeg de muis over de parameters voor meer informatie."
+
+[director.help.navigation]
+back = "Terug"
+page = "Pagina"
+
+[director.help.navigation.parent]
+hover = "Terug naar de bovenliggende opdrachtgroep"
+
+[director.help.navigation.previous]
+hover = "Vorige pagina"
+
+[director.help.navigation.next]
+hover = "Volgende pagina"
+
+[director.help.parameter]
+required = "Deze parameter is verplicht."
+optional = "Deze parameter is optioneel."
+default = "Standaard \"{value}\" indien niet opgegeven."
+type = "Deze parameter is van het type {type}."
+
+[director.runtime.error]
+invalid_origin = "Deze opdracht kan niet vanuit deze bron worden uitgevoerd."
+unknown_parameter = "Onbekende parametersleutel: {key}"
+unexpected_argument = "Onverwacht argument \"{argument}\". Optionele parameters moeten met een sleutel worden opgegeven, bijv. seed=123"
+unclosed_group = "Ontbrekende sluitende \"]\" voor parameter {key}"
+conversion_failed = "Kan \"{value}\" voor {parameter} niet naar {type} converteren"
+default_parse_failed = "Kan de standaardwaarde voor parameter {parameter} niet verwerken"
+missing_argument = "Ontbrekend argument \"{parameter}\" ({type})"
+execution_failed = "Opdracht {command} kon niet worden uitgevoerd: {reason}"
+
+[language.menu]
+your_language = "Jouw taal"
+reset_your_language = "Jouw taalkeuze herstellen"
+server_default = "Standaardtaal van de server"
+edit_messages = "Taalberichten bewerken"
+use_server_default = "Standaardtaal van de server gebruiken"
+current = "Huidig: {locale}"
+current_with_personal = "Huidig: {locale} (Jouw keuze: {personal})"
+your_description = "Wijzig alleen de berichten die jij ziet."
+reset_description = "Gebruik de standaardtaal van de server."
+server_description = "Wijzig de standaardtaal van de server."
+edit_description = "Open de berichteneditor voor elke taal."
+select_description = "Klik om deze taal te selecteren."
+remove_personal_description = "Verwijder jouw persoonlijke taalkeuze."
+no_controls = "Je hebt geen toegang tot taalinstellingen."
+command = "Opdracht: {command}"
+selected = "geselecteerd"
+all-volmit-plugins = "alle Volmit-plugins"
+
+[language.error]
+stopping = "&cTaalselectie is niet beschikbaar terwijl de plugin stopt."
+editor-player-only = "&cOpen de taaleditor in het spel."
+no-providers = "&cEr zijn geen Volmit-taalaanbieders beschikbaar."
+numeric-page = "&cVoer een paginanummer in."
+personal-player-only = "&cSpelertaalvoorkeuren moeten in het spel worden geselecteerd."
+personal-permission = "&cJe hebt geen toestemming om je taal te selecteren."
+plugin-personal-permission = "&cJe hebt geen toestemming om je taal voor {plugin} te kiezen."
+plugin-server-permission = "&cJe hebt geen toestemming om de servertaal voor {plugin} te wijzigen."
+server-locale-required = "&cKies een taalcode zoals en_US voor de standaardtaal van de server."
+unavailable-for-all = "&cDe taal {locale} is niet voor alle geselecteerde plugins beschikbaar."
+
+[language.usage]
+editor = "&7Gebruik: /{command} language server edit [locale]"
+selection = "&7Gebruik: /{command} language self [locale|reset] of server [locale]"
+volmit-selection = "&7Gebruik: /volmit plugins languages [locale]"
+update = "&7Gebruik: /{command} language update"
+
+[language.selection]
+preparing = "&7Taal {locale} wordt voorbereid voor {target}..."
+save-failed = "{plugin}&r &7› &7&cDe taalkeuze kon niet worden opgeslagen; controleer de serverconsole."
+english-fallback = "{plugin}&r &7› &7&e{locale} is niet beschikbaar; Engels (en_US) wordt gebruikt."
+personal-selected = "{plugin}&r &7› &7Je taal is nu {locale}."
+server-selected = "{plugin}&r &7› &7De servertaal is nu {locale}."
+server-default-selected = "{plugin}&r &7› &7Je taal volgt nu de standaardtaal van de server."
+
+[language.update]
+checking = "{plugin}&r &7› &7De taalrepository wordt gecontroleerd op wijzigingen..."
+unchanged = "{plugin}&r &7› &7Geïnstalleerde talen komen al overeen met de repository."
+applied = "{plugin}&r &7› &7{locale} bijgewerkt ({added} toegevoegd, {updated} gewijzigd, {kept} lokale bewerkingen behouden)."
+cooldown = "{plugin}&r &7› &7De taalrepository is onlangs gecontroleerd; probeer het over {remaining} opnieuw."
+locale-failed = "{plugin}&r &7› &7&c{locale} is niet bijgewerkt: {reason}"
+failed = "{plugin}&r &7› &7&cTaalupdate mislukt: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7Berichten voor {locale} worden geladen..."
+
+[language.editor.section]
+languages = "Talen"
+search = "Zoeken"
+search-title = "{locale} / Zoeken"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7Zoek op berichtsleutel of tekst. Typ cancel om terug te gaan."
+value = "&7Typ in de chat een nieuwe waarde voor {key}."
+current = "&7Huidige waarde: {value}"
+variables = "&7Variabelen: {variables}"
+guidance = "&7Gebruik \\n voor een nieuwe regel, \\\\ voor een backslash, of typ cancel om terug te gaan."
+
+[language.editor.input]
+expired = "&eDe invoer voor de taaleditor is verlopen."
+too-long = "&cDe invoer mag maximaal {maximum} tekens bevatten."
+unable-to-save = "&cOpslaan mislukt: {reason}"
+
+[language.editor.navigation]
+back = "&eTerug&r"
+close = "&cSluiten&r"
+previous-page = "&eVorige pagina&r"
+next-page = "&eVolgende pagina&r"
+
+[language.editor.search]
+messages = "Berichten doorzoeken"
+messages-lore = "Klik om alle berichten te doorzoeken."
+clear = "Zoekopdracht wissen"
+
+[language.editor.message]
+current-value = "&7Huidige waarde:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7Klik om een meervoudsvorm te bewerken.&r"
+edit-lines = "&7Klik om afzonderlijke regels te bewerken.&r"
+edit-chat = "&7Klik om in de chat te bewerken.&r"
+
+[language.editor.locale]
+open = "&8Klik om deze taal te openen.&r"
+
+[language.editor.category]
+message-count = "&7{count} berichten&r"
+open = "&8Klik om deze categorie te openen.&r"
+
+[language.editor.error]
+no-permission = "&cJe hebt geen toestemming om de talen van {plugin} te bewerken."
+unable-to-edit = "&cBewerken mislukt: {reason}"
+
+[language.editor.saved]
+summary = "&7{locale} opgeslagen. De taalkeuzes blijven ongewijzigd."
+change = "&7{key}: “{before}” is gewijzigd in “{after}”."
+
+[language.editor.part]
+line = "Regel {line}"
+
+[language.editor.value]
+none = "Geen"
+empty = "(leeg)"
+
+[debug]
+preparing = "&7Diagnoserapport voor {plugin} wordt voorbereid..."
+saved = "&7Diagnoserapport voor {plugin} opgeslagen in {path}."
+
+[debug.error]
+missing-permission = "&cOntbrekende toestemming: {permission}"
+already-preparing = "&cEr wordt al een diagnoserapport voor {plugin} voorbereid."
+already-preparing-short = "&cEr wordt al een diagnoserapport voorbereid."
+schedule-failed = "&cHet maken van het diagnoserapport kon niet worden ingepland."
+provider-closed = "&cDe diagnoseprovider is gesloten."
+closed-before-capture = "&cDe diagnoseprovider is gesloten voordat de rapportgegevens waren verzameld."
+writer-schedule-failed = "&cHet schrijven van het diagnoserapport kon niet worden ingepland."
+capture-failed = "&cDe gegevens voor het diagnoserapport konden niet worden verzameld. Controleer de serverconsole."
+closed-before-write = "&cDe diagnoseprovider is gesloten voordat het rapport was geschreven."
+write-failed = "&cHet diagnoserapport kon niet worden geschreven. Controleer de serverconsole."
+
+[debug.upload]
+interrupted = "&7Het uploaden van het diagnoserapport is onderbroken. Het lokale rapport is opgeslagen."
+failed = "&cHet uploaden van het diagnoserapport is mislukt. Het lokale rapport is opgeslagen."
+completed = "&7Geüpload als VolmitSoftware - {plugin} - v{version}."
+
+[debug.action]
+open = "Openen: {url}"
+open-description = "Open het geüploade diagnoserapport."
+copy-path = "Lokaal pad kopiëren"
+copy-path-description = "Kopieer het pad van het lokale rapport."
+
+[config.editor]
+title = "{plugin} / Configuratie"
+section = "Sectie: {path}"
+page = "Pagina {page} van {pages}"
+entry = "Item {number}"
+current = "Huidig: {value}"
+open = "Klik om deze sectie te openen."
+toggle = "Klik om te wisselen tussen waar en onwaar."
+edit = "Klik om een nieuwe waarde in de chat in te voeren."
+prompt = "Voer een nieuwe waarde voor {path} in. Typ cancel om terug te gaan."
+expired = "De invoer voor de configuratie is verlopen."
+too-long = "Voer maximaal {maximum} tekens in."
+saving = "Configuratie wordt opgeslagen..."
+saved = "{path} opgeslagen. Wijzigingen worden automatisch toegepast."
+failed = "Configuratie kan niet worden bewerkt: {reason}"
+loading = "Configuratie wordt geladen..."
+empty = "Deze sectie heeft geen instellingen."
+player-only = "Open de configuratie-editor in het spel."
+no-permission = "Je hebt geen toestemming om deze configuratie te bewerken."
+back = "Terug"
+previous = "Vorige pagina"
+next = "Volgende pagina"
+refresh = "Vernieuwen"
+close = "Sluiten"
+adjust = "Links +{step}, rechts -{step}, Shift x10, Q voor een exacte waarde."
+
+[config.editor.type]
+text = "Tekst zonder aanhalingstekens."
+integer = "Voer een geheel getal in."
+decimal = "Voer een getal in, zoals 0.25."
+list = "Gebruik een TOML-lijst, zoals [\"stone\", \"deepslate\"]."
+
+[gui.presets]
+name = "Presets"
+description = "Pas een groep instellingen toe voor survival, weinig deeltjes of feestelijke sfeer."
+
+[list]
+header = "TNT-types"
+hint = "Houd de muis boven een type voor details of klik voor de volledige kaart."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7Effect &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7Straal &f{radius}&r &8|&r &7lont &f{fuse}s&r &8|&r &7vuur {fire}"
+motion = "&7Snelheid &f{velocity}&r &8|&r &7lift &f{lift}&r"
+fuel = "&7Brandstof &f{count} {item}&r"
+recipe = "&7Recept &féén TNT en {count} {item}&r"
+recipe_none = "&7Recept &fgeen&r"
+flags = "&7Breekt blokken {blocks} &8|&r &7schaadt entiteiten {entities} &8|&r &7herstelt {regenerate}"
+
+[item.detonator]
+name = "&cDetonator op afstand"
+lore = "&7Klik met rechts om je gelanceerde en geplaatste TNT te laten ontploffen."
+
+[menu.launchers]
+title = "Brimstone › Lanceerders"
+
+[menu.launcher]
+take = "&eKlik voor één, shift-klik voor 16."
+details = "&eKlik voor de volledige kaart in de chat."
+
+[menu.presets]
+title = "Brimstone › Presets"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aGeselecteerd"
+choose = "&eKlik om te kiezen."
+held = "&fGebruik vastgehouden item: {item}"
+current = "&fHuidig: {item}"
+type = "&fTyp een waarde in de chat"
+included = "&aOpgenomen&7, klik om te verwijderen."
+excluded = "&7Niet opgenomen, klik om toe te voegen."
+
+[menu.toggle]
+state = "&7Nu {state}&7, klik om te wisselen."
+
+[menu]
+back = "&fTerug"
+previous = "&fVorige pagina"
+next = "&fVolgende pagina"
+close = "&fSluiten"
+
+[toggle]
+launching = "Lanceren"
+notices = "Weigeringsmeldingen"
+sounds = "Opdrachtgeluiden"
+
+[preset.survival]
+description = "&7Langere afkoeltijd, twee brandstof per lancering, lagere limieten, geen toeschouwers."
+name = "Survival"
+
+[preset.low-particles]
+description = "&7Spaarzame sporen, kleine uitbarstingen en een krap deeltjesbudget."
+name = "Weinig deeltjes"
+
+[preset.celebration]
+description = "&7Korte afkoeltijd, dichte deeltjes en luidere geluiden."
+name = "Feest"
+
+[check]
+unknown = "{prefix}&r &7› &7&cEr is geen TNT-type met de naam {id}.&r"
+no_launcher = "{prefix}&r &7› &7&cHoud een lanceerder vast of noem een TNT-type.&r"
+target = "{prefix}&r &7› &7{player} controleren:"
+ready = "{prefix}&r &7› &7&a{id} kan nu worden gelanceerd.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7Geen van jouw TNT is binnen bereik.&r"
+fired = "{prefix}&r &7› &7{count} TNT laten ontploffen."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cDe detonator is uitgeschakeld.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aDe nuke is onschadelijk gemaakt.&r"
+
+[gui.setting.sounds]
+name = "Geluiden"
+description = "Volume en fasen van de geluiden bij lancering, vlucht en ontploffing van TNT."
+
+[gui.setting.regeneration]
+name = "Regeneratie"
+description = "Timing voor het herstellen van blokken die door regenererende lanceerders zijn gebroken."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Kratergrootte, laagsnelheid, sirene en onschadelijk maken voor het nuke-effect."
+
+[gui.setting.detonator]
+name = "Detonator"
+description = "Bereik, recept en afkoeltijd van de detonator op afstand."
+
+[gui.setting.presentation.denialChannel]
+name = "Weigeringsberichten"
+description = "ACTION_BAR, CHAT of OFF voor weigeringen bij lanceren en maken."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "Lanceren door toeschouwers"
+description = "Sta spelers in toeschouwermodus toe TNT te lanceren."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "Plaatsbare lanceerders"
+description = "Laat spelers lanceerders als blokken plaatsen die lanceren zodra ze worden geactiveerd."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "Dispenser-lanceerders"
+description = "Laat dispensers de lanceerders afvuren die ze bevatten."
+
+[gui.setting.effects.countdown]
+name = "Lontaftelling"
+description = "Toon de resterende lonttijd boven gelanceerde TNT."
+
+[gui.setting.sounds.enabled]
+name = "TNT-geluiden"
+description = "Speel geluiden af bij lancering, vlucht en ontploffing."
+
+[gui.setting.sounds.volume]
+name = "Volume"
+description = "Volumevermenigvuldiger voor TNT-geluiden, 0 tot 2."
+
+[gui.setting.sounds.launch]
+name = "Lanceergeluiden"
+description = "Speel een geluid af wanneer TNT wordt gelanceerd."
+
+[gui.setting.sounds.flight]
+name = "Vluchtgeluiden"
+description = "Speel geluiden af terwijl TNT in de lucht is."
+
+[gui.setting.sounds.detonation]
+name = "Ontploffingsgeluiden"
+description = "Speel effectgeluiden af wanneer TNT ontploft."
+
+[gui.setting.regeneration.delayTicks]
+name = "Herstelvertraging"
+description = "Ticks voordat gebroken blokken terugkomen, 20 tot 72000."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "Blokken per tick"
+description = "Blokken die per tick in elke regio worden hersteld, 1 tot 512."
+
+[gui.setting.nuke.craterRadius]
+name = "Kraterstraal"
+description = "Straal van de nuke-krater in blokken, 0 tot 32."
+
+[gui.setting.nuke.layerTicks]
+name = "Laaginterval"
+description = "Ticks tussen kraterlagen, 1 tot 20."
+
+[gui.setting.nuke.siren]
+name = "Sirene"
+description = "Speel een sirene af terwijl de lont van een nuke brandt."
+
+[gui.setting.nuke.defusable]
+name = "Onschadelijk maken"
+description = "Laat spelers een actieve nuke onschadelijk maken met het ontmantelitem."
+
+[gui.setting.nuke.defuseItem]
+name = "Ontmantelitem"
+description = "Item dat een actieve nuke onschadelijk maakt."
+
+[gui.setting.detonator.enabled]
+name = "Detonator"
+description = "Laat spelers met brimstone.detonate hun TNT op afstand laten ontploffen."
+
+[gui.setting.detonator.range]
+name = "Bereik"
+description = "Blokken vanaf de speler die de detonator bereikt, 8 tot 256."
+
+[gui.setting.detonator.crafting]
+name = "Detonatorrecept"
+description = "Registreer het maakrecept van de detonator."
+
+[gui.setting.detonator.cooldownTicks]
+name = "Detonator-afkoeltijd"
+description = "Ticks tussen gebruik van de detonator, 0 tot 1200."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "Blokken breken"
+description = "Laat de explosie blokken breken."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "Entiteiten schaden"
+description = "Laat de explosie en de effecten ervan spelers en mobs pijn doen."
+
+[gui.setting.definitions.entry.regenerate]
+name = "Herstellen"
+description = "Herstel gebroken blokken na de herstelvertraging en laat geen items vallen."

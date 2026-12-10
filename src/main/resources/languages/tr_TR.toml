@@ -1,189 +1,815 @@
-# Brimstone - tr_TR
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — tr_TR
+#
+# === Dosyayı düzenleme ===
+# plugins/Brimstone/languages/tr_TR.toml
+# Bu dosyayı doğrudan düzenleyebilirsiniz. Yerel değişiklikler korunur; eksik veya geçersiz girdiler yerleşik İngilizce metni kullanır.
+# /brimstone language server edit tr_TR
+#
+# === Önek ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === Biçimlendirme ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === Değişkenler ===
+# Değişken adlarını değiştirmeyin ve yalnızca ilgili iletinin değişkenlerini kullanın.
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7Yapılandırma ve dil dosyası değişiklikleri &auygulandı&7.&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&cDosya değişiklikleri reddedildi; son geçerli ayarlar etkin kalmaya devam ediyor.&r"
-"no-permission" = "{prefix}&r &7› &7&cİzniniz yok.&r"
-"command.failed" = "{prefix}&r &7› &7&cKomut başarısız oldu. Sunucu günlüğünü kontrol edin.&r"
-"give.done" = "{prefix}&r &7› &7{player} oyuncusuna {amount} adet {id} TNT verildi."
-"give.invalid" = "{prefix}&r &7› &7&cYapılandırılmış bir TNT kimliği ve 1 ile 2304 arasında miktar seçin.&r"
-"player.missing" = "{prefix}&r &7› &7&cBu oyuncu çevrim içi değil.&r"
-"list" = "{prefix}&r &7› &7TNT türleri: {types}"
-"status" = "{prefix}&r &7› &7v{version}: {types} tür, {active} aktif TNT, {secondary} ikincil efekt."
-"clear.done" = "{prefix}&r &7› &7Eklentiye ait {count} efektin temizlenmesi planlandı."
-"launch.no-fuel" = "{prefix}&r &7› &7&cBu fırlatıcı için yeterli yakıtınız yok.&r"
-"launch.cooldown" = "{prefix}&r &7› &7&cTekrar fırlatmadan önce bekleyin.&r"
-"launch.no-permission" = "{prefix}&r &7› &7&cBu fırlatıcıyı kullanma izniniz yok.&r"
-"access.world-denied" = "{prefix}&r &7› &7&cBu dünyada TNT fırlatamazsınız.&r"
-"access.protection-denied" = "{prefix}&r &7› &7&cBu korunan alanda TNT fırlatamazsınız.&r"
-"craft.no-permission" = "{prefix}&r &7› &7&cBu TNT türünü üretme izniniz yok.&r"
-"craft.world-denied" = "{prefix}&r &7› &7&cBu dünyada TNT üretemezsiniz.&r"
-"command.description.give" = "Bir oyuncuya TNT fırlatıcısı ver."
-"command.description.list" = "Yapılandırılmış TNT türlerini listele."
-"command.description.clear" = "Eklentiye ait TNT ve ikincil efektleri kaldır."
-"command.description.config" = "Yapılandırmayı düzenle."
-"command.description.language" = "Dil seç veya düzenle."
-"command.description.status" = "Sürümü ve çalışma zamanı sayaçlarını göster."
-"command.description.debug" = "Tanılama araçları"
-"command.parameter.id" = "Yapılandırılmış TNT kimliği"
-"command.parameter.player" = "Çevrim içi oyuncu adı"
-"command.parameter.amount" = "Fırlatıcı sayısı"
-"command.parameter.upload" = "Tanılama raporunu yükle"
-"director.help.navigation.parent.hover" = "Üst komut grubuna dön"
-"director.help.navigation.back" = "Geri"
-"director.help.no_subcommands" = "Bu sayfada alt komut yok."
-"director.help.no_description" = "Açıklama belirtilmemiş"
-"director.help.command_group" = "Komut grubu. Açmak için tıklayın."
-"director.help.category" = "Komut kategorisi"
-"director.help.no_parameters" = "Parametre yok. Komutu önceden doldurmak için tıklayın."
-"director.help.parameters_hover" = "Daha fazla bilgi için imleci parametrelerin üzerine getirin."
-"director.help.parameter.required" = "Bu parametre zorunludur."
-"director.help.parameter.optional" = "Bu parametre isteğe bağlıdır."
-"director.help.parameter.default" = "Belirtilmezse varsayılan değer \"{value}\" olur."
-"director.help.parameter.type" = "Bu parametrenin türü {type}."
-"director.help.navigation.previous.hover" = "Önceki sayfa"
-"director.help.navigation.next.hover" = "Sonraki sayfa"
-"director.help.navigation.page" = "Sayfa"
-"director.runtime.error.invalid_origin" = "Bu komut bu kaynaktan çalıştırılamaz."
-"director.runtime.error.unknown_parameter" = "Bilinmeyen parametre anahtarı: {key}"
-"director.runtime.error.unexpected_argument" = "Beklenmeyen bağımsız değişken \"{argument}\". İsteğe bağlı parametreler anahtarla belirtilmelidir, ör. seed=123"
-"director.runtime.error.unclosed_group" = "{key} parametresi için kapanış \"]\" karakteri eksik"
-"director.runtime.error.conversion_failed" = "\"{value}\", {parameter} için {type} türüne dönüştürülemiyor"
-"director.runtime.error.default_parse_failed" = "{parameter} parametresinin varsayılan değeri ayrıştırılamıyor"
-"director.runtime.error.missing_argument" = "Eksik bağımsız değişken \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "{command} komutu çalıştırılamadı: {reason}"
-"language.menu.your_language" = "Diliniz"
-"language.menu.reset_your_language" = "Dil seçiminizi sıfırla"
-"language.menu.server_default" = "Sunucu varsayılanı"
-"language.menu.edit_messages" = "Dil mesajlarını düzenle"
-"language.menu.use_server_default" = "Sunucu varsayılanını kullan"
-"language.menu.current" = "Geçerli: {locale}"
-"language.menu.current_with_personal" = "Geçerli: {locale} (Sizinki: {personal})"
-"language.menu.your_description" = "Yalnızca gördüğünüz mesajları değiştirin."
-"language.menu.reset_description" = "Sunucunun varsayılan dilini kullanın."
-"language.menu.server_description" = "Sunucunun varsayılan dilini değiştirin."
-"language.menu.edit_description" = "Her dil için mesaj düzenleyicisini açın."
-"language.menu.select_description" = "Bu dili seçmek için tıklayın."
-"language.menu.remove_personal_description" = "Kişisel dil seçiminizi kaldırın."
-"language.menu.no_controls" = "Kullanabileceğiniz dil ayarı yok."
-"language.menu.command" = "Komut: {command}"
-"language.menu.selected" = "Seçili"
-"language.menu.all-volmit-plugins" = "Tüm Volmit eklentileri"
-"language.error.stopping" = "&cEklenti durdurulurken dil seçimi kullanılamaz."
-"language.error.editor-player-only" = "&cDil düzenleyicisini oyun içinde açın."
-"language.usage.editor" = "&7Kullanım: /{command} language server edit [locale]"
-"language.usage.selection" = "&7Kullanım: /{command} language self [locale|reset] veya server [locale]"
-"language.usage.volmit-selection" = "&7Kullanım: /volmit plugins languages [locale]"
-"language.usage.update" = "&7Kullanım: /{command} language update"
-"language.error.no-providers" = "&cKullanılabilir Volmit dil sağlayıcısı yok."
-"language.error.numeric-page" = "&cSayısal bir sayfa numarası girin."
-"language.error.personal-player-only" = "&cOyuncu dili tercihleri oyunda seçilmelidir."
-"language.error.personal-permission" = "&cDilinizi seçme izniniz yok."
-"language.error.plugin-personal-permission" = "&c{plugin} için kendi dilinizi seçme izniniz yok."
-"language.error.plugin-server-permission" = "&c{plugin} için sunucu dilini değiştirme izniniz yok."
-"language.error.server-locale-required" = "&cSunucunun varsayılan dili için en_US gibi bir dil kodu seçin."
-"language.error.unavailable-for-all" = "&c{locale} dili, seçilen eklentilerin tümünde kullanılamıyor."
-"language.selection.preparing" = "&7{target} için {locale} dili hazırlanıyor..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&cDil seçimi kaydedilemedi; sunucu konsolunu kontrol edin."
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} kullanılamıyor; İngilizce (en_US) kullanılıyor."
-"language.selection.personal-selected" = "{plugin}&r &7› &7Diliniz artık {locale}."
-"language.selection.server-selected" = "{plugin}&r &7› &7Sunucu dili artık {locale}."
-"language.selection.server-default-selected" = "{plugin}&r &7› &7Diliniz artık sunucu varsayılanını kullanıyor."
-"language.update.checking" = "{plugin}&r &7› &7Dil deposundaki değişiklikler denetleniyor..."
-"language.update.unchanged" = "{plugin}&r &7› &7Yüklü diller zaten depoyla eşleşiyor."
-"language.update.applied" = "{plugin}&r &7› &7{locale} güncellendi ({added} eklendi, {updated} değiştirildi, {kept} yerel düzenleme korundu)."
-"language.update.cooldown" = "{plugin}&r &7› &7Dil deposu kısa süre önce denetlendi; {remaining} sonra yeniden deneyin."
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale} güncellenmedi: {reason}"
-"language.update.failed" = "{plugin}&r &7› &7&cDil güncellemesi başarısız oldu: {reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "Diller"
-"language.editor.section.search" = "Arama"
-"language.editor.section.search-title" = "{locale} / Arama"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7{locale} mesajları yükleniyor..."
-"language.editor.prompt.search" = "&7Mesaj anahtarı veya metni arayın. Geri dönmek için cancel yazın."
-"language.editor.prompt.value" = "&7Sohbete {key} için yeni bir değer yazın."
-"language.editor.prompt.current" = "&7Geçerli değer: {value}"
-"language.editor.prompt.variables" = "&7Değişkenler: {variables}"
-"language.editor.prompt.guidance" = "&7Yeni satır için \\n, ters eğik çizgi için \\\\ kullanın veya geri dönmek için cancel yazın."
-"language.editor.input.expired" = "&eDil düzenleyicisinin giriş süresi doldu."
-"language.editor.input.too-long" = "&cDüzenleyici girdisi en fazla {maximum} karakter olabilir."
-"language.editor.input.unable-to-save" = "&cKaydedilemedi: {reason}"
-"language.editor.navigation.back" = "&eGeri&r"
-"language.editor.navigation.close" = "&cKapat&r"
-"language.editor.navigation.previous-page" = "&eÖnceki sayfa&r"
-"language.editor.navigation.next-page" = "&eSonraki sayfa&r"
-"language.editor.search.messages" = "Mesajları ara"
-"language.editor.search.messages-lore" = "Tüm mesajları aramak için tıklayın."
-"language.editor.search.clear" = "Aramayı temizle"
-"language.editor.message.current-value" = "&7Geçerli değer:&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7Bir çoğul biçimini düzenlemek için tıklayın.&r"
-"language.editor.message.edit-lines" = "&7Satırları ayrı ayrı düzenlemek için tıklayın.&r"
-"language.editor.message.edit-chat" = "&7Sohbette düzenlemek için tıklayın.&r"
-"language.editor.locale.open" = "&8Bu dili açmak için tıklayın.&r"
-"language.editor.category.message-count" = "&7{count} mesaj&r"
-"language.editor.category.open" = "&8Bu kategoriyi açmak için tıklayın.&r"
-"language.editor.error.no-permission" = "&c{plugin} dillerini düzenleme izniniz yok."
-"language.editor.error.unable-to-edit" = "&cDüzenlenemedi: {reason}"
-"language.editor.saved.summary" = "&7{locale} kaydedildi. Dil seçimleri değişmedi."
-"language.editor.saved.change" = "&7{key}: “{before}” değeri “{after}” olarak değiştirildi."
-"language.editor.part.line" = "Satır {line}"
-"language.editor.value.none" = "Yok"
-"language.editor.value.empty" = "(boş)"
-"debug.error.missing-permission" = "&cEksik izin: {permission}"
-"debug.error.already-preparing" = "&c{plugin} için bir tanılama raporu zaten hazırlanıyor."
-"debug.error.already-preparing-short" = "&cBir tanılama raporu zaten hazırlanıyor."
-"debug.preparing" = "&7{plugin} tanılama raporu hazırlanıyor..."
-"debug.error.schedule-failed" = "&cTanılama raporunun hazırlanması zamanlanamadı."
-"debug.error.provider-closed" = "&cTanılama sağlayıcısı kapalı."
-"debug.error.closed-before-capture" = "&cRapor verileri toplanmadan önce tanılama sağlayıcısı kapandı."
-"debug.error.writer-schedule-failed" = "&cTanılama raporunun yazılması zamanlanamadı."
-"debug.error.capture-failed" = "&cTanılama raporu verileri toplanamadı; sunucu konsolunu kontrol edin."
-"debug.error.closed-before-write" = "&cRapor yazılmadan önce tanılama sağlayıcısı kapandı."
-"debug.error.write-failed" = "&cTanılama raporu yazılamadı; sunucu konsolunu kontrol edin."
-"debug.upload.interrupted" = "&7Tanılama raporu yüklemesi kesildi; yerel rapor kaydedildi."
-"debug.upload.failed" = "&cTanılama raporu yüklenemedi; yerel rapor kaydedildi."
-"debug.upload.completed" = "&7VolmitSoftware - {plugin} - v{version} adıyla yüklendi."
-"debug.action.open" = "Aç: {url}"
-"debug.action.open-description" = "Yüklenen tanılama raporunu açın."
-"debug.saved" = "&7{plugin} tanılama raporu {path} yoluna kaydedildi."
-"debug.action.copy-path" = "Yerel yolu kopyala"
-"debug.action.copy-path-description" = "Yerel raporun yolunu kopyalayın."
-"config.editor.title" = "{plugin} / Yapılandırma"
-"config.editor.section" = "Bölüm: {path}"
-"config.editor.page" = "Sayfa {page}/{pages}"
-"config.editor.entry" = "Girdi {number}"
-"config.editor.current" = "Geçerli: {value}"
-"config.editor.open" = "Bu bölümü açmak için tıklayın."
-"config.editor.toggle" = "Doğru ve yanlış arasında geçiş yapmak için tıklayın."
-"config.editor.edit" = "Sohbete yeni bir değer girmek için tıklayın."
-"config.editor.adjust" = "Sol tık +{step}, sağ tık -{step}, Shift x10, kesin bir değer yazmak için Q."
-"config.editor.type.text" = "Metin; tırnak işareti gerekmez."
-"config.editor.type.integer" = "Tam sayı girin."
-"config.editor.type.decimal" = "0.25 gibi bir sayı girin."
-"config.editor.type.list" = "[\"stone\", \"deepslate\"] gibi bir TOML listesi kullanın."
-"config.editor.prompt" = "{path} için yeni bir değer girin. Geri dönmek için cancel yazın."
-"config.editor.expired" = "Yapılandırma girdisinin süresi doldu."
-"config.editor.too-long" = "En fazla {maximum} karakter girin."
-"config.editor.saving" = "Yapılandırma kaydediliyor..."
-"config.editor.saved" = "{path} kaydedildi. Değişiklikler otomatik olarak uygulanır."
-"config.editor.failed" = "Yapılandırma düzenlenemedi: {reason}"
-"config.editor.loading" = "Yapılandırma yükleniyor..."
-"config.editor.empty" = "Bu bölümde ayar yok."
-"config.editor.player-only" = "Yapılandırma düzenleyicisini oyun içinde açın."
-"config.editor.no-permission" = "Bu yapılandırmayı düzenleme izniniz yok."
-"config.editor.back" = "Geri"
-"config.editor.previous" = "Önceki sayfa"
-"config.editor.next" = "Sonraki sayfa"
-"config.editor.refresh" = "Yenile"
-"config.editor.close" = "Kapat"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&cAktif TNT sınırınıza ulaştınız.&r"
-"launch.limit-world" = "{prefix}&r &7› &7&cBu dünya aktif TNT sınırına ulaştı.&r"
-"launch.limit-server" = "{prefix}&r &7› &7&cSunucu aktif TNT sınırına ulaştı.&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7Yapılandırma ve dil dosyası değişiklikleri &auygulandı&7.&r"
+failed = "{prefix}&r &7› &7&cDosya değişiklikleri reddedildi; son geçerli ayarlar etkin kalmaya devam ediyor.&r"
 
-"version" = "{prefix}&r &7› &7Sürüm {version}"
-"command.description.debug_dump" = "Tanılama raporunu kaydet"
-"command.description.version" = "Yüklü Brimstone sürümünü göster"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&cİzniniz yok.&r"
+failed = "{prefix}&r &7› &7&cKomut başarısız oldu. Sunucu günlüğünü kontrol edin.&r"
+give_done = "{prefix}&r &7› &7{player} oyuncusuna {amount} adet {id} TNT verildi."
+give_invalid = "{prefix}&r &7› &7&cYapılandırılmış bir TNT kimliği ve 1 ile 2304 arasında miktar seçin.&r"
+player_missing = "{prefix}&r &7› &7&cBu oyuncu çevrim içi değil.&r"
+clear_done = "{prefix}&r &7› &7Eklentiye ait {count} efektin temizlenmesi planlandı."
+config_saved = "{prefix}&r &7› &7&f{setting}&r &adeğiştirildi&7: &f{old}&r &7→ &f{new}&r&7."
+clear_confirm = "{prefix}&r &7› &7&eBu işlem herkes için {count} efekti kaldırır. Onaylamak için komutu 10 saniye içinde tekrar çalıştırın.&r"
+clear_invalid = "{prefix}&r &7› &7&cclear, clear player <ad> veya clear world <ad> kullanın.&r"
+world_missing = "{prefix}&r &7› &7&c{world} adlı yüklü bir dünya yok.&r"
+players_only = "{prefix}&r &7› &7&cBunu yalnızca oyuncular kullanabilir.&r"
+toggle_invalid = "{prefix}&r &7› &7&claunching, notices veya sounds kullanın, ardından on veya off yazın.&r"
+toggle_done = "{prefix}&r &7› &7{toggle} artık {state}&7."
+preset_invalid = "{prefix}&r &7› &7&csurvival, low-particles veya celebration kullanın.&r"
+preset_confirm = "{prefix}&r &7› &7&e{preset}&e hazır ayarını uygulamak birkaç ayarı değiştirir. Onaylamak için /brimstone preset {id} komutunu 10 saniye içinde tekrar çalıştırın.&r"
+preset_done = "{prefix}&r &7› &7&aUygulandı&7: {preset}&7 hazır ayarı."
+give_detonator = "{prefix}&r &7› &7{player} oyuncusuna {amount} adet Uzaktan Fünye verildi."
+
+[command.description]
+give = "Bir oyuncuya TNT fırlatıcısı veya fünye ver."
+list = "Yapılandırılmış TNT türlerini listele."
+clear = "Herkesin, bir oyuncunun veya bir dünyanın TNT'sini ve ikincil efektlerini kaldır."
+config = "Yapılandırmayı düzenle."
+language = "Dil seç veya düzenle."
+status = "Ayarları, TNT sayaçlarını ve entegrasyonları göster."
+debug = "Tanılama araçları"
+debug_dump = "Tanılama raporunu kaydet"
+version = "Yüklü Brimstone sürümünü göster"
+info = "Bir TNT türünün ayrıntılarını göster."
+check = "Şu anda bir fırlatmanın başarılı olup olmayacağını dene."
+menu = "Fırlatıcı listesini aç."
+toggle = "Fırlatmanızı, bildirimlerinizi veya seslerinizi aç ya da kapat."
+preset = "Hazır bir ayar grubunu uygula."
+
+[command.parameter]
+id = "Yapılandırılmış TNT kimliği"
+player = "Çevrim içi oyuncu adı"
+amount = "Fırlatıcı sayısı"
+page = "Liste sayfa numarası"
+upload = "Tanılama raporunu yükle"
+scope = "player veya world; boşsa her şeyi temizler"
+target = "Oyuncu veya dünya adı"
+toggle = "launching, notices veya sounds"
+state = "on, off veya değiştirmek için boş bırakın"
+preset = "survival, low-particles veya celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&cBu fırlatıcı için {count} {item} gerekir.&r"
+cooldown = "{prefix}&r &7› &7&cTekrar fırlatmadan önce {seconds} sn bekleyin.&r"
+disabled = "{prefix}&r &7› &7&cTNT fırlatmaları kapalı.&r"
+no_permission = "{prefix}&r &7› &7&cBu fırlatıcıyı kullanma izniniz yok.&r"
+spectator = "{prefix}&r &7› &7&cİzleyiciler TNT fırlatamaz.&r"
+toggled = "{prefix}&r &7› &7&cFırlatmanız kapalı. /brimstone toggle launching on komutunu kullanın.&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&cAktif TNT sınırınıza ulaştınız.&r"
+world = "{prefix}&r &7› &7&cBu dünya aktif TNT sınırına ulaştı.&r"
+server = "{prefix}&r &7› &7&cSunucu aktif TNT sınırına ulaştı.&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&cBu dünyada TNT fırlatamazsınız.&r"
+protection = "{prefix}&r &7› &7&cBu korunan alanda TNT fırlatamazsınız.&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&cBu TNT türünü üretme izniniz yok.&r"
+world = "{prefix}&r &7› &7&cBu dünyada TNT üretemezsiniz.&r"
+
+[status]
+header = "Brimstone durumu"
+configuration = "&7Fırlatmalar {enabled} &8|&r &7dil &f{language}&r &8|&r &7anında yeniden yükleme {hot_reload}"
+effects = "&7TNT türleri &f{types}&r &8|&r &7aktif TNT &f{active}&r &8|&r &7ikincil efektler &f{secondary}&r"
+services = "&7Üretim {crafting} &8|&r &7istatistikler {metrics} &8|&r &7güncelleme bildirimleri {updates}"
+compatibility = "&7Uyumluluk &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7Entegrasyonlar &8|&r &7WorldGuard {worldguard} &8|&r &7koruma eklentileri {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7Yerleştirilen fırlatıcılar &f{placed}&r &8|&r &7yenilenmeyi bekleyen bloklar &f{regenerating}&r"
+personal = "&7Siz &8|&r &7bekleme süresi &f{cooldown}&r &8|&r &7etkin TNT &f{active}&7/&f{limit}&r &8|&r &7bu oturumdaki fırlatmalar &f{launches}&r"
+
+[status.state]
+enabled = "&aetkin&r"
+disabled = "&cdevre dışı&r"
+ready = "&ahazır&r"
+absent = "&7yok&r"
+degraded = "&ckısıtlı&r"
+
+[gui]
+title = "Brimstone › Yapılandırma"
+
+[gui.languages]
+name = "Diller"
+description = "Kurulu her dilin mesajlarını düzenleyin."
+
+[gui.setting.general]
+name = "Genel"
+description = "Fırlatma anahtarı, sunucu dili ve güncelleme bildirimleri."
+
+[gui.setting.general.enabled]
+name = "Fırlatmalar"
+description = "Yeni TNT fırlatmalarına izin ver."
+
+[gui.setting.general.language]
+name = "Sunucu dili"
+description = "Konsol ve kendi seçimi olmayan oyuncular için varsayılan dil."
+
+[gui.setting.general.updateNotifications]
+name = "Güncelleme bildirimleri"
+description = "brimstone.update iznine sahip oyunculara daha yeni sürümleri bildir."
+
+[gui.setting.metrics]
+name = "İstatistikler"
+description = "Anonim bStats kullanım istatistikleri."
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "Anonim kullanım istatistiklerini bStats'a gönder."
+
+[gui.setting.presentation]
+name = "Sunum"
+description = "Açılış afişi, komut sesleri ve reddetme mesajlarının görüneceği yer."
+
+[gui.setting.presentation.splashScreen]
+name = "Açılış afişi"
+description = "Sunucu başlarken Brimstone afişini yazdır."
+
+[gui.setting.presentation.alternateSplashes]
+name = "Alternatif afişler"
+description = "Ara sıra alternatif bir afiş çizimine izin ver."
+
+[gui.setting.presentation.commandSounds]
+name = "Komut sesleri"
+description = "Bir komut, menü eylemi veya kaydedilen değişiklik başarılı ya da başarısız olduğunda ses çal."
+
+[gui.setting.hotReload]
+name = "Anında yeniden yükleme"
+description = "Düzenlenen dosyaları yeniden başlatmadan uygula."
+
+[gui.setting.hotReload.enabled]
+name = "Otomatik yeniden yükleme"
+description = "Düzenlenen yapılandırma ve dil dosyalarını otomatik uygula."
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "Kontrol aralığı"
+description = "Dosya kontrolleri arasındaki milisaniye, 250 ile 60000 arası."
+
+[gui.setting.hotReload.cooldownMillis]
+name = "Bekleme süresi"
+description = "Bir dosyanın uygulanmadan önce değişmeden kalması gereken milisaniye, 250 ile 60000 arası."
+
+[gui.setting.hotReload.notifyOperators]
+name = "Operatör bildirimleri"
+description = "Uygulanan veya reddedilen dosya değişikliklerini eylem çubuğunda göster."
+
+[gui.setting.debug]
+name = "Tanılama"
+description = "Tanılama raporu yüklemeleri."
+
+[gui.setting.debug.uploadEnabled]
+name = "Tanılama yüklemeleri"
+description = "İstendiğinde hata ayıklama raporlarının mclo.gs'e yüklenmesine izin ver."
+
+[gui.setting.gameplay]
+name = "Oynanış"
+description = "Üretim, bekleme süresi, yakıt, izleyiciler ve yerleştirilen veya fırlatıcıdan atılan fırlatıcılar."
+
+[gui.setting.gameplay.craftingEnabled]
+name = "Üretim"
+description = "Fırlatıcılar için üretim tariflerini kaydet."
+
+[gui.setting.gameplay.cooldownTicks]
+name = "Bekleme süresi"
+description = "Bir oyuncunun fırlatmaları arasındaki tick, 0 ile 72000 arası."
+
+[gui.setting.gameplay.fuelMaterial]
+name = "Yakıt eşyası"
+description = "Her fırlatmada harcanan varsayılan eşya."
+
+[gui.setting.gameplay.fuelCount]
+name = "Yakıt miktarı"
+description = "Fırlatma başına varsayılan yakıt eşyası sayısı, 0 ile 64 arası."
+
+[gui.setting.access]
+name = "Erişim"
+description = "TNT'nin nerede etki edebileceğine karar veren dünyalar ve koruma denetimleri."
+
+[gui.setting.access.worldMode]
+name = "Dünya modu"
+description = "ALL, ALLOWLIST veya DENYLIST."
+
+[gui.setting.access.worlds]
+name = "Dünyalar"
+description = "Dünya modunun kullandığı dünya adları."
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO, REQUIRED veya DISABLED."
+
+[gui.setting.access.protectionPlugins]
+name = "Koruma eklentileri"
+description = "Fırlatan oyuncunun blok kıramayacağı yerlerde TNT efektlerini engelle."
+
+[gui.setting.limits]
+name = "Sınırlar"
+description = "Aktif TNT ile onun oluşturduğu creeper'lar ve havai fişekler için üst sınırlar."
+
+[gui.setting.limits.tntPerPlayer]
+name = "Oyuncu başına TNT"
+description = "Oyuncu başına aktif fırlatılmış TNT, 0 ile 10000 arası."
+
+[gui.setting.limits.tntPerWorld]
+name = "Dünya başına TNT"
+description = "Dünya başına aktif fırlatılmış TNT, 0 ile 10000 arası."
+
+[gui.setting.limits.tntPerServer]
+name = "Sunucu başına TNT"
+description = "Sunucudaki aktif fırlatılmış TNT, 0 ile 10000 arası."
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "Oyuncu başına ikincil"
+description = "Bir oyuncunun TNT'sinden çıkan aktif creeper'lar ve havai fişekler, 0 ile 50000 arası."
+
+[gui.setting.limits.secondaryPerWorld]
+name = "Dünya başına ikincil"
+description = "Bir dünyadaki aktif creeper'lar ve havai fişekler, 0 ile 50000 arası."
+
+[gui.setting.limits.secondaryPerServer]
+name = "Sunucu başına ikincil"
+description = "Sunucudaki aktif creeper'lar ve havai fişekler, 0 ile 50000 arası."
+
+[gui.setting.effects]
+name = "Efektler"
+description = "Parçacık bütçeleri, ikincil efekt ömrü, creeper davranışı ve fitil geri sayımları."
+
+[gui.setting.effects.trailIntervalTicks]
+name = "İz aralığı"
+description = "Parçacık izi atımları arasındaki tick, 1 ile 200 arası."
+
+[gui.setting.effects.trailParticles]
+name = "İz parçacıkları"
+description = "Her iz atımındaki parçacık sayısı, 0 ile 256 arası."
+
+[gui.setting.effects.burstParticles]
+name = "Patlama parçacıkları"
+description = "Her patlama saçılmasındaki parçacık sayısı, 0 ile 4096 arası."
+
+[gui.setting.effects.particlesPerTick]
+name = "Parçacık bütçesi"
+description = "Brimstone'un tick başına yayabileceği parçacık sayısı, 0 ile 65536 arası."
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "İkincil ömür"
+description = "İkincil bir creeper veya havai fişek kaldırılmadan önceki tick, 1 ile 72000 arası."
+
+[gui.setting.effects.creeperAI]
+name = "Creeper yapay zekası"
+description = "creeper efektinden doğan creeper'ların oyuncuları kovalayıp yakınlarında patlamasına izin ver."
+
+[gui.setting.definitions]
+name = "Fırlatıcılar"
+description = "ID'lerine göre fırlatıcı tanımları."
+
+[gui.setting.definitions.entry.effect]
+name = "Efekt"
+description = "notch, creeper, firework, love, dj, rainbow, water, impact, cluster, bouncy, frost, smoke, mining, airstrike, napalm, lightning, blackhole, shockwave, ender veya nuke."
+
+[gui.setting.definitions.entry.name]
+name = "Eşya adı"
+description = "& renk kodlarıyla görünen ad."
+
+[gui.setting.definitions.entry.lore]
+name = "Eşya açıklaması"
+description = "& renk kodlarıyla açıklama satırları."
+
+[gui.setting.definitions.entry.velocity]
+name = "Hız"
+description = "Tick başına blok cinsinden fırlatma hızı, 0 ile 4 arası."
+
+[gui.setting.definitions.entry.lift]
+name = "Yükselme"
+description = "Tick başına blok cinsinden ek yukarı fırlatma hızı, 0 ile 2 arası."
+
+[gui.setting.definitions.entry.radius]
+name = "Yarıçap"
+description = "Patlama yarıçapı, 0 ile 16 arası."
+
+[gui.setting.definitions.entry.fire]
+name = "Ateş"
+description = "Patlamanın çevresini ateşe ver."
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "Fitil"
+description = "Tick cinsinden fitil süresi, 1 ile 1200 arası."
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "Tarif malzemesi"
+description = "Tarifte bir TNT ile birleştirilen eşya."
+
+[gui.setting.definitions.entry.craftingCount]
+name = "Tarif miktarı"
+description = "Malzeme sayısı, 0 ile 8 arası; sıfır tarifi devre dışı bırakır."
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "Yakıt eşyası"
+description = "Bu fırlatıcının yakıtı; boş bırakılırsa oynanış varsayılanı kullanılır."
+
+[gui.setting.definitions.entry.fuelCount]
+name = "Yakıt miktarı"
+description = "Fırlatma başına yakıt, -1 ile 64 arası; -1 oynanış varsayılanını kullanır."
+
+[director.help]
+no_subcommands = "Bu sayfada alt komut yok."
+no_description = "Açıklama belirtilmemiş"
+command_group = "Komut grubu. Açmak için tıklayın."
+category = "Komut kategorisi"
+no_parameters = "Parametre yok. Komutu önceden doldurmak için tıklayın."
+parameters_hover = "Daha fazla bilgi için imleci parametrelerin üzerine getirin."
+
+[director.help.navigation]
+back = "Geri"
+page = "Sayfa"
+
+[director.help.navigation.parent]
+hover = "Üst komut grubuna dön"
+
+[director.help.navigation.previous]
+hover = "Önceki sayfa"
+
+[director.help.navigation.next]
+hover = "Sonraki sayfa"
+
+[director.help.parameter]
+required = "Bu parametre zorunludur."
+optional = "Bu parametre isteğe bağlıdır."
+default = "Belirtilmezse varsayılan değer \"{value}\" olur."
+type = "Bu parametrenin türü {type}."
+
+[director.runtime.error]
+invalid_origin = "Bu komut bu kaynaktan çalıştırılamaz."
+unknown_parameter = "Bilinmeyen parametre anahtarı: {key}"
+unexpected_argument = "Beklenmeyen bağımsız değişken \"{argument}\". İsteğe bağlı parametreler anahtarla belirtilmelidir, ör. seed=123"
+unclosed_group = "{key} parametresi için kapanış \"]\" karakteri eksik"
+conversion_failed = "\"{value}\", {parameter} için {type} türüne dönüştürülemiyor"
+default_parse_failed = "{parameter} parametresinin varsayılan değeri ayrıştırılamıyor"
+missing_argument = "Eksik bağımsız değişken \"{parameter}\" ({type})"
+execution_failed = "{command} komutu çalıştırılamadı: {reason}"
+
+[language.menu]
+your_language = "Diliniz"
+reset_your_language = "Dil seçiminizi sıfırla"
+server_default = "Sunucu varsayılanı"
+edit_messages = "Dil mesajlarını düzenle"
+use_server_default = "Sunucu varsayılanını kullan"
+current = "Geçerli: {locale}"
+current_with_personal = "Geçerli: {locale} (Sizinki: {personal})"
+your_description = "Yalnızca gördüğünüz mesajları değiştirin."
+reset_description = "Sunucunun varsayılan dilini kullanın."
+server_description = "Sunucunun varsayılan dilini değiştirin."
+edit_description = "Her dil için mesaj düzenleyicisini açın."
+select_description = "Bu dili seçmek için tıklayın."
+remove_personal_description = "Kişisel dil seçiminizi kaldırın."
+no_controls = "Kullanabileceğiniz dil ayarı yok."
+command = "Komut: {command}"
+selected = "Seçili"
+all-volmit-plugins = "Tüm Volmit eklentileri"
+
+[language.error]
+stopping = "&cEklenti durdurulurken dil seçimi kullanılamaz."
+editor-player-only = "&cDil düzenleyicisini oyun içinde açın."
+no-providers = "&cKullanılabilir Volmit dil sağlayıcısı yok."
+numeric-page = "&cSayısal bir sayfa numarası girin."
+personal-player-only = "&cOyuncu dili tercihleri oyunda seçilmelidir."
+personal-permission = "&cDilinizi seçme izniniz yok."
+plugin-personal-permission = "&c{plugin} için kendi dilinizi seçme izniniz yok."
+plugin-server-permission = "&c{plugin} için sunucu dilini değiştirme izniniz yok."
+server-locale-required = "&cSunucunun varsayılan dili için en_US gibi bir dil kodu seçin."
+unavailable-for-all = "&c{locale} dili, seçilen eklentilerin tümünde kullanılamıyor."
+
+[language.usage]
+editor = "&7Kullanım: /{command} language server edit [locale]"
+selection = "&7Kullanım: /{command} language self [locale|reset] veya server [locale]"
+volmit-selection = "&7Kullanım: /volmit plugins languages [locale]"
+update = "&7Kullanım: /{command} language update"
+
+[language.selection]
+preparing = "&7{target} için {locale} dili hazırlanıyor..."
+save-failed = "{plugin}&r &7› &7&cDil seçimi kaydedilemedi; sunucu konsolunu kontrol edin."
+english-fallback = "{plugin}&r &7› &7&e{locale} kullanılamıyor; İngilizce (en_US) kullanılıyor."
+personal-selected = "{plugin}&r &7› &7Diliniz artık {locale}."
+server-selected = "{plugin}&r &7› &7Sunucu dili artık {locale}."
+server-default-selected = "{plugin}&r &7› &7Diliniz artık sunucu varsayılanını kullanıyor."
+
+[language.update]
+checking = "{plugin}&r &7› &7Dil deposundaki değişiklikler denetleniyor..."
+unchanged = "{plugin}&r &7› &7Yüklü diller zaten depoyla eşleşiyor."
+applied = "{plugin}&r &7› &7{locale} güncellendi ({added} eklendi, {updated} değiştirildi, {kept} yerel düzenleme korundu)."
+cooldown = "{plugin}&r &7› &7Dil deposu kısa süre önce denetlendi; {remaining} sonra yeniden deneyin."
+locale-failed = "{plugin}&r &7› &7&c{locale} güncellenmedi: {reason}"
+failed = "{plugin}&r &7› &7&cDil güncellemesi başarısız oldu: {reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7{locale} mesajları yükleniyor..."
+
+[language.editor.section]
+languages = "Diller"
+search = "Arama"
+search-title = "{locale} / Arama"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7Mesaj anahtarı veya metni arayın. Geri dönmek için cancel yazın."
+value = "&7Sohbete {key} için yeni bir değer yazın."
+current = "&7Geçerli değer: {value}"
+variables = "&7Değişkenler: {variables}"
+guidance = "&7Yeni satır için \\n, ters eğik çizgi için \\\\ kullanın veya geri dönmek için cancel yazın."
+
+[language.editor.input]
+expired = "&eDil düzenleyicisinin giriş süresi doldu."
+too-long = "&cDüzenleyici girdisi en fazla {maximum} karakter olabilir."
+unable-to-save = "&cKaydedilemedi: {reason}"
+
+[language.editor.navigation]
+back = "&eGeri&r"
+close = "&cKapat&r"
+previous-page = "&eÖnceki sayfa&r"
+next-page = "&eSonraki sayfa&r"
+
+[language.editor.search]
+messages = "Mesajları ara"
+messages-lore = "Tüm mesajları aramak için tıklayın."
+clear = "Aramayı temizle"
+
+[language.editor.message]
+current-value = "&7Geçerli değer:&r"
+variables = "&8{variables}&r"
+edit-plural = "&7Bir çoğul biçimini düzenlemek için tıklayın.&r"
+edit-lines = "&7Satırları ayrı ayrı düzenlemek için tıklayın.&r"
+edit-chat = "&7Sohbette düzenlemek için tıklayın.&r"
+
+[language.editor.locale]
+open = "&8Bu dili açmak için tıklayın.&r"
+
+[language.editor.category]
+message-count = "&7{count} mesaj&r"
+open = "&8Bu kategoriyi açmak için tıklayın.&r"
+
+[language.editor.error]
+no-permission = "&c{plugin} dillerini düzenleme izniniz yok."
+unable-to-edit = "&cDüzenlenemedi: {reason}"
+
+[language.editor.saved]
+summary = "&7{locale} kaydedildi. Dil seçimleri değişmedi."
+change = "&7{key}: “{before}” değeri “{after}” olarak değiştirildi."
+
+[language.editor.part]
+line = "Satır {line}"
+
+[language.editor.value]
+none = "Yok"
+empty = "(boş)"
+
+[debug]
+preparing = "&7{plugin} tanılama raporu hazırlanıyor..."
+saved = "&7{plugin} tanılama raporu {path} yoluna kaydedildi."
+
+[debug.error]
+missing-permission = "&cEksik izin: {permission}"
+already-preparing = "&c{plugin} için bir tanılama raporu zaten hazırlanıyor."
+already-preparing-short = "&cBir tanılama raporu zaten hazırlanıyor."
+schedule-failed = "&cTanılama raporunun hazırlanması zamanlanamadı."
+provider-closed = "&cTanılama sağlayıcısı kapalı."
+closed-before-capture = "&cRapor verileri toplanmadan önce tanılama sağlayıcısı kapandı."
+writer-schedule-failed = "&cTanılama raporunun yazılması zamanlanamadı."
+capture-failed = "&cTanılama raporu verileri toplanamadı; sunucu konsolunu kontrol edin."
+closed-before-write = "&cRapor yazılmadan önce tanılama sağlayıcısı kapandı."
+write-failed = "&cTanılama raporu yazılamadı; sunucu konsolunu kontrol edin."
+
+[debug.upload]
+interrupted = "&7Tanılama raporu yüklemesi kesildi; yerel rapor kaydedildi."
+failed = "&cTanılama raporu yüklenemedi; yerel rapor kaydedildi."
+completed = "&7VolmitSoftware - {plugin} - v{version} adıyla yüklendi."
+
+[debug.action]
+open = "Aç: {url}"
+open-description = "Yüklenen tanılama raporunu açın."
+copy-path = "Yerel yolu kopyala"
+copy-path-description = "Yerel raporun yolunu kopyalayın."
+
+[config.editor]
+title = "{plugin} / Yapılandırma"
+section = "Bölüm: {path}"
+page = "Sayfa {page}/{pages}"
+entry = "Girdi {number}"
+current = "Geçerli: {value}"
+open = "Bu bölümü açmak için tıklayın."
+toggle = "Doğru ve yanlış arasında geçiş yapmak için tıklayın."
+edit = "Sohbete yeni bir değer girmek için tıklayın."
+prompt = "{path} için yeni bir değer girin. Geri dönmek için cancel yazın."
+expired = "Yapılandırma girdisinin süresi doldu."
+too-long = "En fazla {maximum} karakter girin."
+saving = "Yapılandırma kaydediliyor..."
+saved = "{path} kaydedildi. Değişiklikler otomatik olarak uygulanır."
+failed = "Yapılandırma düzenlenemedi: {reason}"
+loading = "Yapılandırma yükleniyor..."
+empty = "Bu bölümde ayar yok."
+player-only = "Yapılandırma düzenleyicisini oyun içinde açın."
+no-permission = "Bu yapılandırmayı düzenleme izniniz yok."
+back = "Geri"
+previous = "Önceki sayfa"
+next = "Sonraki sayfa"
+refresh = "Yenile"
+close = "Kapat"
+adjust = "Sol tık +{step}, sağ tık -{step}, Shift x10, kesin bir değer yazmak için Q."
+
+[config.editor.type]
+text = "Metin; tırnak işareti gerekmez."
+integer = "Tam sayı girin."
+decimal = "0.25 gibi bir sayı girin."
+list = "[\"stone\", \"deepslate\"] gibi bir TOML listesi kullanın."
+
+[gui.presets]
+name = "Hazır ayarlar"
+description = "Hayatta kalma, az parçacık veya kutlama için bir ayar grubu uygula."
+
+[list]
+header = "TNT türleri"
+hint = "Ayrıntılar için bir türün üzerine gelin, tam kart için tıklayın."
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7Efekt &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7Yarıçap &f{radius}&r &8|&r &7fitil &f{fuse} sn&r &8|&r &7ateş {fire}"
+motion = "&7Hız &f{velocity}&r &8|&r &7yükseliş &f{lift}&r"
+fuel = "&7Yakıt &f{count} {item}&r"
+recipe = "&7Tarif &fbir TNT ve {count} {item}&r"
+recipe_none = "&7Tarif &fyok&r"
+flags = "&7Blokları kırar {blocks} &8|&r &7varlıklara hasar verir {entities} &8|&r &7yenilenir {regenerate}"
+
+[item.detonator]
+name = "&cUzaktan Fünye"
+lore = "&7Fırlattığınız ve yerleştirdiğiniz TNT'yi patlatmak için sağ tıklayın."
+
+[menu.launchers]
+title = "Brimstone › Fırlatıcılar"
+
+[menu.launcher]
+take = "&eBir tane için tıklayın, 16 için shift ile tıklayın."
+details = "&eSohbette tam kart için tıklayın."
+
+[menu.presets]
+title = "Brimstone › Hazır ayarlar"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&aSeçili"
+choose = "&eSeçmek için tıklayın."
+held = "&fElindeki eşyayı kullan: {item}"
+current = "&fŞu anki: {item}"
+type = "&fSohbete bir değer yazın"
+included = "&aDahil&7, kaldırmak için tıklayın."
+excluded = "&7Dahil değil, eklemek için tıklayın."
+
+[menu.toggle]
+state = "&7Şu an {state}&7, değiştirmek için tıklayın."
+
+[menu]
+back = "&fGeri"
+previous = "&fÖnceki sayfa"
+next = "&fSonraki sayfa"
+close = "&fKapat"
+
+[toggle]
+launching = "Fırlatma"
+notices = "Reddetme bildirimleri"
+sounds = "Komut sesleri"
+
+[preset.survival]
+description = "&7Daha uzun bekleme süresi, fırlatma başına iki yakıt, düşük sınırlar, izleyici yok."
+name = "Hayatta kalma"
+
+[preset.low-particles]
+description = "&7Seyrek izler, küçük patlamalar ve dar bir parçacık bütçesi."
+name = "Az parçacık"
+
+[preset.celebration]
+description = "&7Kısa bekleme süresi, yoğun parçacıklar ve daha yüksek sesler."
+name = "Kutlama"
+
+[check]
+unknown = "{prefix}&r &7› &7&c{id} adlı bir TNT türü yok.&r"
+no_launcher = "{prefix}&r &7› &7&cBir fırlatıcı tutun veya bir TNT türü belirtin.&r"
+target = "{prefix}&r &7› &7{player} kontrol ediliyor:"
+ready = "{prefix}&r &7› &7&a{id} şu an fırlatılabilir.&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7Menzilde size ait TNT yok.&r"
+fired = "{prefix}&r &7› &7{count} TNT patlatıldı."
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&cFünye kapalı.&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&aNükleer bomba etkisiz hale getirildi.&r"
+
+[gui.setting.sounds]
+name = "Sesler"
+description = "TNT fırlatma, uçuş ve patlama seslerinin ses düzeyi ve aşamaları."
+
+[gui.setting.regeneration]
+name = "Yenilenme"
+description = "Yenilenen fırlatıcıların kırdığı blokların geri gelme zamanlaması."
+
+[gui.setting.nuke]
+name = "Nuke"
+description = "Nuke efekti için krater boyutu, katman hızı, siren ve etkisiz hale getirme."
+
+[gui.setting.detonator]
+name = "Fünye"
+description = "Uzaktan fünyenin menzili, tarifi ve bekleme süresi."
+
+[gui.setting.presentation.denialChannel]
+name = "Reddetme mesajları"
+description = "Fırlatma ve üretim reddedilmeleri için ACTION_BAR, CHAT veya OFF."
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "İzleyici fırlatmaları"
+description = "İzleyici modundaki oyuncuların TNT fırlatmasına izin ver."
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "Yerleştirilebilir fırlatıcılar"
+description = "Oyuncuların fırlatıcıları blok olarak yerleştirmesine izin ver; tutuşturulunca fırlatırlar."
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "Atıcı fırlatıcıları"
+description = "Atıcıların içindeki fırlatıcıları ateşlemesine izin ver."
+
+[gui.setting.effects.countdown]
+name = "Fitil geri sayımı"
+description = "Fırlatılan TNT'nin üzerinde kalan fitil süresini göster."
+
+[gui.setting.sounds.enabled]
+name = "TNT sesleri"
+description = "Fırlatma, uçuş ve patlama seslerini çal."
+
+[gui.setting.sounds.volume]
+name = "Ses düzeyi"
+description = "TNT sesleri için ses düzeyi çarpanı, 0 ile 2 arası."
+
+[gui.setting.sounds.launch]
+name = "Fırlatma sesleri"
+description = "TNT fırlatıldığında ses çal."
+
+[gui.setting.sounds.flight]
+name = "Uçuş sesleri"
+description = "TNT havadayken ses çal."
+
+[gui.setting.sounds.detonation]
+name = "Patlama sesleri"
+description = "TNT patladığında efekt seslerini çal."
+
+[gui.setting.regeneration.delayTicks]
+name = "Yenilenme gecikmesi"
+description = "Kırılan blokların geri gelmeye başlamasına kadar geçen tick, 20 ile 72000 arası."
+
+[gui.setting.regeneration.blocksPerTick]
+name = "Tick başına blok"
+description = "Her bölgede her tick geri getirilen blok sayısı, 1 ile 512 arası."
+
+[gui.setting.nuke.craterRadius]
+name = "Krater yarıçapı"
+description = "Nuke kraterinin blok cinsinden yarıçapı, 0 ile 32 arası."
+
+[gui.setting.nuke.layerTicks]
+name = "Katman aralığı"
+description = "Krater katmanları arasındaki tick, 1 ile 20 arası."
+
+[gui.setting.nuke.siren]
+name = "Siren"
+description = "Nuke fitili yanarken siren çal."
+
+[gui.setting.nuke.defusable]
+name = "Etkisiz hale getirme"
+description = "Oyuncuların etkisiz hale getirme eşyasını kullanarak canlı bir nuke'u etkisiz hale getirmesine izin ver."
+
+[gui.setting.nuke.defuseItem]
+name = "Etkisiz hale getirme eşyası"
+description = "Canlı bir nuke'u etkisiz hale getiren eşya."
+
+[gui.setting.detonator.enabled]
+name = "Fünye"
+description = "brimstone.detonate izni olan oyuncuların TNT'lerini uzaktan patlatmasına izin ver."
+
+[gui.setting.detonator.range]
+name = "Menzil"
+description = "Fünyenin oyuncudan ulaştığı blok mesafesi, 8 ile 256 arası."
+
+[gui.setting.detonator.crafting]
+name = "Fünye tarifi"
+description = "Fünye üretim tarifini kaydet."
+
+[gui.setting.detonator.cooldownTicks]
+name = "Fünye bekleme süresi"
+description = "Fünye kullanımları arasındaki tick, 0 ile 1200 arası."
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "Blokları kır"
+description = "Patlamanın blokları kırmasına izin ver."
+
+[gui.setting.definitions.entry.damageEntities]
+name = "Varlıklara hasar"
+description = "Patlamanın ve efektlerinin oyunculara ve yaratıklara zarar vermesine izin ver."
+
+[gui.setting.definitions.entry.regenerate]
+name = "Yenile"
+description = "Kırılan blokları yenilenme gecikmesinden sonra geri getir, eşya düşmez."

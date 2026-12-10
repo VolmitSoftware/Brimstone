@@ -1,189 +1,815 @@
-# Brimstone - zh_TW
-# Local edits are preserved. Missing keys fall back to English.
+# Brimstone — zh_TW
+#
+# === 編輯檔案 ===
+# plugins/Brimstone/languages/zh_TW.toml
+# 可直接編輯此檔案。本機修改會保留；缺少或無效的項目使用內建英文文字。
+# /brimstone language server edit zh_TW
+#
+# === 前綴 ===
+# runtime.prefix supplies the styled plugin name for {prefix}. Chat templates add the gray › separator.
+# Remove the leading {prefix}&r &7› &7 from a message to hide its name and separator.
+#
+# === 格式 ===
+# Colors and styles: &0-&f, &k-&r.
+# RGB colors: &#RRGGBB, &xRRGGBB, &x&R&R&G&G&B&B, [RRGGBB].
+# MiniMessage supports custom formatting. Put a backslash before & or [ to display it literally.
+#
+# === 變數 ===
+# 請勿變更變數名稱，僅使用各訊息中原有的變數。
+#   {active}  Active owned TNT count
+#   {added}  Messages added by a language update
+#   {after}  Value after the change
+#   {amount}  Number of launchers given
+#   {argument}  Unexpected command argument
+#   {before}  Value before the change
+#   {blocks}  Block breaking state
+#   {command}  Command path
+#   {cooldown}  Time left on the launch cooldown
+#   {coreprotect}  CoreProtect integration state
+#   {count}  Number of entries
+#   {crafting}  Crafting recipe state
+#   {effect}  TNT effect name
+#   {enabled}  Launch switch state
+#   {entities}  Entity damage state
+#   {fire}  Fire state
+#   {fuse}  Fuse length in seconds
+#   {group}  Message category name
+#   {hot_reload}  File watching state
+#   {id}  TNT type identifier
+#   {item}  Item name
+#   {kept}  Local edits kept by a language update
+#   {key}  Parameter or message key
+#   {language}  Server default locale
+#   {launches}  Launches this session
+#   {lift}  Extra upward launch speed
+#   {limit}  Active TNT limit per player
+#   {line}  Message line number
+#   {locale}  Locale identifier
+#   {maximum}  Maximum accepted value
+#   {metrics}  bStats state
+#   {name}  TNT display name
+#   {new}  Value after the change
+#   {number}  Entry number
+#   {old}  Value before the change
+#   {page}  Current page
+#   {pages}  Total pages
+#   {parameter}  Parameter name
+#   {path}  Local report path
+#   {permission}  Required permission
+#   {personal}  Personal locale when it differs from the server default
+#   {placed}  Placed launcher count
+#   {placeholders}  PlaceholderAPI integration state
+#   {player}  Player name
+#   {plugin}  Plugin name
+#   {prefix}  Styled plugin name from runtime.prefix; the separator is part of the message
+#   {preset}  Preset name
+#   {protection}  Protection plugin check state
+#   {radius}  Explosion radius
+#   {range}  Supported Minecraft versions
+#   {reason}  Failure reason
+#   {regenerate}  Block regeneration state
+#   {regenerating}  Blocks waiting to regenerate
+#   {remaining}  Time until the next language check is allowed
+#   {scheduler}  Scheduler in use
+#   {secondary}  Secondary effect count
+#   {seconds}  Seconds left
+#   {section}  Language editor section
+#   {setting}  Setting path
+#   {state}  Enabled or disabled state
+#   {step}  Editor step
+#   {target}  Language selection target
+#   {toggle}  Personal toggle name
+#   {type}  Parameter type
+#   {types}  Configured TNT types
+#   {updated}  Messages changed by a language update
+#   {updates}  Update notice state
+#   {url}  Public report URL
+#   {value}  Current, default, or raw value
+#   {variables}  Placeholders valid for the selected message
+#   {velocity}  Launch speed
+#   {version}  Plugin version
+#   {world}  World name
+#   {worldguard}  WorldGuard integration state
 
-"runtime.prefix" = "<bold><gradient:#ff6b6b:#fff1d0>Brimstone</gradient></bold>"
-"runtime.hot_reload.success" = "{prefix}&r &7› &7&a已套用&7設定與語言檔案的變更。&r"
-"runtime.hot_reload.failed" = "{prefix}&r &7› &7&c已拒絕檔案變更；上次確認可用的設定仍然有效。&r"
-"no-permission" = "{prefix}&r &7› &7&c你沒有權限。&r"
-"command.failed" = "{prefix}&r &7› &7&c指令執行失敗。請檢查伺服器記錄。&r"
-"give.done" = "{prefix}&r &7› &7已給予 {player} {amount} 個 {id} TNT。"
-"give.invalid" = "{prefix}&r &7› &7&c請選擇已設定的 TNT ID，數量範圍為 1 到 2304。&r"
-"player.missing" = "{prefix}&r &7› &7&c該玩家不在線上。&r"
-"list" = "{prefix}&r &7› &7TNT 類型：{types}"
-"status" = "{prefix}&r &7› &7v{version}：{types}種類型，{active}個活動TNT，{secondary}個次生效果。"
-"clear.done" = "{prefix}&r &7› &7已安排清理{count}個外掛所屬效果。"
-"launch.no-fuel" = "{prefix}&r &7› &7&c此發射器所需的燃料不足。&r"
-"launch.cooldown" = "{prefix}&r &7› &7&c請稍候再發射。&r"
-"launch.no-permission" = "{prefix}&r &7› &7&c你沒有使用此發射器的權限。&r"
-"access.world-denied" = "{prefix}&r &7› &7&c你不能在此世界發射TNT。&r"
-"access.protection-denied" = "{prefix}&r &7› &7&c你不能在此保護區域發射TNT。&r"
-"craft.no-permission" = "{prefix}&r &7› &7&c你沒有合成此TNT的權限。&r"
-"craft.world-denied" = "{prefix}&r &7› &7&c你不能在此世界合成TNT。&r"
-"command.description.give" = "給予玩家 TNT 發射器。"
-"command.description.list" = "列出已設定的 TNT 類型。"
-"command.description.clear" = "移除外掛所屬TNT和次生效果。"
-"command.description.config" = "編輯設定。"
-"command.description.language" = "選擇或編輯語言。"
-"command.description.status" = "顯示版本和執行計數。"
-"command.description.debug" = "診斷工具"
-"command.parameter.id" = "已設定的 TNT 識別碼"
-"command.parameter.player" = "線上玩家名稱"
-"command.parameter.amount" = "發射器數量"
-"command.parameter.upload" = "上傳診斷報告"
-"director.help.navigation.parent.hover" = "返回上層指令群組"
-"director.help.navigation.back" = "返回"
-"director.help.no_subcommands" = "此頁面沒有子指令。"
-"director.help.no_description" = "未提供說明"
-"director.help.command_group" = "指令群組。點擊以開啟。"
-"director.help.category" = "指令類別"
-"director.help.no_parameters" = "無參數。點擊以預先填入指令。"
-"director.help.parameters_hover" = "將滑鼠懸停在參數上以瞭解更多。"
-"director.help.parameter.required" = "此參數為必填項目。"
-"director.help.parameter.optional" = "此參數為選用項目。"
-"director.help.parameter.default" = "未指定時預設為 \"{value}\"。"
-"director.help.parameter.type" = "此參數的類型為 {type}。"
-"director.help.navigation.previous.hover" = "上一頁"
-"director.help.navigation.next.hover" = "下一頁"
-"director.help.navigation.page" = "頁面"
-"director.runtime.error.invalid_origin" = "無法從此來源執行該指令。"
-"director.runtime.error.unknown_parameter" = "未知參數鍵：{key}"
-"director.runtime.error.unexpected_argument" = "非預期的引數 \"{argument}\"。選用參數必須以鍵指定，例如 seed=123"
-"director.runtime.error.unclosed_group" = "參數 {key} 缺少閉合的 \"]\""
-"director.runtime.error.conversion_failed" = "無法將 \"{value}\" 轉換為 {parameter} 所需的 {type}"
-"director.runtime.error.default_parse_failed" = "無法解析參數 {parameter} 的預設值"
-"director.runtime.error.missing_argument" = "缺少引數 \"{parameter}\" ({type})"
-"director.runtime.error.execution_failed" = "執行指令 {command} 失敗：{reason}"
-"language.menu.your_language" = "你的語言"
-"language.menu.reset_your_language" = "重設你的語言"
-"language.menu.server_default" = "伺服器預設語言"
-"language.menu.edit_messages" = "編輯語言訊息"
-"language.menu.use_server_default" = "使用伺服器預設語言"
-"language.menu.current" = "目前：{locale}"
-"language.menu.current_with_personal" = "目前：{locale}（你的：{personal}）"
-"language.menu.your_description" = "只變更你看到的訊息。"
-"language.menu.reset_description" = "使用伺服器預設語言。"
-"language.menu.server_description" = "變更伺服器預設語言。"
-"language.menu.edit_description" = "開啟各語言的訊息編輯器。"
-"language.menu.select_description" = "點擊以選擇此語言。"
-"language.menu.remove_personal_description" = "移除你的個人語言選擇。"
-"language.menu.no_controls" = "沒有可供你使用的語言設定。"
-"language.menu.command" = "指令：{command}"
-"language.menu.selected" = "已選擇"
-"language.menu.all-volmit-plugins" = "所有 Volmit 外掛"
-"language.error.stopping" = "&c外掛停止期間無法選擇語言。"
-"language.error.editor-player-only" = "&c請在遊戲中開啟語言編輯器。"
-"language.usage.editor" = "&7用法: /{command} language server edit [locale]"
-"language.usage.selection" = "&7用法: /{command} language self [locale|reset] 或 server [locale]"
-"language.usage.volmit-selection" = "&7用法: /volmit plugins languages [locale]"
-"language.usage.update" = "&7用法: /{command} language update"
-"language.error.no-providers" = "&c沒有可用的 Volmit 語言提供程式。"
-"language.error.numeric-page" = "&c請輸入數字頁碼。"
-"language.error.personal-player-only" = "&c玩家必須在遊戲中選擇個人語言。"
-"language.error.personal-permission" = "&c你沒有權限選擇個人語言。"
-"language.error.plugin-personal-permission" = "&c你沒有權限為 {plugin} 選擇個人語言。"
-"language.error.plugin-server-permission" = "&c你沒有權限變更 {plugin} 的伺服器語言。"
-"language.error.server-locale-required" = "&c請選擇 en_US 等語言代碼作為伺服器預設語言。"
-"language.error.unavailable-for-all" = "&c語言 {locale} 並非適用於所有選取的外掛。"
-"language.selection.preparing" = "&7正在為 {target} 準備語言 {locale}..."
-"language.selection.save-failed" = "{plugin}&r &7› &7&c無法儲存語言選擇；請檢查伺服器主控台。"
-"language.selection.english-fallback" = "{plugin}&r &7› &7&e{locale} 無法使用；將使用英語（en_US）。"
-"language.selection.personal-selected" = "{plugin}&r &7› &7你的語言現在是 {locale}。"
-"language.selection.server-selected" = "{plugin}&r &7› &7伺服器語言現在是 {locale}。"
-"language.selection.server-default-selected" = "{plugin}&r &7› &7你的語言現在跟隨伺服器預設語言。"
-"language.update.checking" = "{plugin}&r &7› &7正在檢查語言儲存庫的變更..."
-"language.update.unchanged" = "{plugin}&r &7› &7已安裝的語言與儲存庫一致。"
-"language.update.applied" = "{plugin}&r &7› &7已更新 {locale}（新增 {added}，變更 {updated}，保留本機修改 {kept}）。"
-"language.update.cooldown" = "{plugin}&r &7› &7最近已檢查過語言儲存庫，請在 {remaining} 後重試。"
-"language.update.locale-failed" = "{plugin}&r &7› &7&c{locale} 未更新：{reason}"
-"language.update.failed" = "{plugin}&r &7› &7&c語言更新失敗：{reason}"
-"language.editor.title" = "{plugin} › {section}"
-"language.editor.section.languages" = "語言"
-"language.editor.section.search" = "搜尋"
-"language.editor.section.search-title" = "{locale} / 搜尋"
-"language.editor.section.group-title" = "{locale} / {group}"
-"language.editor.loading" = "&7正在載入 {locale} 的訊息..."
-"language.editor.prompt.search" = "&7搜尋訊息鍵或內容。輸入 cancel 返回。"
-"language.editor.prompt.value" = "&7請在聊天中輸入 {key} 的新值。"
-"language.editor.prompt.current" = "&7目前值：{value}"
-"language.editor.prompt.variables" = "&7變數：{variables}"
-"language.editor.prompt.guidance" = "&7使用 \\n 表示換行，\\\\ 表示反斜線，或輸入 cancel 返回。"
-"language.editor.input.expired" = "&e語言編輯器輸入已逾時。"
-"language.editor.input.too-long" = "&c輸入最多可包含 {maximum} 個字元。"
-"language.editor.input.unable-to-save" = "&c無法儲存：{reason}"
-"language.editor.navigation.back" = "&e返回&r"
-"language.editor.navigation.close" = "&c關閉&r"
-"language.editor.navigation.previous-page" = "&e上一頁&r"
-"language.editor.navigation.next-page" = "&e下一頁&r"
-"language.editor.search.messages" = "搜尋訊息"
-"language.editor.search.messages-lore" = "點擊搜尋所有訊息。"
-"language.editor.search.clear" = "清除搜尋"
-"language.editor.message.current-value" = "&7目前值：&r"
-"language.editor.message.variables" = "&8{variables}&r"
-"language.editor.message.edit-plural" = "&7點擊編輯複數形式。&r"
-"language.editor.message.edit-lines" = "&7點擊逐行編輯。&r"
-"language.editor.message.edit-chat" = "&7點擊在聊天中編輯。&r"
-"language.editor.locale.open" = "&8點擊開啟此語言。&r"
-"language.editor.category.message-count" = "&7{count} 則訊息&r"
-"language.editor.category.open" = "&8點擊開啟此類別。&r"
-"language.editor.error.no-permission" = "&c你沒有權限編輯 {plugin} 的語言。"
-"language.editor.error.unable-to-edit" = "&c無法編輯：{reason}"
-"language.editor.saved.summary" = "&7已儲存 {locale}。語言選擇保持不變。"
-"language.editor.saved.change" = "&7{key}：已將「{before}」改為「{after}」。"
-"language.editor.part.line" = "第 {line} 行"
-"language.editor.value.none" = "無"
-"language.editor.value.empty" = "(空)"
-"debug.error.missing-permission" = "&c缺少權限：{permission}"
-"debug.error.already-preparing" = "&c{plugin} 的診斷報告已在產生中。"
-"debug.error.already-preparing-short" = "&c診斷報告已在產生中。"
-"debug.preparing" = "&7正在準備 {plugin} 診斷報告..."
-"debug.error.schedule-failed" = "&c無法排程診斷報告產生工作。"
-"debug.error.provider-closed" = "&c診斷資料提供者已關閉。"
-"debug.error.closed-before-capture" = "&c診斷資料提供者在收集報告資料前已關閉。"
-"debug.error.writer-schedule-failed" = "&c無法排程診斷報告寫入工作。"
-"debug.error.capture-failed" = "&c無法收集診斷報告資料，請檢查伺服器主控台。"
-"debug.error.closed-before-write" = "&c診斷資料提供者在寫入報告前已關閉。"
-"debug.error.write-failed" = "&c無法寫入診斷報告，請檢查伺服器主控台。"
-"debug.upload.interrupted" = "&7診斷報告上傳已中斷，本機報告已儲存。"
-"debug.upload.failed" = "&c診斷報告上傳失敗，本機報告已儲存。"
-"debug.upload.completed" = "&7已上傳為 VolmitSoftware - {plugin} - v{version}。"
-"debug.action.open" = "開啟：{url}"
-"debug.action.open-description" = "開啟已上傳的診斷報告。"
-"debug.saved" = "&7已將 {plugin} 診斷報告儲存至 {path}。"
-"debug.action.copy-path" = "複製本機路徑"
-"debug.action.copy-path-description" = "複製本機報告的路徑。"
-"config.editor.title" = "{plugin} / 設定"
-"config.editor.section" = "區段：{path}"
-"config.editor.page" = "第 {page} 頁，共 {pages} 頁"
-"config.editor.entry" = "項目 {number}"
-"config.editor.current" = "目前：{value}"
-"config.editor.open" = "點擊開啟此區段。"
-"config.editor.toggle" = "點擊在真和假之間切換。"
-"config.editor.edit" = "點擊在聊天中輸入新值。"
-"config.editor.adjust" = "左鍵 +{step}，右鍵 -{step}，Shift x10，按 Q 輸入精確值。"
-"config.editor.type.text" = "文字，不需加引號。"
-"config.editor.type.integer" = "請輸入整數。"
-"config.editor.type.decimal" = "請輸入數字，例如 0.25。"
-"config.editor.type.list" = "使用 TOML 清單，例如 [\"stone\", \"deepslate\"]。"
-"config.editor.prompt" = "請輸入 {path} 的新值。輸入 cancel 返回。"
-"config.editor.expired" = "設定輸入已逾時。"
-"config.editor.too-long" = "最多輸入 {maximum} 個字元。"
-"config.editor.saving" = "正在儲存設定..."
-"config.editor.saved" = "已儲存 {path}，變更自動生效。"
-"config.editor.failed" = "無法編輯設定：{reason}"
-"config.editor.loading" = "正在載入設定..."
-"config.editor.empty" = "此區段沒有設定。"
-"config.editor.player-only" = "請在遊戲中開啟設定編輯器。"
-"config.editor.no-permission" = "你沒有編輯此設定的權限。"
-"config.editor.back" = "返回"
-"config.editor.previous" = "上一頁"
-"config.editor.next" = "下一頁"
-"config.editor.refresh" = "重新整理"
-"config.editor.close" = "關閉"
+[runtime]
+prefix = "<bold><gradient:#ff6b6b:#9e2a2a>Brimstone</gradient></bold>"
 
-"launch.limit-player" = "{prefix}&r &7› &7&c你已達到活動TNT數量上限。&r"
-"launch.limit-world" = "{prefix}&r &7› &7&c此世界已達到活動TNT數量上限。&r"
-"launch.limit-server" = "{prefix}&r &7› &7&c伺服器已達到活動TNT數量上限。&r"
+[runtime.hot_reload]
+success = "{prefix}&r &7› &7&a已套用&7設定與語言檔案的變更。&r"
+failed = "{prefix}&r &7› &7&c已拒絕檔案變更；上次確認可用的設定仍然有效。&r"
 
-"version" = "{prefix}&r &7› &7版本 {version}"
-"command.description.debug_dump" = "儲存診斷報告"
-"command.description.version" = "顯示已安裝的 Brimstone 版本"
+[command.feedback]
+version = "<gradient:#ff6b6b:#9e2a2a>{prefix} v{version}</gradient>"
+no_permission = "{prefix}&r &7› &7&c你沒有權限。&r"
+failed = "{prefix}&r &7› &7&c指令執行失敗。請檢查伺服器記錄。&r"
+give_done = "{prefix}&r &7› &7已給予 {player} {amount} 個 {id} TNT。"
+give_invalid = "{prefix}&r &7› &7&c請選擇已設定的 TNT ID，數量範圍為 1 到 2304。&r"
+player_missing = "{prefix}&r &7› &7&c該玩家不在線上。&r"
+clear_done = "{prefix}&r &7› &7已安排清理{count}個外掛所屬效果。"
+config_saved = "{prefix}&r &7› &7&f{setting}&r &a已變更&7：從 &f{old}&r &7改為 &f{new}&r&7。"
+clear_confirm = "{prefix}&r &7› &7&e這將為所有人移除 {count} 個外掛所屬效果。請在 10 秒內再次執行該指令以確認。&r"
+clear_invalid = "{prefix}&r &7› &7&c請使用 clear、clear player <名稱> 或 clear world <名稱>。&r"
+world_missing = "{prefix}&r &7› &7&c沒有已載入的世界名為 {world}。&r"
+players_only = "{prefix}&r &7› &7&c只有玩家可以使用此指令。&r"
+toggle_invalid = "{prefix}&r &7› &7&c請使用 launching、notices 或 sounds，再加 on 或 off。&r"
+toggle_done = "{prefix}&r &7› &7{toggle} 現已{state}&7。"
+preset_invalid = "{prefix}&r &7› &7&c請使用 survival、low-particles 或 celebration。&r"
+preset_confirm = "{prefix}&r &7› &7&e套用 {preset}&e 會變更多項設定。請在 10 秒內再次執行 /brimstone preset {id} 以確認。&r"
+preset_done = "{prefix}&r &7› &7&a已套用&7預設 {preset}&7。"
+give_detonator = "{prefix}&r &7› &7已給予 {player} {amount} 個遠端引爆器。"
+
+[command.description]
+give = "給予玩家 TNT 發射器或引爆器。"
+list = "列出已設定的 TNT 類型。"
+clear = "移除所有人、某位玩家或某個世界的外掛所屬 TNT 和次生效果。"
+config = "編輯設定。"
+language = "選擇或編輯語言。"
+status = "顯示設定、TNT 計數和整合狀態。"
+debug = "診斷工具"
+debug_dump = "儲存診斷報告"
+version = "顯示已安裝的 Brimstone 版本"
+info = "顯示某種 TNT 類型的詳細資訊。"
+check = "測試現在發射是否會成功。"
+menu = "開啟發射器瀏覽介面。"
+toggle = "開啟或關閉你的發射、提示或音效。"
+preset = "套用一組預設設定。"
+
+[command.parameter]
+id = "已設定的 TNT 識別碼"
+player = "線上玩家名稱"
+amount = "發射器數量"
+page = "列表頁碼"
+upload = "上傳診斷報告"
+scope = "player 或 world；留空則清除全部"
+target = "玩家或世界名稱"
+toggle = "launching、notices 或 sounds"
+state = "on、off，留空則切換"
+preset = "survival、low-particles 或 celebration"
+
+[launch.denied]
+no_fuel = "{prefix}&r &7› &7&c此發射器需要 {count} 個 {item}。&r"
+cooldown = "{prefix}&r &7› &7&c請等待 {seconds} 秒後再發射。&r"
+disabled = "{prefix}&r &7› &7&cTNT 發射已關閉。&r"
+no_permission = "{prefix}&r &7› &7&c你沒有使用此發射器的權限。&r"
+spectator = "{prefix}&r &7› &7&c旁觀者不能發射 TNT。&r"
+toggled = "{prefix}&r &7› &7&c你的發射已關閉。請使用 /brimstone toggle launching on。&r"
+
+[launch.limit]
+player = "{prefix}&r &7› &7&c你已達到活動TNT數量上限。&r"
+world = "{prefix}&r &7› &7&c此世界已達到活動TNT數量上限。&r"
+server = "{prefix}&r &7› &7&c伺服器已達到活動TNT數量上限。&r"
+
+[access.denied]
+world = "{prefix}&r &7› &7&c你不能在此世界發射TNT。&r"
+protection = "{prefix}&r &7› &7&c你不能在此保護區域發射TNT。&r"
+
+[craft.denied]
+no_permission = "{prefix}&r &7› &7&c你沒有合成此TNT的權限。&r"
+world = "{prefix}&r &7› &7&c你不能在此世界合成TNT。&r"
+
+[status]
+header = "Brimstone 狀態"
+configuration = "&7發射 {enabled} &8|&r &7語言 &f{language}&r &8|&r &7熱重新載入 {hot_reload}"
+effects = "&7TNT 類型 &f{types}&r &8|&r &7活動 TNT &f{active}&r &8|&r &7次生效果 &f{secondary}&r"
+services = "&7合成 {crafting} &8|&r &7統計 {metrics} &8|&r &7更新通知 {updates}"
+compatibility = "&7相容性 &fJava 25 / Bukkit {range}&r &8|&r &f{scheduler}&r"
+integrations = "&7整合 &8|&r &7WorldGuard {worldguard} &8|&r &7保護外掛 {protection} &8|&r &7CoreProtect {coreprotect} &8|&r &7PlaceholderAPI {placeholders}"
+world = "&7已放置的發射器 &f{placed}&r &8|&r &7等待再生的方塊 &f{regenerating}&r"
+personal = "&7你 &8|&r &7冷卻 &f{cooldown}&r &8|&r &7活動 TNT &f{active}&7/&f{limit}&r &8|&r &7本次連線發射 &f{launches}&r"
+
+[status.state]
+enabled = "&a已啟用&r"
+disabled = "&c已停用&r"
+ready = "&a就緒&r"
+absent = "&7未安裝&r"
+degraded = "&c降級&r"
+
+[gui]
+title = "Brimstone › 設定"
+
+[gui.languages]
+name = "語言"
+description = "編輯每種已安裝語言的訊息。"
+
+[gui.setting.general]
+name = "一般"
+description = "發射開關、伺服器語言與更新通知。"
+
+[gui.setting.general.enabled]
+name = "發射"
+description = "允許新的 TNT 發射。"
+
+[gui.setting.general.language]
+name = "伺服器語言"
+description = "主控台與未自選語言的玩家所用的預設語言。"
+
+[gui.setting.general.updateNotifications]
+name = "更新通知"
+description = "向擁有 brimstone.update 權限的玩家提示新版本。"
+
+[gui.setting.metrics]
+name = "統計"
+description = "bStats 匿名使用統計。"
+
+[gui.setting.metrics.enabled]
+name = "bStats"
+description = "將匿名使用統計傳送至 bStats。"
+
+[gui.setting.presentation]
+name = "呈現"
+description = "啟動橫幅、指令音效以及拒絕訊息的顯示位置。"
+
+[gui.setting.presentation.splashScreen]
+name = "啟動橫幅"
+description = "伺服器啟動時輸出 Brimstone 橫幅。"
+
+[gui.setting.presentation.alternateSplashes]
+name = "替代橫幅"
+description = "允許偶爾使用替代橫幅圖案。"
+
+[gui.setting.presentation.commandSounds]
+name = "指令音效"
+description = "指令、選單操作或已儲存的變更成功或失敗時播放音效。"
+
+[gui.setting.hotReload]
+name = "熱重新載入"
+description = "無需重新啟動即可套用已編輯的檔案。"
+
+[gui.setting.hotReload.enabled]
+name = "自動重新載入"
+description = "自動套用已編輯的設定與語言檔案。"
+
+[gui.setting.hotReload.pollIntervalMillis]
+name = "檢查間隔"
+description = "兩次檔案檢查之間的毫秒數，250 到 60000。"
+
+[gui.setting.hotReload.cooldownMillis]
+name = "等待時間"
+description = "檔案在套用前須保持不變的毫秒數，250 到 60000。"
+
+[gui.setting.hotReload.notifyOperators]
+name = "管理員通知"
+description = "在動作列顯示已套用或被拒絕的檔案變更。"
+
+[gui.setting.debug]
+name = "診斷"
+description = "診斷報告上傳。"
+
+[gui.setting.debug.uploadEnabled]
+name = "診斷上傳"
+description = "允許在要求時將除錯報告上傳至 mclo.gs。"
+
+[gui.setting.gameplay]
+name = "玩法"
+description = "合成、冷卻、燃料、旁觀者，以及放置或由發射器發射的發射器。"
+
+[gui.setting.gameplay.craftingEnabled]
+name = "合成"
+description = "註冊發射器的合成配方。"
+
+[gui.setting.gameplay.cooldownTicks]
+name = "冷卻"
+description = "同一玩家兩次發射之間的刻數，0 到 72000。"
+
+[gui.setting.gameplay.fuelMaterial]
+name = "燃料物品"
+description = "每次發射消耗的預設物品。"
+
+[gui.setting.gameplay.fuelCount]
+name = "燃料數量"
+description = "每次發射預設消耗的燃料物品數，0 到 64。"
+
+[gui.setting.access]
+name = "存取"
+description = "決定 TNT 可在何處生效的世界與保護檢查。"
+
+[gui.setting.access.worldMode]
+name = "世界模式"
+description = "ALL、ALLOWLIST 或 DENYLIST。"
+
+[gui.setting.access.worlds]
+name = "世界"
+description = "世界模式使用的世界名稱。"
+
+[gui.setting.access.worldGuard]
+name = "WorldGuard"
+description = "AUTO、REQUIRED 或 DISABLED。"
+
+[gui.setting.access.protectionPlugins]
+name = "保護外掛"
+description = "在發射玩家無法破壞方塊的位置阻止 TNT 效果。"
+
+[gui.setting.limits]
+name = "上限"
+description = "活動 TNT 及其產生的苦力怕與煙火的數量上限。"
+
+[gui.setting.limits.tntPerPlayer]
+name = "每位玩家 TNT"
+description = "每位玩家已發射的活動 TNT，0 到 10000。"
+
+[gui.setting.limits.tntPerWorld]
+name = "每個世界 TNT"
+description = "每個世界中已發射的活動 TNT，0 到 10000。"
+
+[gui.setting.limits.tntPerServer]
+name = "全伺服器 TNT"
+description = "伺服器上已發射的活動 TNT，0 到 10000。"
+
+[gui.setting.limits.secondaryPerPlayer]
+name = "每位玩家次生效果"
+description = "一位玩家的 TNT 產生的活動苦力怕與煙火，0 到 50000。"
+
+[gui.setting.limits.secondaryPerWorld]
+name = "每個世界次生效果"
+description = "一個世界中的活動苦力怕與煙火，0 到 50000。"
+
+[gui.setting.limits.secondaryPerServer]
+name = "全伺服器次生效果"
+description = "伺服器上的活動苦力怕與煙火，0 到 50000。"
+
+[gui.setting.effects]
+name = "效果"
+description = "粒子預算、次生效果存活時間、苦力怕行為和引信倒數。"
+
+[gui.setting.effects.trailIntervalTicks]
+name = "軌跡間隔"
+description = "兩次粒子軌跡脈衝之間的刻數，1 到 200。"
+
+[gui.setting.effects.trailParticles]
+name = "軌跡粒子"
+description = "每次軌跡脈衝的粒子數，0 到 256。"
+
+[gui.setting.effects.burstParticles]
+name = "爆發粒子"
+description = "每次爆炸爆發的粒子數，0 到 4096。"
+
+[gui.setting.effects.particlesPerTick]
+name = "粒子預算"
+description = "Brimstone 每刻最多可發出的粒子數，0 到 65536。"
+
+[gui.setting.effects.secondaryLifetimeTicks]
+name = "次生存活時間"
+description = "次生苦力怕或煙火被移除前的刻數，1 到 72000。"
+
+[gui.setting.effects.creeperAI]
+name = "苦力怕 AI"
+description = "讓 creeper 效果產生的苦力怕追逐玩家並在其附近爆炸。"
+
+[gui.setting.definitions]
+name = "發射器"
+description = "依 ID 區分的發射器定義。"
+
+[gui.setting.definitions.entry.effect]
+name = "效果"
+description = "notch、creeper、firework、love、dj、rainbow、water、impact、cluster、bouncy、frost、smoke、mining、airstrike、napalm、lightning、blackhole、shockwave、ender 或 nuke。"
+
+[gui.setting.definitions.entry.name]
+name = "物品名稱"
+description = "使用 & 顏色代碼的顯示名稱。"
+
+[gui.setting.definitions.entry.lore]
+name = "物品描述"
+description = "使用 & 顏色代碼的描述行。"
+
+[gui.setting.definitions.entry.velocity]
+name = "速度"
+description = "發射速度，單位為每刻方塊數，0 到 4。"
+
+[gui.setting.definitions.entry.lift]
+name = "升力"
+description = "額外的向上發射速度，單位為每刻方塊數，0 到 2。"
+
+[gui.setting.definitions.entry.radius]
+name = "半徑"
+description = "爆炸半徑，0 到 16。"
+
+[gui.setting.definitions.entry.fire]
+name = "火焰"
+description = "在爆炸周圍點火。"
+
+[gui.setting.definitions.entry.fuseTicks]
+name = "引信"
+description = "引信時長（刻），1 到 1200。"
+
+[gui.setting.definitions.entry.craftingMaterial]
+name = "配方材料"
+description = "配方中與一個 TNT 組合的物品。"
+
+[gui.setting.definitions.entry.craftingCount]
+name = "配方數量"
+description = "材料數量，0 到 8；為零時不加入配方。"
+
+[gui.setting.definitions.entry.fuelMaterial]
+name = "燃料物品"
+description = "此發射器的燃料；留空則使用玩法預設值。"
+
+[gui.setting.definitions.entry.fuelCount]
+name = "燃料數量"
+description = "每次發射的燃料，-1 到 64；-1 使用玩法預設值。"
+
+[director.help]
+no_subcommands = "此頁面沒有子指令。"
+no_description = "未提供說明"
+command_group = "指令群組。點擊以開啟。"
+category = "指令類別"
+no_parameters = "無參數。點擊以預先填入指令。"
+parameters_hover = "將滑鼠懸停在參數上以瞭解更多。"
+
+[director.help.navigation]
+back = "返回"
+page = "頁面"
+
+[director.help.navigation.parent]
+hover = "返回上層指令群組"
+
+[director.help.navigation.previous]
+hover = "上一頁"
+
+[director.help.navigation.next]
+hover = "下一頁"
+
+[director.help.parameter]
+required = "此參數為必填項目。"
+optional = "此參數為選用項目。"
+default = "未指定時預設為 \"{value}\"。"
+type = "此參數的類型為 {type}。"
+
+[director.runtime.error]
+invalid_origin = "無法從此來源執行該指令。"
+unknown_parameter = "未知參數鍵：{key}"
+unexpected_argument = "非預期的引數 \"{argument}\"。選用參數必須以鍵指定，例如 seed=123"
+unclosed_group = "參數 {key} 缺少閉合的 \"]\""
+conversion_failed = "無法將 \"{value}\" 轉換為 {parameter} 所需的 {type}"
+default_parse_failed = "無法解析參數 {parameter} 的預設值"
+missing_argument = "缺少引數 \"{parameter}\" ({type})"
+execution_failed = "執行指令 {command} 失敗：{reason}"
+
+[language.menu]
+your_language = "你的語言"
+reset_your_language = "重設你的語言"
+server_default = "伺服器預設語言"
+edit_messages = "編輯語言訊息"
+use_server_default = "使用伺服器預設語言"
+current = "目前：{locale}"
+current_with_personal = "目前：{locale}（你的：{personal}）"
+your_description = "只變更你看到的訊息。"
+reset_description = "使用伺服器預設語言。"
+server_description = "變更伺服器預設語言。"
+edit_description = "開啟各語言的訊息編輯器。"
+select_description = "點擊以選擇此語言。"
+remove_personal_description = "移除你的個人語言選擇。"
+no_controls = "沒有可供你使用的語言設定。"
+command = "指令：{command}"
+selected = "已選擇"
+all-volmit-plugins = "所有 Volmit 外掛"
+
+[language.error]
+stopping = "&c外掛停止期間無法選擇語言。"
+editor-player-only = "&c請在遊戲中開啟語言編輯器。"
+no-providers = "&c沒有可用的 Volmit 語言提供程式。"
+numeric-page = "&c請輸入數字頁碼。"
+personal-player-only = "&c玩家必須在遊戲中選擇個人語言。"
+personal-permission = "&c你沒有權限選擇個人語言。"
+plugin-personal-permission = "&c你沒有權限為 {plugin} 選擇個人語言。"
+plugin-server-permission = "&c你沒有權限變更 {plugin} 的伺服器語言。"
+server-locale-required = "&c請選擇 en_US 等語言代碼作為伺服器預設語言。"
+unavailable-for-all = "&c語言 {locale} 並非適用於所有選取的外掛。"
+
+[language.usage]
+editor = "&7用法: /{command} language server edit [locale]"
+selection = "&7用法: /{command} language self [locale|reset] 或 server [locale]"
+volmit-selection = "&7用法: /volmit plugins languages [locale]"
+update = "&7用法: /{command} language update"
+
+[language.selection]
+preparing = "&7正在為 {target} 準備語言 {locale}..."
+save-failed = "{plugin}&r &7› &7&c無法儲存語言選擇；請檢查伺服器主控台。"
+english-fallback = "{plugin}&r &7› &7&e{locale} 無法使用；將使用英語（en_US）。"
+personal-selected = "{plugin}&r &7› &7你的語言現在是 {locale}。"
+server-selected = "{plugin}&r &7› &7伺服器語言現在是 {locale}。"
+server-default-selected = "{plugin}&r &7› &7你的語言現在跟隨伺服器預設語言。"
+
+[language.update]
+checking = "{plugin}&r &7› &7正在檢查語言儲存庫的變更..."
+unchanged = "{plugin}&r &7› &7已安裝的語言與儲存庫一致。"
+applied = "{plugin}&r &7› &7已更新 {locale}（新增 {added}，變更 {updated}，保留本機修改 {kept}）。"
+cooldown = "{plugin}&r &7› &7最近已檢查過語言儲存庫，請在 {remaining} 後重試。"
+locale-failed = "{plugin}&r &7› &7&c{locale} 未更新：{reason}"
+failed = "{plugin}&r &7› &7&c語言更新失敗：{reason}"
+
+[language.editor]
+title = "{plugin} › {section}"
+loading = "&7正在載入 {locale} 的訊息..."
+
+[language.editor.section]
+languages = "語言"
+search = "搜尋"
+search-title = "{locale} / 搜尋"
+group-title = "{locale} / {group}"
+
+[language.editor.prompt]
+search = "&7搜尋訊息鍵或內容。輸入 cancel 返回。"
+value = "&7請在聊天中輸入 {key} 的新值。"
+current = "&7目前值：{value}"
+variables = "&7變數：{variables}"
+guidance = "&7使用 \\n 表示換行，\\\\ 表示反斜線，或輸入 cancel 返回。"
+
+[language.editor.input]
+expired = "&e語言編輯器輸入已逾時。"
+too-long = "&c輸入最多可包含 {maximum} 個字元。"
+unable-to-save = "&c無法儲存：{reason}"
+
+[language.editor.navigation]
+back = "&e返回&r"
+close = "&c關閉&r"
+previous-page = "&e上一頁&r"
+next-page = "&e下一頁&r"
+
+[language.editor.search]
+messages = "搜尋訊息"
+messages-lore = "點擊搜尋所有訊息。"
+clear = "清除搜尋"
+
+[language.editor.message]
+current-value = "&7目前值：&r"
+variables = "&8{variables}&r"
+edit-plural = "&7點擊編輯複數形式。&r"
+edit-lines = "&7點擊逐行編輯。&r"
+edit-chat = "&7點擊在聊天中編輯。&r"
+
+[language.editor.locale]
+open = "&8點擊開啟此語言。&r"
+
+[language.editor.category]
+message-count = "&7{count} 則訊息&r"
+open = "&8點擊開啟此類別。&r"
+
+[language.editor.error]
+no-permission = "&c你沒有權限編輯 {plugin} 的語言。"
+unable-to-edit = "&c無法編輯：{reason}"
+
+[language.editor.saved]
+summary = "&7已儲存 {locale}。語言選擇保持不變。"
+change = "&7{key}：已將「{before}」改為「{after}」。"
+
+[language.editor.part]
+line = "第 {line} 行"
+
+[language.editor.value]
+none = "無"
+empty = "(空)"
+
+[debug]
+preparing = "&7正在準備 {plugin} 診斷報告..."
+saved = "&7已將 {plugin} 診斷報告儲存至 {path}。"
+
+[debug.error]
+missing-permission = "&c缺少權限：{permission}"
+already-preparing = "&c{plugin} 的診斷報告已在產生中。"
+already-preparing-short = "&c診斷報告已在產生中。"
+schedule-failed = "&c無法排程診斷報告產生工作。"
+provider-closed = "&c診斷資料提供者已關閉。"
+closed-before-capture = "&c診斷資料提供者在收集報告資料前已關閉。"
+writer-schedule-failed = "&c無法排程診斷報告寫入工作。"
+capture-failed = "&c無法收集診斷報告資料，請檢查伺服器主控台。"
+closed-before-write = "&c診斷資料提供者在寫入報告前已關閉。"
+write-failed = "&c無法寫入診斷報告，請檢查伺服器主控台。"
+
+[debug.upload]
+interrupted = "&7診斷報告上傳已中斷，本機報告已儲存。"
+failed = "&c診斷報告上傳失敗，本機報告已儲存。"
+completed = "&7已上傳為 VolmitSoftware - {plugin} - v{version}。"
+
+[debug.action]
+open = "開啟：{url}"
+open-description = "開啟已上傳的診斷報告。"
+copy-path = "複製本機路徑"
+copy-path-description = "複製本機報告的路徑。"
+
+[config.editor]
+title = "{plugin} / 設定"
+section = "區段：{path}"
+page = "第 {page} 頁，共 {pages} 頁"
+entry = "項目 {number}"
+current = "目前：{value}"
+open = "點擊開啟此區段。"
+toggle = "點擊在真和假之間切換。"
+edit = "點擊在聊天中輸入新值。"
+prompt = "請輸入 {path} 的新值。輸入 cancel 返回。"
+expired = "設定輸入已逾時。"
+too-long = "最多輸入 {maximum} 個字元。"
+saving = "正在儲存設定..."
+saved = "已儲存 {path}，變更自動生效。"
+failed = "無法編輯設定：{reason}"
+loading = "正在載入設定..."
+empty = "此區段沒有設定。"
+player-only = "請在遊戲中開啟設定編輯器。"
+no-permission = "你沒有編輯此設定的權限。"
+back = "返回"
+previous = "上一頁"
+next = "下一頁"
+refresh = "重新整理"
+close = "關閉"
+adjust = "左鍵 +{step}，右鍵 -{step}，Shift x10，按 Q 輸入精確值。"
+
+[config.editor.type]
+text = "文字，不需加引號。"
+integer = "請輸入整數。"
+decimal = "請輸入數字，例如 0.25。"
+list = "使用 TOML 清單，例如 [\"stone\", \"deepslate\"]。"
+
+[gui.presets]
+name = "預設"
+description = "套用適用於生存、低粒子或慶典的一組設定。"
+
+[list]
+header = "TNT 類型"
+hint = "游標停留可查看詳情，點擊可查看完整資訊卡。"
+entry = "&f{name}&r &8(&7{id}&8)&r &7{effect}"
+
+[info]
+effect = "&7效果 &f{effect}&r &8|&r &7ID &f{id}&r"
+blast = "&7半徑 &f{radius}&r &8|&r &7引信 &f{fuse}s&r &8|&r &7起火 {fire}"
+motion = "&7速度 &f{velocity}&r &8|&r &7升力 &f{lift}&r"
+fuel = "&7燃料 &f{count} {item}&r"
+recipe = "&7配方 &f一個 TNT 和 {count} {item}&r"
+recipe_none = "&7配方 &f無&r"
+flags = "&7破壞方塊 {blocks} &8|&r &7傷害實體 {entities} &8|&r &7再生 {regenerate}"
+
+[item.detonator]
+name = "&c遠端引爆器"
+lore = "&7按右鍵引爆你發射和放置的 TNT。"
+
+[menu.launchers]
+title = "Brimstone › 發射器"
+
+[menu.launcher]
+take = "&e點擊領取一個，Shift 點擊領取 16 個。"
+details = "&e點擊在聊天中查看完整資訊卡。"
+
+[menu.presets]
+title = "Brimstone › 預設"
+
+[menu.picker]
+title = "Brimstone › {setting}"
+selected = "&a已選擇"
+choose = "&e點擊選擇。"
+held = "&f使用手持物品：{item}"
+current = "&f目前：{item}"
+type = "&f在聊天中輸入數值"
+included = "&a已包含&7，點擊移除。"
+excluded = "&7未包含，點擊新增。"
+
+[menu.toggle]
+state = "&7目前為 {state}&7，點擊切換。"
+
+[menu]
+back = "&f返回"
+previous = "&f上一頁"
+next = "&f下一頁"
+close = "&f關閉"
+
+[toggle]
+launching = "發射"
+notices = "拒絕提示"
+sounds = "指令音效"
+
+[preset.survival]
+description = "&7更長的冷卻，每次發射消耗兩份燃料，更低的上限，禁止旁觀者。"
+name = "生存"
+
+[preset.low-particles]
+description = "&7稀疏的軌跡，小範圍爆發，以及嚴格的粒子預算。"
+name = "低粒子"
+
+[preset.celebration]
+description = "&7較短的冷卻，密集的粒子，以及更響的音效。"
+name = "慶典"
+
+[check]
+unknown = "{prefix}&r &7› &7&c沒有名為 {id} 的 TNT 類型。&r"
+no_launcher = "{prefix}&r &7› &7&c請手持發射器或指定一種 TNT 類型。&r"
+target = "{prefix}&r &7› &7正在檢查 {player}："
+ready = "{prefix}&r &7› &7&a{id} 現在可以發射。&r"
+
+[detonator]
+none = "{prefix}&r &7› &7&7範圍內沒有你的 TNT。&r"
+fired = "{prefix}&r &7› &7已引爆 {count} 個 TNT。"
+
+[detonator.denied]
+disabled = "{prefix}&r &7› &7&c引爆器已關閉。&r"
+
+[launch]
+defused = "{prefix}&r &7› &7&a已拆除核彈。&r"
+
+[gui.setting.sounds]
+name = "音效"
+description = "TNT 發射、飛行和引爆音效的音量與階段。"
+
+[gui.setting.regeneration]
+name = "再生"
+description = "再生發射器破壞的方塊的恢復時機。"
+
+[gui.setting.nuke]
+name = "核彈"
+description = "核彈效果的彈坑大小、分層速度、警報和拆除。"
+
+[gui.setting.detonator]
+name = "引爆器"
+description = "遠端引爆器的範圍、配方和冷卻。"
+
+[gui.setting.presentation.denialChannel]
+name = "拒絕訊息"
+description = "發射和合成被拒絕時使用 ACTION_BAR、CHAT 或 OFF。"
+
+[gui.setting.gameplay.spectatorLaunching]
+name = "旁觀者發射"
+description = "允許旁觀模式的玩家發射 TNT。"
+
+[gui.setting.gameplay.placeableLaunchers]
+name = "可放置的發射器"
+description = "允許玩家將發射器作為方塊放置，被點燃時發射。"
+
+[gui.setting.gameplay.dispenserLaunchers]
+name = "發射器發射"
+description = "允許發射器發射其持有的發射器。"
+
+[gui.setting.effects.countdown]
+name = "引信倒數"
+description = "在已發射的 TNT 上方顯示剩餘引信時間。"
+
+[gui.setting.sounds.enabled]
+name = "TNT 音效"
+description = "播放發射、飛行和引爆音效。"
+
+[gui.setting.sounds.volume]
+name = "音量"
+description = "TNT 音效的音量倍數，0 到 2。"
+
+[gui.setting.sounds.launch]
+name = "發射音效"
+description = "TNT 發射時播放音效。"
+
+[gui.setting.sounds.flight]
+name = "飛行音效"
+description = "TNT 在空中時播放音效。"
+
+[gui.setting.sounds.detonation]
+name = "引爆音效"
+description = "TNT 爆炸時播放效果音效。"
+
+[gui.setting.regeneration.delayTicks]
+name = "再生延遲"
+description = "被破壞的方塊開始恢復前的刻數，20 到 72000。"
+
+[gui.setting.regeneration.blocksPerTick]
+name = "每刻方塊數"
+description = "每刻在每個區域恢復的方塊數，1 到 512。"
+
+[gui.setting.nuke.craterRadius]
+name = "彈坑半徑"
+description = "核彈彈坑的半徑（方塊），0 到 32。"
+
+[gui.setting.nuke.layerTicks]
+name = "分層間隔"
+description = "彈坑各層之間的刻數，1 到 20。"
+
+[gui.setting.nuke.siren]
+name = "警報"
+description = "核彈引信燃燒時播放警報。"
+
+[gui.setting.nuke.defusable]
+name = "拆除"
+description = "允許玩家對已點燃的核彈使用拆除物品來拆除它。"
+
+[gui.setting.nuke.defuseItem]
+name = "拆除物品"
+description = "用於拆除已點燃核彈的物品。"
+
+[gui.setting.detonator.enabled]
+name = "引爆器"
+description = "允許擁有 brimstone.detonate 的玩家遠端引爆自己的 TNT。"
+
+[gui.setting.detonator.range]
+name = "範圍"
+description = "引爆器可觸及的距離玩家的方塊數，8 到 256。"
+
+[gui.setting.detonator.crafting]
+name = "引爆器配方"
+description = "註冊引爆器的合成配方。"
+
+[gui.setting.detonator.cooldownTicks]
+name = "引爆器冷卻"
+description = "兩次使用引爆器之間的刻數，0 到 1200。"
+
+[gui.setting.definitions.entry.breakBlocks]
+name = "破壞方塊"
+description = "允許爆炸破壞方塊。"
+
+[gui.setting.definitions.entry.damageEntities]
+name = "傷害實體"
+description = "允許爆炸及其效果傷害玩家和生物。"
+
+[gui.setting.definitions.entry.regenerate]
+name = "再生"
+description = "在再生延遲後恢復被破壞的方塊，且不掉落物品。"
