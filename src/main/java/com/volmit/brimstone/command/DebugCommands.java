@@ -18,7 +18,7 @@ public final class DebugCommands {
     public void dump(@Param(name = "sender", contextual = true) CommandSender sender,
                      @Param(name = "upload", defaultValue = "false", descriptionKey = "command.parameter.upload") boolean upload) {
         if (!sender.hasPermission("brimstone.debug")) {
-            plugin.send(sender, "no-permission");
+            plugin.send(sender, "command.feedback.no_permission");
             return;
         }
         plugin.debugDump().request(sender, upload);
@@ -27,10 +27,10 @@ public final class DebugCommands {
     @Director(name = "version", description = "Show the installed Brimstone version", descriptionKey = "command.description.version")
     public void version(@Param(name = "sender", contextual = true) CommandSender sender) {
         if (!sender.hasPermission("brimstone.command")) {
-            plugin.send(sender, "no-permission");
+            plugin.send(sender, "command.feedback.no_permission");
             return;
         }
-        plugin.send(sender, "version", MessageArgs.builder()
+        plugin.send(sender, "command.feedback.version", MessageArgs.builder()
                 .untrusted("version", plugin.getDescription().getVersion()).build());
     }
 }

@@ -9,6 +9,7 @@ import art.arcane.volmlib.util.director.runtime.DirectorRuntimeEngine;
 import art.arcane.volmlib.util.director.runtime.DirectorRuntimeNode;
 import art.arcane.volmlib.util.localization.MessageArgs;
 import com.volmit.brimstone.Brimstone;
+import com.volmit.brimstone.gameplay.ManagedEffects;
 import com.volmit.brimstone.gameplay.TntService;
 import com.volmit.brimstone.localization.LanguageService;
 import org.bukkit.command.CommandSender;
@@ -44,6 +45,11 @@ final class CommandServiceTest {
     private static final Map<String, List<String>> EXPECTED_PERMISSIONS = Map.ofEntries(
             Map.entry("status", List.of("brimstone.command")),
             Map.entry("list", List.of("brimstone.command")),
+            Map.entry("info", List.of("brimstone.command")),
+            Map.entry("check", List.of("brimstone.command")),
+            Map.entry("menu", List.of("brimstone.menu")),
+            Map.entry("toggle", List.of("brimstone.toggle")),
+            Map.entry("preset", List.of("brimstone.config")),
             Map.entry("version", List.of("brimstone.command")),
             Map.entry("give", List.of("brimstone.give")),
             Map.entry("clear", List.of("brimstone.clear")),
@@ -89,7 +95,7 @@ final class CommandServiceTest {
         when(sender.hasPermission("brimstone.command")).thenReturn(true);
         commands.onCommand(sender, null, "brimstone", new String[]{"debug", "version"});
         commands.onCommand(sender, null, "brimstone", new String[]{"version"});
-        verify(plugin, times(2)).send(eq(sender), eq("version"), any(MessageArgs.class));
+        verify(plugin, times(2)).send(eq(sender), eq("command.feedback.version"), any(MessageArgs.class));
         assertEquals(List.of("version"), commands.onTabComplete(sender, null, "brimstone", new String[]{"debug", ""}));
         assertFalse(commands.onTabComplete(sender, null, "brimstone", new String[]{""}).contains("version"));
         DirectorRuntimeEngine engine = DirectorEngineFactory.create(new BrimstoneCommands(plugin));
@@ -101,7 +107,7 @@ final class CommandServiceTest {
     void unauthorizedDumpDoesNotReachReportServiceOrCompletion() {
         when(sender.hasPermission("brimstone.command")).thenReturn(true);
         commands.onCommand(sender, null, "brimstone", new String[]{"debug", "dump", "true"});
-        verify(plugin).send(sender, "no-permission");
+        verify(plugin).send(sender, "command.feedback.no_permission");
         verify(dump, never()).request(any(CommandSender.class), anyBoolean());
         assertEquals(List.of(), commands.onTabComplete(sender, null, "brimstone", new String[]{"debug", "dump", ""}));
     }
@@ -152,9 +158,9 @@ final class CommandServiceTest {
         when(sender.hasPermission("brimstone.language.self")).thenReturn(true);
         commands.onCommand(sender, null, "brimstone", new String[]{"giv", "pyro", "Steve", "2304"});
         commands.onCommand(sender, null, "brimstone", new String[]{"clea"});
-        verify(plugin, times(2)).send(sender, "no-permission");
+        verify(plugin, times(2)).send(sender, "command.feedback.no_permission");
         verify(tnt, never()).give(any(Player.class), anyString(), anyInt());
-        verify(tnt, never()).clear();
+        verify(tnt, never()).clear(any(ManagedEffects.Scope.class));
         assertEquals(List.of(), commands.onTabComplete(sender, null, "brimstone", new String[]{"giv", ""}));
         assertFalse(commands.onTabComplete(sender, null, "brimstone", new String[]{""}).contains("give"));
     }
@@ -162,20 +168,35 @@ final class CommandServiceTest {
     @Test
     void abbreviatedCommandsRunForSendersWithTheRoutedPermission() {
         when(sender.hasPermission("brimstone.clear")).thenReturn(true);
-        when(tnt.clear()).thenReturn(4);
+        when(tnt.clear(ManagedEffects.Scope.ALL)).thenReturn(4);
         commands.onCommand(sender, null, "brimstone", new String[]{"clea"});
-        verify(tnt).clear();
-        verify(plugin, never()).send(sender, "no-permission");
+        verify(tnt, never()).clear(any(ManagedEffects.Scope.class));
+        verify(plugin).feedback(eq(sender), eq("command.feedback.clear_confirm"), any(MessageArgs.class), eq(false));
+        commands.onCommand(sender, null, "brimstone", new String[]{"clea"});
+        verify(tnt).clear(ManagedEffects.Scope.ALL);
+        verify(plugin, never()).send(sender, "command.feedback.no_permission");
+    }
+
+    @Test
+    void positionalClearScopesBindToPlayerAndWorld() {
+        assertEquals(List.of("clear", "scope=player", "target=Steve"),
+                CommandService.normalize(List.of("clear"), new String[]{"clear", "player", "Steve"}));
+        assertEquals(List.of("cle", "scope=world", "target=world_nether"),
+                CommandService.normalize(List.of("clear"), new String[]{"cle", "world", "world_nether"}));
+        assertEquals(List.of("check", "id=notch", "player=Alex"),
+                CommandService.normalize(List.of("check"), new String[]{"check", "notch", "Alex"}));
+        assertEquals(List.of("toggle", "launching", "state=off"),
+                CommandService.normalize(List.of("toggle"), new String[]{"toggle", "launching", "off"}));
     }
 
     @Test
     void administrationHandlersRecheckPermissionWhenCalledDirectly() {
         BrimstoneCommands handlers = new BrimstoneCommands(plugin);
         handlers.give(sender, "pyro", "Steve", 2304);
-        handlers.clear(sender);
-        verify(plugin, times(2)).send(sender, "no-permission");
+        handlers.clear(sender, "", "");
+        verify(plugin, times(2)).feedback(eq(sender), eq("command.feedback.no_permission"), any(MessageArgs.class), eq(false));
         verify(tnt, never()).give(any(Player.class), anyString(), anyInt());
-        verify(tnt, never()).clear();
+        verify(tnt, never()).clear(any(ManagedEffects.Scope.class));
     }
 
     private List<String> gate(String... arguments) {

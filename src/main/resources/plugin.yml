@@ -10,23 +10,73 @@ authors:
   - SwiftSwamp
   - NextdoorPsycho
 website: https://volmitsoftware.com
-description: Configurable TNT launchers with seven effects, crafting, fuel costs, protection checks, and translated in-game editors.
-softdepend: [WorldGuard]
+description: Configurable TNT launchers with twenty effects, placed and dispensed launchers, a remote detonator, block regeneration, protection checks, and translated in-game editors.
+softdepend: [WorldGuard, PlaceholderAPI, CoreProtect]
 commands:
   brimstone:
     aliases: [brim]
     description: Brimstone help and administration
     usage: /brimstone
 permissions:
+  brimstone.admin:
+    description: Grants every Brimstone permission, including all bypasses
+    default: false
+    children:
+      brimstone.command: true
+      brimstone.launch: true
+      brimstone.launch.*: true
+      brimstone.craft: true
+      brimstone.craft.*: true
+      brimstone.place: true
+      brimstone.detonate: true
+      brimstone.menu: true
+      brimstone.toggle: true
+      brimstone.check.others: true
+      brimstone.bypass.*: true
+      brimstone.give: true
+      brimstone.clear: true
+      brimstone.config: true
+      brimstone.language.self: true
+      brimstone.debug: true
+      brimstone.update: true
   brimstone.command:
-    description: Allows viewing Brimstone help, status, and the TNT list
+    description: Allows viewing Brimstone help, status, the TNT list, TNT details, and launch checks
     default: true
   brimstone.launch:
     description: Allows launching Brimstone TNT
     default: true
+  brimstone.launch.*:
+    description: Allows launching every configured TNT type
+    default: true
   brimstone.craft:
     description: Allows crafting Brimstone TNT
     default: true
+  brimstone.craft.*:
+    description: Allows crafting every configured TNT type
+    default: true
+  brimstone.place:
+    description: Allows placing launchers as blocks that launch when primed
+    default: true
+  brimstone.detonate:
+    description: Allows using and crafting the remote detonator
+    default: true
+  brimstone.menu:
+    description: Allows opening the launcher browser
+    default: true
+  brimstone.toggle:
+    description: Allows turning personal launching, notices, and sounds on or off
+    default: true
+  brimstone.check.others:
+    description: Allows checking whether another player could launch
+    default: op
+  brimstone.bypass.*:
+    description: Grants every Brimstone bypass
+    default: false
+    children:
+      brimstone.bypass.access: true
+      brimstone.bypass.cooldown: true
+      brimstone.bypass.fuel: true
+      brimstone.bypass.limits: true
   brimstone.bypass.access:
     description: Allows launching and crafting TNT in worlds the access policy denies
     default: false
@@ -36,14 +86,17 @@ permissions:
   brimstone.bypass.fuel:
     description: Allows launching TNT without spending fuel
     default: false
+  brimstone.bypass.limits:
+    description: Allows launching TNT past the per-player, per-world, and server TNT limits
+    default: false
   brimstone.give:
-    description: Allows giving Brimstone TNT to players
+    description: Allows giving Brimstone TNT and the detonator to players
     default: op
   brimstone.clear:
-    description: Allows removing all TNT and secondary effects owned by Brimstone
+    description: Allows removing TNT and secondary effects owned by Brimstone
     default: op
   brimstone.config:
-    description: Allows editing Brimstone configuration and server language in game
+    description: Allows editing Brimstone configuration, applying presets, and setting the server language in game
     default: op
   brimstone.language.self:
     description: Allows choosing a personal Brimstone language
